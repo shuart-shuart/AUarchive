@@ -1,4 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';import {getCollection} from 'astro:content';const projects=await getCollection('projects',({data})=>data.published||import.meta.env.DEV);
+import Base from '../../layouts/Base.astro';import {getCollection} from 'astro:content';const projects=await getCollection('projects',({data})=>data.published||(import.meta.env.DEV || import.meta.env.PUBLIC_AU_PREVIEW === 'true'));
 ---
-<Base title="Projects | another unit"><h1>Projects</h1><ul>{projects.map(p=><li><a href={'/projects/'+p.id+'/'}>{p.data.title}</a></li>)}</ul></Base>
+<Base title="Projects | another unit"><h1>Projects</h1><ul>{projects.map(p=><li><a href={import.meta.env.BASE_URL+'projects/'+p.id+'/'}>{p.data.title}</a></li>)}</ul></Base>
