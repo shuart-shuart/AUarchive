@@ -1,3 +1,4 @@
-import { defineConfig } from 'astro/config';
+import {defineConfig} from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-export default defineConfig({site:'https://anotherunit.xyz',output:'static',integrations:[sitemap()]});
+const preview=process.env.AU_PREVIEW==='true';
+export default defineConfig({site:preview?'https://shuart-shuart.github.io':'https://anotherunit.xyz',base:preview?'/AUarchive/':'/',output:'static',integrations:[sitemap()]});
