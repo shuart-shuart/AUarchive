@@ -1,0 +1,4 @@
+---
+const {plate,number=1}=Astro.props;
+---
+{plate.approved&&!plate.placeholder ? <figure class="unit">{plate.image&&<img src={plate.image} alt={plate.alt}/>}{plate.text&&<blockquote>{plate.text}</blockquote>}<figcaption>FIG. {String(number).padStart(2,'0')} — {plate.caption} · {plate.credit}</figcaption></figure> : import.meta.env.DEV&&plate.placeholder ? <figure class="unit" data-state="provisional"><figcaption>FIG. 01 — [APPROVED EVIDENCE PENDING]</figcaption></figure> : null}
