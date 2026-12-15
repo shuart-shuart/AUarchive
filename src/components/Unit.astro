@@ -1,4 +1,4 @@
 ---
-const {state='established'}=Astro.props;
+const {state='established',anchored=true}=Astro.props;
 ---
-<section class="unit" data-state={state}><slot/></section>
+<section class:list={['unit',anchored&&'unit--anchored',state==='related'?'unit--related':state!=='established'?'unit--ongoing':null]}><slot/></section>
