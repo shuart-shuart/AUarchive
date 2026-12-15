@@ -284,3 +284,28 @@ h1, .h1 { font-family: var(--font-read); font-weight: 400; font-size: var(--text
      </filter>
    </svg>
    ========================================================================== */
+
+/* 12. Page composition — layout tokens, not a second visual system */
+:root {
+  --page-width: 1200px;
+  --section-gap: var(--s4);
+  --intro-mark-size: clamp(5rem, 12vw, 10rem);
+  --plate-width: 420px;
+  --intro-copy-width: 58ch;
+}
+.page { max-width: var(--page-width); margin-inline: auto; padding: var(--s4) var(--gutter) 0; display: grid; gap: var(--section-gap); }
+.site-footer { padding-inline: var(--gutter); }
+.strip-top { padding-inline: var(--gutter); }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s3); }
+.intro .mark-cjk { font-size: var(--intro-mark-size); color: var(--accent); grid-column: 2; grid-row: 1; }
+.intro-copy { grid-column: 1; grid-row: 1; max-width: var(--intro-copy-width); }
+.intro-copy p { font-size: var(--text-read); }
+.verbs .unit { padding: var(--s2); min-width: 0; }
+.verbs h2 { font-size: var(--text-ui); font-weight: 500; margin: 0; }
+.verbs p { margin-bottom: 0; }
+.page > .plate { width: min(100%, var(--plate-width)); margin: 0 0 0 auto; }
+.page > .on-paper { padding: var(--s1); }
+.page > .on-paper > h2 { margin: 0 0 var(--s1); }
+.ledger + a { display: inline-flex; align-items: center; min-height: var(--target); }
+@media(max-width: 860px) { .site-header { flex-wrap: wrap; gap: var(--s1); } .site-nav { flex-wrap: wrap; } .page { --section-gap: var(--s3); } }
+@media(max-width: 520px) { .intro { grid-template-columns: 1fr; } .intro .mark-cjk { grid-column: 1; grid-row: 1; justify-self: end; } .intro-copy { grid-row: 2; } }
