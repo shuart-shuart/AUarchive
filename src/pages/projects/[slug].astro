@@ -1,0 +1,4 @@
+---
+import Base from '../../layouts/Base.astro';import Plate from '../../components/Plate.astro';import {getCollection,render} from 'astro:content';export async function getStaticPaths(){return (await getCollection('projects',({data})=>data.published||import.meta.env.DEV)).map(project=>({params:{slug:project.id},props:{project}}));}const {project}=Astro.props;const {Content}=await render(project);const plates=await getCollection('plates',({data})=>data.approved&&data.relatedProject===project.id);
+---
+<Base title={project.data.title+' | another unit'}><article><h1>{project.data.title}</h1><p>{project.data.yearStart} · {project.data.role}</p><Content/></article>{plates.slice(0,2).map((p,i)=><Plate plate={p.data} number={i+1}/>)}</Base>
