@@ -1,0 +1,2 @@
+# Working rules
+All source in Git. Astro static, plain CSS, no CMS or paid service initially. Do not invent content. Keep drafts and confidential information out of public repositories. Separate visual tokens and content. No DNS or deployment until reviewed. Report tests and placeholders accurately.
