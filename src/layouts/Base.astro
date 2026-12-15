@@ -1,0 +1,5 @@
+---
+import '../styles/global.css';
+const {title='another unit / 拙研坊'}=Astro.props;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title></head><body><a class="skip" href="#main">Skip to content</a><header><a href="/">another unit / 拙研坊</a><nav><a href="/projects/">Projects</a><a href="/notes/">Notes</a><a href="/about/">About</a><a href="/work-together/">Work Together</a></nav></header><main id="main"><slot/></main><footer>another unit / 拙研坊 · Singapore</footer></body></html>
