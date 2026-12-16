@@ -28,18 +28,11 @@ const notes = (await getCollection('notes', ({ data }) => data.published))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 2);
 const verbs = [
-  ['Commission', 'Create the conditions for new artistic work to take shape.'],
-  [
-    'Convene',
-    'Bring artists, communities and partners into meaningful conversation.',
-  ],
-  [
-    'Translate',
-    'Work across languages, sectors and ways of working, without losing the nuance.',
-  ],
+  ['Convene', 'Bring people, ideas and resources together to create shared ground.'],
+  ['Translate', 'Work across languages, contexts and ways of working, without losing the nuance.'],
   [
     'Steward',
-    'Support ideas, relationships and resources through the process of making things happen.',
+    'Initiate, commission and carry artistic ideas into the world, caring for the conditions that sustain them.',
   ],
 ] as const;
 ---

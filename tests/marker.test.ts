@@ -8,18 +8,19 @@ const round = (n: number) => Number(n.toFixed(2));
 
 test('the same slug and verbs always draw the same marker', () => {
   for (const s of slugs) {
-    assert.deepEqual(buildShapes(s, ['commission', 'convene']), buildShapes(s, ['commission', 'convene']));
+    assert.deepEqual(buildShapes(s, ['steward', 'convene']), buildShapes(s, ['steward', 'convene']));
   }
 });
 
 test('a known marker has not drifted (snapshot)', () => {
-  const shapes = buildShapes('on-paper', ['commission', 'convene']).map((s) => ({ t: s.t, x: round(s.x), y: round(s.y), e: round(s.e) }));
+  const shapes = buildShapes('on-paper', ['steward', 'convene']).map((s) => ({ t: s.t, x: round(s.x), y: round(s.y), e: round(s.e) }));
   assert.deepEqual(shapes, [
     { t: 'c', x: 0, y: 0, e: 31.8 },
-    { t: 's', x: -10.57, y: 0, e: 14.87 },
-    { t: 'c', x: 6.33, y: 5.73, e: 13.01 },
+    { t: 's', x: -14.31, y: 2.86, e: 8.53 },
+    { t: 'c', x: 10.02, y: -7.87, e: 8.53 },
+    { t: 'c', x: -4.09, y: -1.2, e: 8.66 },
   ]);
-  assert.equal(markerGeometry('on-paper', ['commission', 'convene']).transform, 'translate(60.0 42.0) scale(1.189) translate(0.0 0.0)');
+  assert.equal(markerGeometry('on-paper', ['steward', 'convene']).transform, 'translate(60.0 42.0) scale(1.189) translate(0.0 0.0)');
 });
 
 test('no verb yet: a square and a circle stand apart, with a gap and no relation', () => {
@@ -45,14 +46,6 @@ test('rng is stable and in [0, 1)', () => {
     const v = a();
     assert.equal(v, b());
     assert.ok(v >= 0 && v < 1);
-  }
-});
-
-test('commission: the smaller shape sits inside the larger one', () => {
-  for (const s of slugs) {
-    const [A, B] = buildShapes(s, ['commission']);
-    assert.notEqual(A.t, B.t);
-    assert.ok(Math.abs(B.x - A.x) + B.e <= A.e + 0.01 && Math.abs(B.y - A.y) + B.e <= A.e + 0.01, s);
   }
 });
 
@@ -82,7 +75,7 @@ test('steward: one shape holds two or three smaller ones', () => {
 });
 
 test('two verbs chain: three or more shapes, and every marker fits its box', () => {
-  const pairs: Verb[][] = [['commission', 'convene'], ['convene', 'translate'], ['steward', 'commission']];
+  const pairs: Verb[][] = [['steward', 'convene'], ['convene', 'translate'], ['steward', 'translate']];
   for (const s of slugs.slice(0, 40)) for (const verbs of pairs) {
     const g = markerGeometry(s, verbs, 120, 84);
     assert.ok(g.paths.length >= 3);
