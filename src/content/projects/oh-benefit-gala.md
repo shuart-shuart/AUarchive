@@ -8,4 +8,5 @@ featured: false
 published: false
 origin: prior-experience
 ---
-[PROJECT DESCRIPTION PENDING REVIEW]
+
+The 2023 OH! Open House benefit gala brought together four artist–chef collaborations. Producing and project management supported the event and its fundraising objectives.
