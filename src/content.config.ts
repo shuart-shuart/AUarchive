@@ -16,6 +16,9 @@ const projects = defineCollection({
     origin: z
       .enum(['studio', 'prior-experience', 'unverified'])
       .default('unverified'),
+    // Names stay hidden on the public site until someone has checked them
+    // against source records and the people and organisations concerned.
+    creditsVerified: z.boolean().default(false),
     collaborators: z.array(z.string()).default([]),
     partners: z.array(z.string()).default([]),
   }),

@@ -10,6 +10,7 @@ import '../styles/global.css';
 import '../styles/logo.css';
 import '../styles/marker.css';
 import Logo from '../components/Logo.astro';
+import { isPreviewBuild } from '../lib/records';
 const {
   title = 'another unit / 拙研坊',
   description = 'Independent producing studio for contemporary art and culture in Singapore.',
@@ -24,6 +25,7 @@ const base = import.meta.env.BASE_URL;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {isPreviewBuild && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={base + 'favicon.svg'} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={title} />

@@ -4,16 +4,9 @@ import ProjectMarker from '../../components/ProjectMarker.astro';
 import Plate from '../../components/Plate.astro';
 import ArchiveImage from '../../components/ArchiveImage.astro';
 import { getCollection, render } from 'astro:content';
+import { getPublicProjects, creditsVisible, isEditing, formatYears, originLabel } from '../../lib/records';
 export async function getStaticPaths() {
-  return (
-    await getCollection(
-      'projects',
-      ({ data }) =>
-        data.published ||
-        import.meta.env.DEV ||
-        import.meta.env.PUBLIC_AU_PREVIEW === 'true',
-    )
-  ).map((project) => ({ params: { slug: project.id }, props: { project } }));
+  return (await getPublicProjects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 const { project } = Astro.props;
 const d = project.data;
@@ -26,15 +19,7 @@ const plates = await getCollection(
 const documentation = (await getCollection('documentation', ({data}) => data.project === project.id && data.approved && data.rights === 'cleared')).sort((a,b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 const comics = documentation.filter(r => r.data.kind === 'drawn' && r.data.grouping === 'comic');
 const images = documentation.filter(r => !comics.includes(r));
-const related = (
-  await getCollection(
-    'projects',
-    ({ data }) =>
-      data.published ||
-      import.meta.env.DEV ||
-      import.meta.env.PUBLIC_AU_PREVIEW === 'true',
-  )
-)
+const related = (await getPublicProjects())
   .filter(
     (p) => p.id !== project.id && p.data.tags.some((t) => d.tags.includes(t)),
   )
@@ -51,7 +36,7 @@ const related = (
           ? 'Studio project'
           : 'Project record · origin to verify'}
     </p>
-    <div class="project-head">
+    <div class:list={['project-head', d.verbs.length === 0 && 'project-head--plain']}>
       <ProjectMarker
         slug={project.id}
         verbs={d.verbs}
@@ -60,26 +45,28 @@ const related = (
       />
       <div>
         <h1>{d.title}</h1>
-        <p class="mono">
-          {d.yearStart}
-          {d.yearEnd && d.yearEnd !== d.yearStart ? '–' + d.yearEnd : ''} ·{' '}
-          {d.role}
+        <p class="mono nowrap">
+          {formatYears(d.yearStart, d.yearEnd)} · {originLabel[d.origin]}
         </p>
-        <p class="label">{d.verbs.join(' / ') || 'Verbs not assigned'}</p>
+        <p class="mono">{d.role}</p>
+        {d.verbs.length > 0 && <p class="label">{d.verbs.join(' / ')}</p>}
       </div>
     </div>
     {comics.map((record, i) => <ArchiveImage record={record} number={i+1} lead={i===0} />)}
     <div class="prose">
       <Content />
     </div>
-    <p class="label">{d.tags.join(' / ')}</p>
+    {d.tags.length > 0 && <p class="label">{d.tags.join(' / ')}</p>}
   </article>
   {plates.slice(0, 2).map((p, i) => (
     <Plate plate={p.data} number={i + 1} />
   ))}
-  {(d.collaborators.length > 0 || d.partners.length > 0) && (
-    <section class="unit">
+  {(d.collaborators.length > 0 || d.partners.length > 0) && creditsVisible(d) && (
+    <section class="unit unit--minor">
       <h2>Project credits</h2>
+      {isEditing && !d.creditsVerified && (
+        <p class="label">Editing view only: these names are not verified and are hidden on the public site.</p>
+      )}
       {d.collaborators.length > 0 && (
         <>
           <p class="label">People</p>
@@ -95,9 +82,9 @@ const related = (
       <p class="label">Project-specific credits; not studio affiliations.</p>
     </section>
   )}
-  {images.length > 0 && <section class="unit"><h2>Documentation</h2>{images.map((record,i) => <ArchiveImage record={record} number={comics.length+i+1} lead={comics.length===0 && i===0} />)}</section>}
+  {images.length > 0 && <section class="unit unit--minor"><h2>Documentation</h2>{images.map((record,i) => <ArchiveImage record={record} number={comics.length+i+1} lead={comics.length===0 && i===0} />)}</section>}
   {related.length > 0 && (
-    <section class="unit unit--related">
+    <section class="unit unit--minor unit--related">
       <h2>Related projects</h2>
       {related.map((p) => (
         <p>
