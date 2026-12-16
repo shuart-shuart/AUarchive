@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { record: CollectionEntry<'documentation'>; number: number; lead?: boolean }
+const { record, number, lead = false } = Astro.props;
+const d = record.data;
+const base = import.meta.env.BASE_URL;
+const asset = (s: string) => base + s.replace(/^\/+/, '');
+const srcset = (format: string) => d.derivatives.filter(v => v.format === format).map(v => asset(v.src) + ' ' + v.width + 'w').join(', ');
+const comic = d.kind === 'drawn' && d.grouping === 'comic';
+---
+{d.approved && d.rights === 'cleared' && (
+  <figure class:list={['archive-image', { 'has-panels': comic && d.panels.length > 0 }]}>
+    <a class="full-image" href={asset(d.image)} aria-label={'View full image: ' + d.alt}>
+      <picture>
+        {['avif', 'webp'].map(format => srcset(format) && <source type={'image/' + format} srcset={srcset(format)} sizes="(max-width: 700px) 100vw, 1000px" />)}
+        <img src={asset(d.image)} alt={d.alt} width={d.width} height={d.height} loading={lead ? 'eager' : 'lazy'} decoding="async" />
+      </picture>
+    </a>
+    {comic && d.panels.length > 0 && (
+      <div class="comic-panels" aria-hidden="true">
+        {d.panels.map(p => (
+          <div class="comic-panel" style={`aspect-ratio:${d.width*p.width}/${d.height*p.height};`}>
+            <img src={asset(d.image)} alt="" loading="lazy" style={`width:${100/p.width}%;left:${-100*p.x/p.width}%;top:${-100*p.y/p.height}%;`} />
+          </div>
+        ))}
+      </div>
+    )}
+    <figcaption><span class="label">{d.figure || 'FIG. ' + String(number).padStart(2, '0')}</span> {d.caption}<br/><span class="label">{d.kind === 'drawn' ? 'Drawn by' : 'Credit'}: {d.credit}</span></figcaption>
+  </figure>
+)}
+<style>
+.archive-image { margin: 2rem 0; }
+.full-image { display: block; }
+.full-image img { display:block; width:100%; height:auto; object-fit:contain; }
+figcaption { margin-top:.75rem; }
+.comic-panels { display:none; }
+@media (max-width: 700px) {
+  .has-panels .full-image { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .has-panels .full-image:focus { position:static; width:auto; height:auto; clip-path:none; }
+  .comic-panels { display:grid; gap:1rem; }
+  .comic-panel { position:relative; overflow:hidden; }
+  .comic-panel img { position:absolute; max-width:none; height:auto; }
+}
+</style>
