@@ -3,9 +3,10 @@ title: "Process: Roving Ideas"
 yearStart: 2022
 yearEnd: 2023
 role: "Producer"
-tags: []
+tags: ["Publishing","Artist commissioning","Public programmes"]
 featured: true
 published: false
 origin: prior-experience
 ---
-[PROJECT DESCRIPTION PENDING REVIEW]
+
+A Singapore Art Week project bringing together text-based instructions from 36 artists. Producing supported the development and presentation of these contributions, in collaboration with gideon-jamie.
