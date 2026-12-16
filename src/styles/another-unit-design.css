@@ -309,3 +309,10 @@ h1, .h1 { font-family: var(--font-read); font-weight: 400; font-size: var(--text
 .ledger + a { display: inline-flex; align-items: center; min-height: var(--target); }
 @media(max-width: 860px) { .site-header { flex-wrap: wrap; gap: var(--s1); } .site-nav { flex-wrap: wrap; } .page { --section-gap: var(--s3); } }
 @media(max-width: 520px) { .intro { grid-template-columns: 1fr; } .intro .mark-cjk { grid-column: 1; grid-row: 1; justify-self: end; } .intro-copy { grid-row: 2; } }
+
+/* 13. Ethos — three equal conceptual anchors */
+:root { --ethos-mark-size: clamp(4rem, 10vw, 8rem); }
+.ethos { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,3fr); align-items:start; gap:var(--s3); padding:var(--s3); }
+.ethos .mark-cjk { font-size:var(--ethos-mark-size); color:var(--accent); line-height:1.1; }
+.ethos h2 { margin-block:var(--s1); }
+@media(max-width:520px){.ethos{grid-template-columns:1fr;gap:var(--s1);padding:var(--s2);}}
