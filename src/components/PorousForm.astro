@@ -1,0 +1,119 @@
+---
+interface Props {
+  shape: 'square' | 'circle';
+  class?: string;
+}
+const { shape, class: extra } = Astro.props;
+---
+
+<porous-form class:list={[shape, extra]} aria-hidden="true">
+  {[0, 1].map((layer) => (
+    <img
+      alt=""
+      width="640"
+      height="640"
+      src={import.meta.env.BASE_URL + 'grain/' + shape + '-' + layer + '.webp'}
+    />
+  ))}
+</porous-form>
+<style>
+  porous-form {
+    display: block;
+    position: absolute;
+    aspect-ratio: 1;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  img {
+    max-width: none;
+    mix-blend-mode: multiply;
+    width: 119.4%;
+    height: auto;
+    position: absolute;
+    left: -9.7%;
+    top: -9.7%;
+  }
+  porous-form::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .square::before {
+    background:
+      linear-gradient(to right, var(--ink), transparent 88%) top left / 100% 1px
+        no-repeat,
+      linear-gradient(var(--ink), transparent 95%) top left / 1px 100% no-repeat;
+  }
+  .circle::before {
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    mask-image: conic-gradient(
+      from -38deg,
+      transparent,
+      #000 22%,
+      transparent 43% 100%
+    );
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.identity[data-ready]) img:last-child {
+      animation: drift 14s ease-in-out infinite;
+    }
+    :global(.identity[data-motion='open']) img:last-child {
+      animation-name: open;
+      animation-duration: 16s;
+    }
+    :global(.identity[data-motion='gather']) img:last-child {
+      animation-name: gather;
+      animation-duration: 12s;
+    }
+    .square {
+      --direction: 1;
+    }
+    .circle {
+      --direction: -1;
+    }
+    :global(.identity[data-paused]) img:last-child {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes drift {
+    0%,
+    15%,
+    90%,
+    100% {
+      transform: none;
+    }
+    52%,
+    60% {
+      transform: translate(calc(6% * var(--direction)), -3%);
+      opacity: 0.58;
+    }
+  }
+  @keyframes open {
+    0%,
+    12%,
+    95%,
+    100% {
+      transform: none;
+    }
+    48%,
+    64% {
+      transform: translateX(calc(-15% * var(--direction)));
+      opacity: 0.42;
+    }
+  }
+  @keyframes gather {
+    0%,
+    12%,
+    92%,
+    100% {
+      transform: translate(calc(-8% * var(--direction)), -7%);
+      opacity: 0.32;
+    }
+    49%,
+    65% {
+      transform: translate(calc(12% * var(--direction)), 3%);
+      opacity: 1;
+    }
+  }
+</style>

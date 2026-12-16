@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Wordmark from '../components/Wordmark.astro';
+export function getStaticPaths() {
+  return import.meta.env.DEV ||
+    (process.env.AU_DESIGN_LAB === 'true' &&
+      import.meta.env.PUBLIC_AU_PREVIEW === 'true')
+    ? [{ params: { lab: 'design-lab' } }]
+    : [];
+}
+---
+
+<Base title="Design laboratory | another unit">
+  <section>
+    <h1>Design laboratory</h1>
+    <form>
+      {Object.entries({
+        Composition: ['Displaced', 'Stacked'],
+        Motion: ['Displace', 'Open', 'Gather'],
+      }).map(([title, options]) => (
+        <fieldset>
+          <legend class="label">{title}</legend>
+          {options.map((item, i) => (
+            <label>
+              <input
+                type="radio"
+                name={title.toLowerCase()}
+                value={item.toLowerCase()}
+                checked={i === 0}
+              />
+              {item}
+            </label>
+          ))}
+        </fieldset>
+      ))}
+    </form>
+    <p class="mono">Reduced motion is active. The grain stays still.</p>
+    <Wordmark />
+  </section>
+</Base>
+<style>
+  h1 {
+    font-size: 1.6rem;
+  }
+  form {
+    margin-block: 1rem 2rem;
+    justify-content: space-between;
+  }
+  fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  label {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 1rem;
+    cursor: pointer;
+  }
+  input {
+    accent-color: var(--ink);
+    margin: 0 0.4rem 0 0;
+  }
+  section :global(.identity) {
+    max-width: min(100%, 98vh);
+    margin: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mono {
+      display: none;
+    }
+  }
+</style>
+<script>
+  const form = document.querySelector('form')!;
+  const mark = document.querySelector<HTMLElement>('.identity')!;
+  function update() {
+    const values = new FormData(form);
+    mark.dataset.composition = String(values.get('composition'));
+    mark.dataset.motion = String(values.get('motion'));
+  }
+  form.addEventListener('change', update);
+  window.addEventListener('pageshow', update);
+</script>

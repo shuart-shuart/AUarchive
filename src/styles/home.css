@@ -41,19 +41,6 @@
 }
 .plate__note * { fill: none; stroke: var(--ink); stroke-opacity: 0.6; stroke-width: 1; vector-effect: non-scaling-stroke; }
 
-/* practice: four verbs step down a stair */
-.practice .verbs { margin: 28px 0 36px; }
-.verbs .verb {
-  grid-column: span 4;
-  border-top: var(--rule);
-  padding-top: 18px;
-}
-.verbs .verb--2 { margin-top: 70px; }
-.verbs .verb--3 { margin-top: 140px; }
-.verb .au-marker { height: 76px; width: auto; margin-bottom: 8px; }
-.verb h3 { margin: 0 0 6px; }
-.practice { padding-bottom: 130px; }
-
 /* projects list */
 .projects__body { grid-column: 2 / 13; }
 .projects__body h2 { margin-bottom: 22px; }
@@ -75,6 +62,13 @@
 .hrow__when { display: grid; gap: 2px; }
 .hrow__role { color: var(--muted); }
 .hrow__mk .au-marker { max-width: 100%; }
+
+@media (max-width: 1000px) {
+  .hrow { grid-template-columns: 96px minmax(0, 1fr); gap: 2px 14px; }
+  .hrow__mk { grid-row: 1 / 4; }
+  .hrow__when, .hrow__title, .hrow__role { grid-column: 2; }
+  .hrow__when { grid-auto-flow: column; justify-content: start; gap: 12px; }
+}
 
 /* testimony */
 .testimony { margin-inline: clamp(0px, 8vw, 120px); }
@@ -116,16 +110,7 @@
   .plate--b { margin-left: 22px; }
   .plate--c { margin-left: 44px; }
   .plate__note { right: -4%; }
-  .verbs.g12 { display: grid; grid-template-columns: 1fr; gap: 0; }
-  .verbs .verb { grid-column: auto; margin-top: 0 !important; margin-left: 0; padding: 14px 0 18px; display: grid; grid-template-columns: 96px 1fr; column-gap: 14px; }
-  .verbs .verb--2 { margin-left: 22px; }
-  .verbs .verb--3 { margin-left: 44px; }
-  .verb .au-marker { grid-row: 1 / 5; height: auto; width: 96px; }
-  .practice { padding-bottom: 56px; }
-  .hrow { grid-template-columns: 96px minmax(0, 1fr); gap: 2px 14px; }
-  .hrow__mk { grid-row: 1 / 4; }
-  .hrow__when, .hrow__title, .hrow__role { grid-column: 2; }
-  .hrow__when { grid-auto-flow: column; justify-content: start; gap: 12px; }
+
   .tallies-wrap .tallies { display: block; margin-top: 56px; }
   .tallies .tally--2 { margin: 28px 0 0 20px; }
   .tallies .tally--3 { margin: 36px 0 0; }
@@ -136,7 +121,6 @@
   .wt__side { margin: 14px 0 0 0; }
   .wt__shapes { left: 0; }
 }
-@media (max-width: 360px) { .verbs .verb { grid-template-columns: 1fr; } .verb .au-marker { grid-row: auto; } }
 
 /* About and Work Together: the same grid and the same grain.
    .display is a big grain headline; .stair steps three or four blocks down and across. */
@@ -185,3 +169,7 @@
   .step__char { margin-top: 36px; }
   .wt--mail .wt__link { font-size: clamp(1.3rem, 6.6vw, 2rem); }
 }
+/* Keep the older grain treatments still on the studio landing page. */
+.site-header--home + main :is(.hot, .au-dots, .au-marker__grain),
+.site-header--home + main .photo-placeholder::before { animation: none; }
+.site-header--home + main .hot { filter: none; }

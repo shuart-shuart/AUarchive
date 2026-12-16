@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
+import Wordmark from '../components/Wordmark.astro';
 import HomeLedger from '../components/HomeLedger.astro';
-import ProjectMarker from '../components/ProjectMarker.astro';
+import Practice from '../components/Practice.astro';
 import MarkerKey from '../components/MarkerKey.astro';
 import Closing from '../components/Closing.astro';
 import { getCollection } from 'astro:content';
@@ -27,19 +27,11 @@ const projects = (
 const notes = (await getCollection('notes', ({ data }) => data.published))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 2);
-const verbs = [
-  ['Convene', 'Bring people, ideas and resources together to create shared ground.'],
-  ['Translate', 'Work across languages, contexts and ways of working, without losing the nuance.'],
-  [
-    'Steward',
-    'Initiate, commission and carry artistic ideas into the world, caring for the conditions that sustain them.',
-  ],
-] as const;
 ---
 
 <Base home>
   <section class="hero">
-    <Logo variant="hero" />
+    <Wordmark />
   </section>
   <section class="g12 intro">
     <p class="label gut">Singapore · Producing experience since 2015</p>
@@ -51,8 +43,9 @@ const verbs = [
         meaningful.
       </p>
       <p class="read">
-        We create the conditions for ideas to take shape and connect with
-        audiences.
+        Working across languages, disciplines and ways of working, we create the conditions for ideas to take shape, encounter others and grow.
+      </p>
+      <p class="read">Our practice is grounded in a willingness to get our hands dirty, break new ground and make common ground.
       </p>
       <a class="more" href={base + 'work-together/'}>Work Together →</a>
     </div>
@@ -81,21 +74,7 @@ const verbs = [
       ))}
     </section>
   )}
-  <section class="practice">
-    <p class="label">01 · Practice</p>
-    <h2>What we do together</h2>
-    <div class="g12 verbs">
-      {verbs.map(([v, c], i) => (
-        <article class={`verb verb--${i + 1}`}>
-          <ProjectMarker slug={'verb-' + v.toLowerCase()} verbs={[v.toLowerCase() as any]} width={110} height={76} />
-          <p class="label">0{i + 1}</p>
-          <h3>{v}</h3>
-          <p>{c}</p>
-        </article>
-      ))}
-    </div>
-    <a class="more" href={base + 'about/'}>拙 · 研 · 坊 / Our ethos →</a>
-  </section>
+  <Practice />
   <section class="g12 projects">
     <p class="label gut">02 · Selected projects</p>
     <div class="projects__body">
