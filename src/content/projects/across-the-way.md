@@ -7,6 +7,7 @@ tags: ["Public programmes"]
 featured: false
 published: false
 origin: prior-experience
+collaborators: ["Salty Ng Xi Jie","Kimberly Shen"]
+partners: []
 ---
-
 A project by Salty Ng Xi Jie, curated by Kimberly Shen. Producing supported a programme of five performances and workshops.
