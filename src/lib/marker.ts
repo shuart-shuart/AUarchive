@@ -2,14 +2,15 @@
  * Project markers: a small square-and-circle drawing for each project.
  *
  * - The relation between the shapes comes from the project's `verbs`
- *   (commission, convene, translate, steward). Nothing else decides it.
+ *   (convene, translate, steward). Nothing else decides it.
+ *   Commission used to be a fourth verb; it now belongs to Steward ("initiate, commission and carry").
  * - Sizes, side and stagger come from a seed made of the project slug,
  *   so the same slug and verbs always draw the same marker.
  * - Never feed figures, funding, headcount or anything provisional in here.
  *
  * Pure functions, no dependencies. Port of the design mockup generator.
  */
-export type Verb = 'commission' | 'convene' | 'translate' | 'steward';
+export type Verb = 'convene' | 'translate' | 'steward';
 type Kind = 's' | 'c'; // square | circle
 export interface Shape { t: Kind; x: number; y: number; e: number } // e = half side or radius
 
@@ -34,14 +35,6 @@ const mk = (t: Kind, x: number, y: number, e: number): Shape => ({ t, x, y, e })
 /** Shapes placed relative to A for one verb. */
 function place(rel: Verb, A: Shape, r: () => number): Shape[] {
   const bt = opp(A.t), ea = A.e;
-  if (rel === 'commission') {
-    // grows out of: small shape sits inside, tangent to one inner side
-    const eb = ea * (0.38 + 0.1 * r());
-    const d = ea - eb * (A.t === 'c' && bt === 's' ? 1.414 : 1);
-    let ang = r() * 2 * Math.PI;
-    ang = Math.round(ang / (Math.PI / 4)) * (Math.PI / 4);
-    return [mk(bt, A.x + d * Math.cos(ang) * 0.98, A.y + d * Math.sin(ang) * 0.98, eb)];
-  }
   if (rel === 'convene') {
     // overlap; the overlap stays empty in the flat state
     const eb = ea * (0.8 + 0.25 * r());

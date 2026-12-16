@@ -9,8 +9,10 @@ const projects = defineCollection({
     role: z.string(),
     tags: z.array(z.string()),
     verbs: z
-      .array(z.enum(['commission', 'convene', 'translate', 'steward']))
+      .array(z.enum(['convene', 'translate', 'steward']))
       .default([]),
+    // The verbs as first assigned (when Commission was a fourth verb). Kept for reference; never shown.
+    verbsBefore: z.array(z.string()).optional(),
     featured: z.boolean().default(false),
     published: z.boolean().default(false),
     origin: z
