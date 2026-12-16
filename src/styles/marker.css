@@ -7,3 +7,8 @@
 a:hover .au-marker path, a:focus-visible .au-marker path, .au-marker--strong path { stroke-opacity: 1; }
 .au-marker--flat path { fill: var(--ink); fill-rule: evenodd; stroke: none; }
 .ledger tr:is(:hover, :focus-within) .au-marker path { stroke-opacity: 1; }
+
+/* Grain fill: random round dots inside the shapes, shown when the row or link is hovered or focused. */
+.au-marker .au-marker__grain { fill: url(#au-dA); fill-rule: evenodd; stroke: none; opacity: 0; animation: au-dots 0.6s step-end infinite; }
+a:hover .au-marker__grain, a:focus-visible .au-marker__grain { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .au-marker .au-marker__grain { animation: none; } }

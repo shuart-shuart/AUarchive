@@ -4,10 +4,11 @@
  * With no verb assigned the two shapes stand apart (a state, not a relation; see MarkerKey).
  * Decorative (aria-hidden). Always print the verbs as text somewhere nearby, because the drawing alone is not accessible.
  * Import ../styles/marker.css once in the layout.
+ * grain: adds a dot fill that shows on hover or focus of the nearest link (see marker.css).
  */
 import { markerGeometry, type Verb } from '../lib/marker';
-interface Props { slug: string; verbs?: Verb[]; width?: number; height?: number; flat?: boolean; strong?: boolean; class?: string }
-const { slug, verbs = [], width = 120, height = 84, flat = false, strong = false, class: cls = '' } = Astro.props;
+interface Props { slug: string; verbs?: Verb[]; width?: number; height?: number; flat?: boolean; strong?: boolean; grain?: boolean; class?: string }
+const { slug, verbs = [], width = 120, height = 84, flat = false, strong = false, grain = false, class: cls = '' } = Astro.props;
 const g = markerGeometry(slug, verbs, width, height);
 ---
 {g.paths.length > 0 && (
@@ -15,6 +16,7 @@ const g = markerGeometry(slug, verbs, width, height);
      viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden="true" focusable="false">
   <g transform={g.transform}>
     {flat ? <path d={g.flat} /> : g.paths.map((d) => <path d={d} />)}
+    {grain && !flat && <path class="au-marker__grain" d={g.flat} />}
   </g>
 </svg>
 )}

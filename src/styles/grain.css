@@ -1,0 +1,69 @@
+/* Grain: dots that move by seed. Three seeds in turn, 0.2s each (a 0.6s loop), which reads as random.
+   Reduced motion: one still seed.
+   .hot       a display word that gives off grain and a rising plume (the filter does it; text stays real text)
+   .au-dots   fill pattern for marker hover and shapes (see GrainDefs.astro)
+   Photo placeholders: round dots that thin out toward one corner. */
+.hot {
+  display: inline-block;
+  filter: url(#hot0);
+  animation: hot-seed 0.6s step-end infinite;
+}
+@keyframes hot-seed {
+  0% { filter: url(#hot0); }
+  33.33% { filter: url(#hot1); }
+  66.66% { filter: url(#hot2); }
+}
+@keyframes hotm-seed {
+  0% { filter: url(#hotm0); }
+  33.33% { filter: url(#hotm1); }
+  66.66% { filter: url(#hotm2); }
+}
+@keyframes plume-seed {
+  0% { filter: url(#plume0); }
+  33.33% { filter: url(#plume1); }
+  66.66% { filter: url(#plume2); }
+}
+@keyframes plumem-seed {
+  0% { filter: url(#plumem0); }
+  33.33% { filter: url(#plumem1); }
+  66.66% { filter: url(#plumem2); }
+}
+@keyframes au-dots {
+  0% { fill: url(#au-dA); }
+  33.33% { fill: url(#au-dB); }
+  66.66% { fill: url(#au-dC); }
+}
+@keyframes ph-seed {
+  0% { background-image: var(--grain-0); }
+  33.33% { background-image: var(--grain-1); }
+  66.66% { background-image: var(--grain-2); }
+}
+@media (max-width: 700px) {
+  .hot { filter: url(#hotm0); animation-name: hotm-seed; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hot, .au-dots { animation: none; }
+}
+/* Dot-field photo placeholder (replaces the striped box). --ph-mask sets where the dots thin out. */
+.photo-placeholder {
+  position: relative;
+  overflow: hidden;
+}
+.photo-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-0);
+  background-size: 240px 240px;
+  -webkit-mask-image: var(--ph-mask, linear-gradient(200deg, #000, transparent 80%));
+  mask-image: var(--ph-mask, linear-gradient(200deg, #000, transparent 80%));
+  animation: ph-seed 0.6s step-end infinite;
+}
+.photo-placeholder > * { position: relative; }
+.photo-placeholder--a { --ph-mask: linear-gradient(200deg, #000 30%, transparent 88%); }
+.photo-placeholder--b { --ph-mask: radial-gradient(ellipse at 72% 28%, #000 25%, transparent 78%); }
+.photo-placeholder--c { --ph-mask: linear-gradient(90deg, transparent 6%, #000 70%); }
+@media (prefers-reduced-motion: reduce) {
+  .photo-placeholder::before { animation: none; }
+}
+.au-dots { fill: url(#au-dA); animation: au-dots 0.6s step-end infinite; }

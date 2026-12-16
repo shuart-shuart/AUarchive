@@ -14,6 +14,7 @@ const label = 'another unit / 拙研坊';
 ---
 {variant === 'hero' ? (
   <span class:list={['au-logo', 'au-logo--hero', cls]} role="img" aria-label={label}>
+    {tone === 'ink' && <img class="au-logo__plume" src={`${base}lockup-text-ink.svg`} alt="" aria-hidden="true" width={W} height={H} decoding="async" />}
     <img class="au-logo__base" src={`${base}lockup-base-${tone}.svg`} alt="" width={W} height={H} />
     {[0, 1, 2].map((i) => (
       <img class={`au-logo__grain au-logo__grain--${i}`} src={`${base}lockup-grain-${i}-${tone}.svg`}

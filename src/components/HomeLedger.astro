@@ -1,0 +1,30 @@
+---
+/**
+ * Homepage project list: whole row is one link. Marker (grain fills it on hover), years and origin,
+ * title, credited role and verbs as text. The drawing is decoration; the verbs are always printed.
+ * The Projects page keeps the full table (ProjectLedger).
+ */
+import ProjectMarker from './ProjectMarker.astro';
+import { formatYears, originLabel } from '../lib/records';
+interface Props { projects: any[] }
+const { projects } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<ul class="hrows">
+  {projects.map((p) => (
+    <li>
+      <a class="hrow" href={base + 'projects/' + p.id + '/'}>
+        <span class="hrow__mk"><ProjectMarker slug={p.id} verbs={p.data.verbs} width={120} height={72} grain /></span>
+        <span class="hrow__when">
+          <span class="label nowrap">{formatYears(p.data.yearStart, p.data.yearEnd)}</span>
+          <span class="label">{originLabel[p.data.origin as keyof typeof originLabel]}</span>
+        </span>
+        <span class="hrow__title">{p.data.title}</span>
+        <span class="hrow__role label">
+          {p.data.role}
+          {p.data.verbs.length > 0 && <><br />{p.data.verbs.join(' / ')}</>}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

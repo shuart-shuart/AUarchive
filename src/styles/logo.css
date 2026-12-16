@@ -3,12 +3,16 @@
    Reduced motion: one still scatter. */
 .au-logo--hero { position: relative; display: block; width: 100%; aspect-ratio: 776.8 / 320.7; }
 .au-logo--hero img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.au-logo--hero { overflow: visible; }
+/* Plume: dots rising off the letters, thinning out (filter on a letters-only copy, dots only). */
+.au-logo__plume { filter: url(#plume0); animation: plume-seed 0.6s step-end infinite; pointer-events: none; }
+@media (max-width: 700px) { .au-logo__plume { filter: url(#plumem0); animation-name: plumem-seed; } }
 .au-logo__grain { opacity: 0; animation: au-seed 0.6s step-end infinite; }
 .au-logo__grain--1 { animation-delay: 0.2s; }
 .au-logo__grain--2 { animation-delay: 0.4s; }
 @keyframes au-seed { 0% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .au-logo__grain { animation: none; }
+  .au-logo__grain, .au-logo__plume { animation: none; }
   .au-logo--hero .au-logo__grain--1, .au-logo--hero .au-logo__grain--2 { display: none; }
   .au-logo__grain--0 { opacity: 1; }
 }
