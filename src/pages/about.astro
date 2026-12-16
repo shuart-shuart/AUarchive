@@ -9,11 +9,13 @@ const base = import.meta.env.BASE_URL;
   <section class="studio">
     <small class="rail">01 / About the studio</small>
     <h1>
-      <span class="halo" aria-hidden="true">
-        A workshop for
-        <br />
-        ongoing enquiry.
-      </span>
+      {['halo', 'edge'].map((layer) => (
+        <span class={layer} aria-hidden="true">
+          A workshop for
+          <br />
+          ongoing enquiry.
+        </span>
+      ))}
       A workshop for
       <br />
       ongoing enquiry.

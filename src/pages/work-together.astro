@@ -7,13 +7,15 @@ const base = import.meta.env.BASE_URL;
   <section class="hello">
     <small class="rail">01 / Contact</small>
     <h1 class="display">
-      <b class="halo" aria-hidden="true">
-        Come say hi,
-        <br />
-        <span>and we might</span>
-        <br />
-        <em>make together.</em>
-      </b>
+      {['halo', 'edge'].map((layer) => (
+        <b class={layer} aria-hidden="true">
+          Come say hi,
+          <br />
+          <span>and we might</span>
+          <br />
+          <em>make together.</em>
+        </b>
+      ))}
       Come say hi,
       <br />
       <span>and we might</span>

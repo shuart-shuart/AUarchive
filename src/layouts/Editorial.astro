@@ -66,32 +66,45 @@ const description =
             ))}
           </pattern>
         )}
-        <filter id="fuzz" x="-12%" y="-35%" width="124%" height="170%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="soft" />
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency=".54"
-            numOctaves="2"
-            result="noise"
-          />
-          <feColorMatrix
-            type="matrix"
-            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 -.5"
-            result="dots"
-          />
-          <feComposite
-            in="soft"
-            in2="dots"
-            operator="arithmetic"
-            k2="5"
-            k3="-4"
-            k4="-.65"
-          />
-          <feMerge>
-            <feMergeNode />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
+        {/* Only the lab swatch includes its own solid lettering. */}
+        {[
+          { id: 'fuzz', blur: 4 },
+          { id: 'ink-edge', blur: 5 },
+          { id: 'ink-fine', blur: 2.4 },
+        ].map(({ id, blur }) => (
+          <filter id={id} x="-12%" y="-35%" width="124%" height="170%">
+            <feGaussianBlur
+              in="SourceAlpha"
+              stdDeviation={blur}
+              result="soft"
+            />
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency=".54"
+              numOctaves="2"
+              result="noise"
+            />
+            <feColorMatrix
+              type="matrix"
+              values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 -.5"
+              result="dots"
+            />
+            <feComposite
+              in="soft"
+              in2="dots"
+              operator="arithmetic"
+              k2={id === 'fuzz' ? 5 : 5.6}
+              k3="-4"
+              k4="-.65"
+            />
+            {id === 'fuzz' && (
+              <feMerge>
+                <feMergeNode />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            )}
+          </filter>
+        ))}
       </defs>
     </svg>
     <a href="#main" class="skip">

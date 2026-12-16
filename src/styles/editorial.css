@@ -1321,7 +1321,8 @@ h2 .arrow:after,
   top: 53%;
   width: 34%;
 }
-.mark .han {
+.mark .han,
+.mark img.edge {
   width: 10.4%;
 }
 .mark .zhuo {
@@ -1392,7 +1393,7 @@ h2 .arrow:after,
 .studio {
   container-type: inline-size;
 }
-.studio .halo {
+.studio :is(.halo, .edge) {
   position: absolute;
   inset: 0;
 }
@@ -1503,7 +1504,7 @@ h2 .arrow:after,
   position: relative;
   filter: none;
 }
-.display .halo {
+.display :is(.halo, .edge) {
   position: absolute;
   inset: 0;
   font: inherit;
@@ -1635,5 +1636,67 @@ main a {
 @media (max-width: 700px) {
   .on-paper .title h1.short {
     font-size: 17vw;
+  }
+}
+
+/* Keep the inner ink independent of the loose outer halo and solid outlines.
+   Move only composited layers so the noise seed stays stable. */
+.edge,
+.mark .edge {
+  pointer-events: none;
+  filter: url(#ink-edge);
+  opacity: 0.84;
+}
+/* Narrow counters need less ink than the open Latin strokes. */
+.mark img.edge {
+  --ink-strength: 0.38;
+  opacity: var(--ink-strength);
+}
+@media (max-width: 700px) {
+  .mark img.edge {
+    --ink-strength: 0.25;
+  }
+}
+.lab .hero:not([data-type='b']) .mark img.edge {
+  display: none;
+}
+@media (max-width: 700px) {
+  .edge,
+  .mark .edge {
+    filter: url(#ink-fine);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .edge {
+    animation: ink-pulse 4.8s ease-in-out infinite;
+  }
+  .w1.edge,
+  .edge.yan {
+    animation-delay: -2.4s;
+  }
+  .edge.zhuo {
+    animation-delay: -1.2s;
+  }
+  .edge.fang {
+    animation-delay: -3.6s;
+  }
+}
+@keyframes ink-pulse {
+  0%,
+  100% {
+    transform: translate(-0.13cqw, 0.06cqw);
+    opacity: calc(var(--ink-strength, 1) * 0.74);
+  }
+  24% {
+    transform: translate(0.1cqw, -0.19cqw);
+    opacity: calc(var(--ink-strength, 1) * 1);
+  }
+  51% {
+    transform: translate(0.21cqw, 0.09cqw);
+    opacity: calc(var(--ink-strength, 1) * 0.82);
+  }
+  78% {
+    transform: translate(-0.06cqw, 0.18cqw);
+    opacity: calc(var(--ink-strength, 1) * 0.96);
   }
 }
