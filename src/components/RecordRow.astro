@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectMarker from './ProjectMarker.astro';
+import { originLabel, formatYears } from '../lib/records';
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const {
+  project: { id, data: d },
+} = Astro.props;
+---
+
+<details
+  class="record"
+  data-year={d.yearStart}
+  data-end={d.yearEnd ?? d.yearStart}
+  data-origin={d.origin}
+  data-tags={JSON.stringify(d.tags)}
+>
+  <summary>
+    <ProjectMarker slug={id} verbs={d.verbs} height={70} grain />
+    <time>{formatYears(d.yearStart, d.yearEnd)}</time>
+    <strong>{d.title}</strong>
+    <span>{d.role}</span>
+  </summary>
+  <div class="meta">
+    <small>
+      {originLabel[d.origin]}
+      {!d.published && ' / Draft'}
+    </small>
+    <p>{d.tags.join(' · ')}</p>
+    <p>{d.verbs.join(' / ')}</p>
+    <a href={import.meta.env.BASE_URL + 'projects/' + id + '/'}>{d.title} ↗</a>
+  </div>
+</details>
