@@ -7,6 +7,7 @@ tags: ["Public art","Artist commissioning","Public programmes"]
 featured: true
 published: false
 origin: prior-experience
+collaborators: []
+partners: ["gideon-jamie"]
 ---
-
 A mobile music truck project for Singapore Art Week, bringing commissioned artistic work into public spaces. Creative producing included working with artists, schools and gideon-jamie.
