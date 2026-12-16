@@ -1,4 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import {getCollection} from 'astro:content';
+const notes=(await getCollection('notes',({data})=>data.published)).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
 ---
-<Base title="Notes | another unit"><h1>Notes</h1></Base>
+<Base title="Notes | another unit"><section class="unit unit--anchored"><p class="label">Notebook</p><h1>Notes from practice</h1><div class="prose"><p>A space for field notes, conversations and reflections on producing contemporary art and culture, across languages and ways of working.</p></div></section>{notes.length?notes.map(n=><article class="unit"><p class="label">{n.data.category} · {n.data.date.toISOString().slice(0,10)}</p><h2><a href={import.meta.env.BASE_URL+'notes/'+n.id+'/'}>{n.data.title}</a></h2><p class="read">{n.data.summary}</p></article>):<p class="on-paper read">Notes will be added as the practice develops.</p>}</Base>
