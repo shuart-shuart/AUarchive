@@ -16,8 +16,8 @@ Working drafts, not publication approvals.
 
 ## Studio copy
 - About and Work Together: editorial drafts.
-- Commission / Convene / Translate / Steward: awaiting founder wording.
-- Notes: no invented articles or attributed quotations.
+- Commission / Convene / Translate / Steward: provisional copy implemented; awaiting founder wording.
+- Notes: seven proposed editorial directions in NOTES-EDITORIAL.md; no invented articles or attributed quotations.
 
 ## Tallies
 - 100+ artists: founder-confirmed, qualify as practice history.
