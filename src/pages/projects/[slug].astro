@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ProjectMarker from '../../components/ProjectMarker.astro';
 import Plate from '../../components/Plate.astro';
+import ArchiveImage from '../../components/ArchiveImage.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   return (
@@ -22,6 +23,9 @@ const plates = await getCollection(
   'plates',
   ({ data }) => data.approved && data.relatedProject === project.id,
 );
+const documentation = (await getCollection('documentation', ({data}) => data.project === project.id && data.approved && data.rights === 'cleared')).sort((a,b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+const comics = documentation.filter(r => r.data.kind === 'drawn' && r.data.grouping === 'comic');
+const images = documentation.filter(r => !comics.includes(r));
 const related = (
   await getCollection(
     'projects',
@@ -64,6 +68,7 @@ const related = (
         <p class="label">{d.verbs.join(' / ') || 'Verbs not assigned'}</p>
       </div>
     </div>
+    {comics.map((record, i) => <ArchiveImage record={record} number={i+1} lead={i===0} />)}
     <div class="prose">
       <Content />
     </div>
@@ -90,6 +95,7 @@ const related = (
       <p class="label">Project-specific credits; not studio affiliations.</p>
     </section>
   )}
+  {images.length > 0 && <section class="unit"><h2>Documentation</h2>{images.map((record,i) => <ArchiveImage record={record} number={comics.length+i+1} lead={comics.length===0 && i===0} />)}</section>}
   {related.length > 0 && (
     <section class="unit unit--related">
       <h2>Related projects</h2>
