@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import ProjectMarker from '../components/ProjectMarker.astro';
+import ProjectLedger from '../components/ProjectLedger.astro';
+import MarkerKey from '../components/MarkerKey.astro';
 import { getCollection } from 'astro:content';
-const preview =
-  import.meta.env.DEV || import.meta.env.PUBLIC_AU_PREVIEW === 'true';
+import { showDrafts as preview, isPublic } from '../lib/records';
 const base = import.meta.env.BASE_URL;
 const order = [
   'on-paper',
@@ -19,7 +19,7 @@ const order = [
 const projects = (
   await getCollection(
     'projects',
-    ({ data }) => data.featured && (data.published || preview),
+    ({ data }) => data.featured && isPublic(data),
   )
 ).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 const notes = (await getCollection('notes', ({ data }) => data.published))
@@ -58,7 +58,7 @@ const verbs = [
           We create the conditions for ideas to take shape and connect with
           audiences.
         </p>
-        <a href={base + 'work-together/'}>Work Together →</a>
+        <a class="more" href={base + 'work-together/'}>Work Together →</a>
       </div>
     </div>
   </section>
@@ -90,56 +90,18 @@ const verbs = [
         </article>
       ))}
     </div>
-    <a href={base + 'about/'}>拙 · 研 · 坊 / Our ethos →</a>
+    <a class="more" href={base + 'about/'}>拙 · 研 · 坊 / Our ethos →</a>
   </section>
   <section>
     <p class="label">02 · Selected projects</p>
     <h2>Projects</h2>
-    {projects.length > 0 && (
-      <table class="ledger">
-        <thead>
-          <tr>
-            <th>Marker</th>
-            <th>Year</th>
-            <th>Project</th>
-            <th>Credited role / verbs</th>
-          </tr>
-        </thead>
-        <tbody>
-          {projects.map((p) => (
-            <tr>
-              <td class="marker-cell">
-                <ProjectMarker
-                  slug={p.id}
-                  verbs={p.data.verbs}
-                  width={120}
-                  height={70}
-                />
-              </td>
-              <td>
-                {p.data.yearStart}
-                {p.data.yearEnd && p.data.yearEnd !== p.data.yearStart
-                  ? '–' + p.data.yearEnd
-                  : ''}
-              </td>
-              <th scope="row">
-                <a href={base + 'projects/' + p.id + '/'}>{p.data.title}</a>
-              </th>
-              <td>
-                {p.data.role}
-                <br />
-                {p.data.verbs.join(' / ') || 'Verbs not assigned'}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    )}
+    {projects.length > 0 && <ProjectLedger projects={projects} />}
+    {projects.some((p) => p.data.verbs.length > 0) && <MarkerKey />}
     <p class="label">
-      Studio work and earlier producing experience. Markers show only confirmed
-      verb assignments.
+      Studio work and earlier producing experience, labelled as such. A marker
+      appears only where a verb has been confirmed.
     </p>
-    <a href={base + 'projects/'}>All projects →</a>
+    <a class="more" href={base + 'projects/'}>All projects →</a>
   </section>
   {preview && (
     <section class="testimony">
@@ -210,12 +172,12 @@ const verbs = [
       ) : (
         <p>Notes will be added as the practice develops.</p>
       )}
-      <a href={base + 'notes/'}>All Notes →</a>
+      <a class="more" href={base + 'notes/'}>All Notes →</a>
     </section>
     <section>
       <p class="label">05 · Work Together</p>
       <h2>
-        <a href={base + 'work-together/'}>Work together →</a>
+        <a class="more" href={base + 'work-together/'}>Work together →</a>
       </h2>
       <p>
         For artists, institutions, communities and partners with ideas to bring

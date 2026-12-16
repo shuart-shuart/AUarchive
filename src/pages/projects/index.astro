@@ -1,21 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectMarker from '../../components/ProjectMarker.astro';
-import { getCollection } from 'astro:content';
+import ProjectLedger from '../../components/ProjectLedger.astro';
+import MarkerKey from '../../components/MarkerKey.astro';
+import { getPublicProjects, originLabel } from '../../lib/records';
 const base = import.meta.env.BASE_URL;
-const projects = (
-  await getCollection(
-    'projects',
-    ({ data }) =>
-      data.published ||
-      import.meta.env.DEV ||
-      import.meta.env.PUBLIC_AU_PREVIEW === 'true',
-  )
-).sort(
+const projects = (await getPublicProjects()).sort(
   (a, b) =>
     b.data.yearStart - a.data.yearStart ||
     a.data.title.localeCompare(b.data.title),
 );
+const origins = [...new Set(projects.map((p) => p.data.origin))];
 const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
 const years = [
   ...new Set(
@@ -31,9 +25,9 @@ const years = [
 
 <Base title="Projects | another unit">
   <section>
-    <p class="label">Archive</p>
     <h1>Projects</h1>
     <p>Studio work and earlier producing experience, with credited roles.</p>
+    {projects.some((p) => p.data.verbs.length > 0) && <MarkerKey />}
     {projects.length > 0 && (
       <form id="filters">
         <label>
@@ -42,6 +36,15 @@ const years = [
             <option value="">All years</option>
             {years.map((y) => (
               <option>{y}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Origin
+          <select name="origin">
+            <option value="">All</option>
+            {origins.map((o) => (
+              <option value={o}>{originLabel[o]}</option>
             ))}
           </select>
         </label>
@@ -60,52 +63,7 @@ const years = [
     <p id="count" aria-live="polite">
       {projects.length} projects
     </p>
-    {projects.length > 0 && (
-      <table class="ledger">
-        <thead>
-          <tr>
-            <th>Marker</th>
-            <th>Year</th>
-            <th>Project</th>
-            <th>Role / verbs / tags</th>
-          </tr>
-        </thead>
-        <tbody>
-          {projects.map((p) => (
-            <tr
-              data-start={p.data.yearStart}
-              data-end={p.data.yearEnd ?? p.data.yearStart}
-              data-tags={JSON.stringify(p.data.tags)}
-            >
-              <td class="marker-cell">
-                <ProjectMarker
-                  slug={p.id}
-                  verbs={p.data.verbs}
-                  width={120}
-                  height={70}
-                />
-              </td>
-              <td>
-                {p.data.yearStart}
-                {p.data.yearEnd && p.data.yearEnd !== p.data.yearStart
-                  ? '–' + p.data.yearEnd
-                  : ''}
-              </td>
-              <th scope="row">
-                <a href={base + 'projects/' + p.id + '/'}>{p.data.title}</a>
-              </th>
-              <td>
-                {p.data.role}
-                <br />
-                {p.data.verbs.join(' / ') || 'Verbs not assigned'}
-                <br />
-                {p.data.tags.join(' / ')}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    )}
+    {projects.length > 0 && <ProjectLedger projects={projects} detailed />}
   </section>
 </Base>
 <script>
@@ -116,9 +74,11 @@ const years = [
     ];
     const year = form.elements.namedItem('year') as HTMLSelectElement;
     const tag = form.elements.namedItem('tag') as HTMLSelectElement;
+    const origin = form.elements.namedItem('origin') as HTMLSelectElement;
     const params = new URLSearchParams(location.search);
     year.value = params.get('year') ?? '';
     tag.value = params.get('tag') ?? '';
+    origin.value = params.get('origin') ?? '';
     function apply() {
       let count = 0;
       for (const row of rows) {
@@ -126,6 +86,7 @@ const years = [
           (!year.value ||
             (Number(year.value) >= Number(row.dataset.start) &&
               Number(year.value) <= Number(row.dataset.end))) &&
+          (!origin.value || row.dataset.origin === origin.value) &&
           (!tag.value ||
             JSON.parse(row.dataset.tags ?? '[]').includes(tag.value));
         row.style.display = visible ? '' : 'none';
@@ -136,6 +97,7 @@ const years = [
       const p = new URLSearchParams();
       if (year.value) p.set('year', year.value);
       if (tag.value) p.set('tag', tag.value);
+      if (origin.value) p.set('origin', origin.value);
       history.replaceState(
         null,
         '',

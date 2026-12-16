@@ -8,5 +8,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - run: npm run build
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run check:content
+      - name: Production build
+        run: npm run build
+      - name: Production must be indexable and have a sitemap
+        run: |
+          ! grep -rq 'content="noindex' dist
+          test -f dist/sitemap-index.xml
+      - run: npm run check:links
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check:a11y
+      - name: Preview build (drafts visible, must not be indexed)
+        run: npm run build
+        env:
+          AU_PREVIEW: 'true'
+          PUBLIC_AU_PREVIEW: 'true'
+      - name: Preview must be noindex and have no sitemap
+        run: |
+          grep -q 'name="robots" content="noindex' dist/index.html
+          test ! -e dist/sitemap-index.xml
+      - run: npm run check:links
+        env:
+          AU_BASE: /AUarchive/
+      - run: npm run check:a11y
+        env:
+          AU_BASE: /AUarchive/

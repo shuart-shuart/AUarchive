@@ -370,3 +370,95 @@ input {
 #results h2 {
   font-size: 1.5rem;
 }
+
+/* ---- small fixes (review: items 6, 7, 12, 13) ---- */
+.nowrap {
+  white-space: nowrap;
+}
+.read,
+.prose {
+  max-width: 68ch;
+}
+/* Standalone text links get a full 44px target without changing their look. */
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
+/* Stacks related items closely inside one grid cell of the page. */
+.stack {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.stack > * {
+  margin-block: 0;
+}
+/* Long-form headings: smaller scale and clear spacing inside prose. */
+.prose h2 {
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  margin: 2em 0 0.5em;
+}
+.prose h3 {
+  font-size: 1.15rem;
+  margin: 1.6em 0 0.4em;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+/* Project header: no empty column when no marker is drawn. */
+.project-head--plain {
+  grid-template-columns: 1fr;
+}
+/* Marker key */
+.marker-key {
+  margin-top: 16px;
+  max-width: 68ch;
+}
+.marker-key summary {
+  cursor: pointer;
+  font: var(--fs-label)/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  min-height: var(--target);
+  display: flex;
+  align-items: center;
+}
+.marker-key dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+  margin: 12px 0 0;
+}
+.marker-key dt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+.marker-key dd {
+  margin: 4px 0 0;
+}
+/* Ledger without a marker column: single column on small screens. */
+@media (max-width: 700px) {
+  .ledger--plain tr {
+    grid-template-columns: 1fr;
+  }
+  .ledger--plain th[scope='row'],
+  .ledger--plain td {
+    grid-column: 1;
+  }
+  .marker-key dl {
+    grid-template-columns: 1fr;
+  }
+}
+/* Project detail: details beside the text on wide screens. */
+@media (min-width: 1000px) {
+  .project-head:not(.project-head--plain) {
+    grid-template-columns: minmax(0, 320px) 1fr;
+  }
+}
+/* Secondary sections on a project page (credits, documentation, related): quieter headings. */
+.unit--minor h2 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}

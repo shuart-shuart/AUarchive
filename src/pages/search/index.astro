@@ -1,14 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { getPublicProjects } from '../../lib/records';
 const base = import.meta.env.BASE_URL;
-const projects = await getCollection(
-  'projects',
-  ({ data }) =>
-    data.published ||
-    import.meta.env.DEV ||
-    import.meta.env.PUBLIC_AU_PREVIEW === 'true',
-);
+const projects = await getPublicProjects();
 const notes = await getCollection('notes', ({ data }) => data.published);
 const entries = [
   ...projects.map((p) => ({

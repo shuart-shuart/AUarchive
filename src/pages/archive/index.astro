@@ -1,8 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getPublicProjects, creditsVisible, isEditing, formatYears } from '../../lib/records';
 const base = import.meta.env.BASE_URL;
-const projects = await getCollection('projects', ({data}) => data.published || import.meta.env.DEV || import.meta.env.PUBLIC_AU_PREVIEW === 'true');
+const allProjects = await getPublicProjects();
+// Names are listed only for projects whose credits have been verified (creditsVerified: true).
+const projects = allProjects.filter((p) => creditsVisible(p.data));
+const hiddenCount = allProjects.filter((p) => (p.data.collaborators.length > 0 || p.data.partners.length > 0) && !creditsVisible(p.data)).length;
+const unverifiedShown = isEditing && projects.some((p) => !p.data.creditsVerified);
 const index = (field: 'collaborators' | 'partners') => {
   const names = new Map<string, typeof projects>();
   for (const project of projects) for (const name of project.data[field]) {
@@ -15,13 +19,23 @@ const index = (field: 'collaborators' | 'partners') => {
 const groups = [{title:'People',entries:index('collaborators')},{title:'Organisations and partners',entries:index('partners')}];
 ---
 <Base title="Archive | another unit">
+  <section class="stack">
   <h1>Archive</h1>
   <p class="read">Explore project credits across the archive. These are project-specific relationships, not affiliations with another unit.</p>
-  <p><a href={base+'projects/'}>Browse all project records</a></p>
+  <p><a class="more" href={base+'projects/'}>Browse all project records</a></p>
+  {unverifiedShown && <p class="label">Editing view: unverified credits are shown here and hidden on the public site.</p>}
+  {groups.every(g => g.entries.length === 0) ? (
+    <section class="unit unit--minor">
+      <h2>Credits will appear here as they are verified</h2>
+      <p class="read">Each project's credits are checked against source records, and with the people and organisations concerned, before they are listed. {hiddenCount > 0 && `${hiddenCount} project record${hiddenCount === 1 ? '' : 's'} still waiting.`}</p>
+    </section>
+  ) : (<>
   <label for="credit-search">Filter names or projects</label>
   <input id="credit-search" type="search" />
-  {groups.map(group => <section class="unit"><h2>{group.title}</h2>{group.entries.map(([name,records]) => <div class="credit-record" data-search={[name,...records.map(p=>p.data.title)].join(' ').toLowerCase()}><h3>{name}</h3>{records.map(p=><p><a href={base+'projects/'+p.id+'/'}>{p.data.title}</a> <span class="label">{p.data.yearStart}</span></p>)}</div>)}</section>)}
+  {groups.map(group => <section class="unit"><h2>{group.title}</h2>{group.entries.map(([name,records]) => <div class="credit-record" data-search={[name,...records.map(p=>p.data.title)].join(' ').toLowerCase()}><h3>{name}</h3>{records.map(p=><p><a href={base+'projects/'+p.id+'/'}>{p.data.title}</a> <span class="label nowrap">{formatYears(p.data.yearStart,p.data.yearEnd)}</span></p>)}</div>)}</section>)}
   <p id="credit-empty" hidden>No matching credits.</p>
+  </>)}
+  </section>
 </Base>
 <script>
 const input = document.querySelector<HTMLInputElement>('#credit-search');

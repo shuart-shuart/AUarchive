@@ -1,0 +1,51 @@
+---
+/**
+ * The project ledger used on the homepage and the Projects index.
+ * - The marker column appears only when at least one project has a verb.
+ * - Verbs are printed only where assigned (no "not assigned" filler).
+ * - Origin (Studio / Earlier experience / Origin to verify) is always shown.
+ */
+import ProjectMarker from './ProjectMarker.astro';
+import { formatYears, originLabel } from '../lib/records';
+interface Props { projects: any[]; detailed?: boolean }
+const { projects, detailed = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const hasMarkers = projects.some((p) => p.data.verbs.length > 0);
+---
+<table class:list={['ledger', !hasMarkers && 'ledger--plain']}>
+  <thead>
+    <tr>
+      {hasMarkers && <th>Marker</th>}
+      <th>Year</th>
+      <th>Project</th>
+      <th>Origin</th>
+      <th>{detailed ? 'Role / verbs / tags' : 'Credited role / verbs'}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {projects.map((p) => (
+      <tr
+        data-start={p.data.yearStart}
+        data-end={p.data.yearEnd ?? p.data.yearStart}
+        data-tags={JSON.stringify(p.data.tags)}
+        data-origin={p.data.origin}
+      >
+        {hasMarkers && (
+          <td class="marker-cell">
+            <ProjectMarker slug={p.id} verbs={p.data.verbs} width={120} height={70} />
+          </td>
+        )}
+        <td class="nowrap">{formatYears(p.data.yearStart, p.data.yearEnd)}</td>
+        <th scope="row">
+          <a href={base + 'projects/' + p.id + '/'}>{p.data.title}</a>
+        </th>
+        <td>{originLabel[p.data.origin as keyof typeof originLabel]}</td>
+        <td>
+          {p.data.role}
+          {p.data.verbs.length > 0 && (<><br />{p.data.verbs.join(' / ')}</>)}
+          {detailed && p.data.tags.length > 0 && (<><br />{p.data.tags.join(' / ')}</>)}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

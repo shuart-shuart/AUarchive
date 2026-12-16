@@ -1,13 +1,12 @@
 ---
 const { plate, number = 1 } = Astro.props;
-const preview =
-  import.meta.env.DEV || import.meta.env.PUBLIC_AU_PREVIEW === 'true';
+import { showDrafts as preview, withBase } from '../lib/records';
 ---
 
 {plate.approved && !plate.placeholder ? (
   <figure class="plate">
     {plate.image ? (
-      <img class="plate__media" src={plate.image} alt={plate.alt} />
+      <img class="plate__media" src={withBase(plate.image)} alt={plate.alt} />
     ) : (
       <blockquote class={plate.type === 'testimony' ? 'quote' : 'prose'}>
         {plate.text}

@@ -68,15 +68,17 @@ function place(rel: Verb, A: Shape, r: () => number): Shape[] {
   return pts.map(([px, py], i) => mk(i % 2 === 0 ? t0 : opp(t0), A.x + px, A.y + py, ec));
 }
 
-/** Build the shapes for a project. No verbs yet = a square and a circle standing apart. */
+/**
+ * Build the shapes for a project.
+ * No verbs assigned = no shapes. A marker states a relation, so it is only drawn
+ * once a verb has been confirmed. (An earlier version drew a square and a circle
+ * "standing apart" here; it read as the Translate relation and was removed.)
+ */
 export function buildShapes(slug: string, verbs: Verb[] = []): Shape[] {
   const r = rng(slug);
   const t0: Kind = r() < 0.5 ? 's' : 'c';
   const A = mk(t0, 0, 0, 30 + 4 * r());
-  if (verbs.length === 0) {
-    const eb = A.e * (0.8 + 0.2 * r());
-    return [A, mk(opp(t0), (A.e + eb) * 1.25, (r() - 0.5) * A.e * 0.8, eb)]; // apart: a gap, no relation claimed
-  }
+  if (verbs.length === 0) return [];
   const shapes = [A];
   let cur = A;
   for (const v of verbs) {
@@ -105,6 +107,7 @@ export interface MarkerGeometry {
 
 export function markerGeometry(slug: string, verbs: Verb[] = [], width = 120, height = 84, maxScale = 3): MarkerGeometry {
   const S = buildShapes(slug, verbs);
+  if (S.length === 0) return { width, height, transform: '', paths: [], flat: '' };
   const xs = S.flatMap(s => [s.x - s.e, s.x + s.e]), ys = S.flatMap(s => [s.y - s.e, s.y + s.e]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const k = Math.min((0.9 * width) / (x1 - x0), (0.9 * height) / (y1 - y0), maxScale);
