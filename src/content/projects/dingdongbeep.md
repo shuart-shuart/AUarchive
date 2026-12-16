@@ -3,9 +3,10 @@ title: "dingdongbeep!"
 yearStart: 2022
 yearEnd: 2023
 role: "Creative Producer & Artist"
-tags: []
+tags: ["Public art","Artist commissioning","Public programmes"]
 featured: true
 published: false
 origin: prior-experience
 ---
-[PROJECT DESCRIPTION PENDING REVIEW]
+
+A mobile music truck project for Singapore Art Week, bringing commissioned artistic work into public spaces. Creative producing included working with artists, schools and gideon-jamie.
