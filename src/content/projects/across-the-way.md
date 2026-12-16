@@ -8,4 +8,5 @@ featured: false
 published: false
 origin: prior-experience
 ---
-[PROJECT DESCRIPTION PENDING REVIEW]
+
+A project by Salty Ng Xi Jie, curated by Kimberly Shen. Producing supported a programme of five performances and workshops.
