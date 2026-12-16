@@ -3,6 +3,7 @@ title: "SHOP"
 yearStart: 2024
 yearEnd: 2024
 role: "Production Lead"
+verbs: ["convene", "translate"]
 tags: ["Unconventional spaces","Partnerships"]
 featured: false
 published: false

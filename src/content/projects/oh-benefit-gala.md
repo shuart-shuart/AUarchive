@@ -3,6 +3,7 @@ title: "OH! Benefit Gala"
 yearStart: 2023
 yearEnd: 2023
 role: "Producer & Project Manager"
+verbs: ["convene", "steward", "translate", "commission"]
 tags: ["Partnerships","Commissioning"]
 featured: false
 published: false

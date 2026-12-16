@@ -3,6 +3,7 @@ title: "For the House Against the House"
 yearStart: 2022
 yearEnd: 2023
 role: "Project Manager"
+verbs: ["convene", "commission"]
 tags: ["Unconventional spaces","Artist commissioning","Exhibitions"]
 featured: true
 published: false

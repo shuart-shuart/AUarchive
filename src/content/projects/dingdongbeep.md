@@ -3,6 +3,7 @@ title: "dingdongbeep!"
 yearStart: 2022
 yearEnd: 2023
 role: "Creative Producer & Artist"
+verbs: ["convene", "translate"]
 tags: ["Public art","Artist commissioning","Public programmes"]
 featured: true
 published: false

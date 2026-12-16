@@ -3,6 +3,7 @@ title: "The Gathering"
 yearStart: 2021
 yearEnd: 2022
 role: "Project Manager"
+verbs: ["convene", "translate"]
 tags: ["Public art"]
 featured: false
 published: false
