@@ -8,4 +8,5 @@ featured: false
 published: false
 origin: prior-experience
 ---
-[PROJECT DESCRIPTION PENDING REVIEW]
+
+A Singapore Design Week project by gideon-jamie and Hans Tan, situated at Bugis+ and Bugis Street with CapitaLand. Production leadership supported technical and logistical delivery across the sites.
