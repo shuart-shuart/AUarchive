@@ -158,9 +158,9 @@
 .wt--mail .wt__side { margin: 6px 0 0 8.2%; }
 @media (max-width: 700px) {
   .display, .lead, .founder__body, .how__body, .growing__body, .start__body { grid-column: auto; grid-row: auto; }
-  .display { margin-top: 8px; font-size: 3rem; }
+  .display { margin-top: 8px; font-size: min(12vw,3rem); }
   /* an email address at phone size is too small for grain to stay readable: plain text, the forms keep their grain */
-  .wt--mail .hot { filter: none; animation: none; }
+  .wt--mail .dust { display: none; }
   .stair.g12, .areas.g12 { display: grid; grid-template-columns: 1fr; }
   .stair .step, .areas .area, .areas .area:nth-child(even) { grid-column: auto; margin-top: 0 !important; padding-bottom: 18px; }
   .stair .step--2 { margin-left: 22px; }
@@ -170,6 +170,10 @@
   .wt--mail .wt__link { font-size: clamp(1.3rem, 6.6vw, 2rem); }
 }
 /* Keep the older grain treatments still on the studio landing page. */
-.site-header--home + main :is(.hot, .au-dots, .au-marker__grain),
+.site-header--home + main .au-marker__grain,
 .site-header--home + main .photo-placeholder::before { animation: none; }
-.site-header--home + main .hot { filter: none; }
+
+.ethos-block { position:relative; padding-left:clamp(44px,7vw,100px); }
+.ethos-label { position:absolute; top:1em; left:0; writing-mode:vertical-rl; }
+.wt__link {font-family:var(--font-display);font-weight:800;letter-spacing:-.035em}
+.wt .au-dots {animation:none}

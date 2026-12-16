@@ -12,6 +12,7 @@
   --placeholder-fill: rgb(17 17 17 / 0.03);
 
   /* type */
+  --font-display: 'M PLUS Rounded 1c', var(--font-body);
   --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;     /* headlines (700) and reading text (400) */
   --font-mono: 'DM Mono', ui-monospace, monospace;                 /* navigation, labels, dates, credits */
   --font-testimony: 'Fraunces Variable', Georgia, serif;           /* approved testimony only; italic, SOFT 100, WONK 1 */

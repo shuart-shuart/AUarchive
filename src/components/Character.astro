@@ -1,0 +1,23 @@
+---
+interface Props {
+  glyph: '拙' | '研' | '坊';
+}
+const { glyph } = Astro.props;
+const name = { 拙: 'zhuo', 研: 'yan', 坊: 'fang' }[glyph];
+---
+
+<img
+  src={import.meta.env.BASE_URL + 'logo/char-' + name + '-ink.svg'}
+  alt={glyph}
+  lang="zh-Hans"
+  width="96"
+  height="94"
+/>
+<style>
+  img {
+    display: block;
+    width: 1em;
+    height: 1em;
+    object-fit: contain;
+  }
+</style>

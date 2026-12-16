@@ -66,13 +66,23 @@ const { shape, class: extra } = Astro.props;
       animation-name: gather;
       animation-duration: 12s;
     }
+    :global(.arrived[data-gesture]) img:last-child {
+      animation: drift 4.8s ease-in-out;
+    }
+    :global(.arrived[data-gesture='open']) img:last-child {
+      animation-name: open;
+    }
+    :global(.arrived[data-gesture='gather']) img:last-child {
+      animation: gather 4.8s ease-in-out both;
+      animation-iteration-count: 0.6;
+    }
     .square {
       --direction: 1;
     }
     .circle {
       --direction: -1;
     }
-    :global(.identity[data-paused]) img:last-child {
+    :global(main:has(.identity[data-paused])) img:last-child {
       animation-play-state: paused;
     }
   }

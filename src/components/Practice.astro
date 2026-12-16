@@ -1,4 +1,6 @@
 ---
+import '@fontsource/noto-sans-sc/900.css';
+import Character from './Character.astro';
 import PorousForm from './PorousForm.astro';
 const readings = [
   [
@@ -22,7 +24,7 @@ const readings = [
     'Making common ground',
     'Earth takes form. We build spaces for ideas, people and communities to come together. A workshop rather than a monument, shaped by those who inhabit it.',
   ],
-];
+] as const;
 const actions = [
   [
     'Convene',
@@ -48,9 +50,15 @@ const actions = [
     <div class="group" lang="zh-Hans" aria-hidden="true">
       <PorousForm shape="square" />
       <PorousForm shape="circle" />
-      <span>拙</span>
-      <span>研</span>
-      <span>坊</span>
+      <span>
+        <Character glyph="拙" />
+      </span>
+      <span>
+        <Character glyph="研" />
+      </span>
+      <span>
+        <Character glyph="坊" />
+      </span>
     </div>
     <div class="actions">
       {actions.map(([title, text]) => (
@@ -61,31 +69,55 @@ const actions = [
       ))}
     </div>
   </div>
-  <div class="readings">
-    {readings.map(([glyph, left, right, title, text]) => (
-      <article>
-        <div class="parts" aria-hidden="true" lang="zh-Hans">
-          <PorousForm shape="square" />
-          <PorousForm shape="circle" />
-          <span>{left}</span>
-          <span>{right}</span>
-        </div>
-        <h3>
-          <span lang="zh-Hans">{glyph}</span> {title}
-        </h3>
-        <p>{text}</p>
-      </article>
-    ))}
+  <div class="ethos-readings">
+    <a class="more" href={import.meta.env.BASE_URL + 'about/#ethos'}>
+      Our ethos →
+    </a>
+    <div class="readings">
+      {readings.map(([glyph, left, right, title, text], i) => (
+        <article>
+          <div
+            class="parts"
+            data-gesture={['displace', 'open', 'gather'][i]}
+            aria-hidden="true"
+            lang="zh-Hans"
+          >
+            <PorousForm shape="square" />
+            <PorousForm shape="circle" />
+            <span>{left}</span>
+            <span>{right}</span>
+          </div>
+          <h3>
+            <span>
+              <Character glyph={glyph} />
+            </span>{' '}
+            {title}
+          </h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+    <p class="mono">
+      These are our poetic readings of the characters, not claims about their
+      linguistic origins.
+    </p>
   </div>
-  <p class="mono">
-    These are our poetic readings of the characters, not claims about their
-    linguistic origins.
-  </p>
-  <a class="more" href={import.meta.env.BASE_URL + 'about/'}>
-    Our ethos →
-  </a>
 </section>
 <style>
+  .ethos-readings {
+    position: relative;
+    padding-left: clamp(44px, 7vw, 100px);
+  }
+  .ethos-readings .more {
+    position: absolute;
+    top: 0;
+    left: 0;
+    writing-mode: vertical-rl;
+    min-width: 44px;
+    font: var(--fs-label) var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
   .spread {
     display: grid;
     grid-template-columns: 22% 34% 44%;
@@ -94,7 +126,7 @@ const actions = [
   h2 span,
   h3 span {
     display: block;
-    font: 400 1em/1.4 var(--font-zh-serif);
+    font: 900 1em/1.4 var(--font-zh-sans);
   }
   .group,
   .parts {
@@ -117,7 +149,7 @@ const actions = [
   .group span,
   .parts span {
     position: absolute;
-    font: 400 18cqw/1 var(--font-zh-serif);
+    font: 900 18cqw/1 var(--font-zh-sans);
   }
   .group span:first-of-type {
     left: 8%;
@@ -171,6 +203,7 @@ const actions = [
   }
   h3 span {
     font-size: 1.4em;
+    margin-bottom: 0.35em;
   }
   @media (max-width: 1050px) {
     .actions div {
@@ -181,6 +214,20 @@ const actions = [
     }
   }
   @media (max-width: 760px) {
+    .ethos-readings {
+      position: relative;
+      padding-left: clamp(44px, 7vw, 100px);
+    }
+    .ethos-readings .more {
+      position: absolute;
+      top: 0;
+      left: 0;
+      writing-mode: vertical-rl;
+      min-width: 44px;
+      font: var(--fs-label) var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
     .spread {
       grid-template-columns: 38% 62%;
     }

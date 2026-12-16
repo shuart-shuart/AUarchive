@@ -1,4 +1,5 @@
 ---
+import Ink from '../components/Ink.astro';
 import Base from '../layouts/Base.astro';
 import Closing from '../components/Closing.astro';
 import { showDrafts } from '../lib/records';
@@ -19,7 +20,7 @@ const areas = [
 <Base title="About | another unit">
   <section class="g12 intro">
     <p class="label gut">About the studio</p>
-    <h1 class="display"><span class="hot">A workshop for ongoing inquiry.</span></h1>
+    <h1 class="display"><Ink>A workshop for ongoing inquiry.</Ink></h1>
     <div class="lead prose">
       <p>another unit / 拙研坊 is an independent producing studio for contemporary art and culture in Singapore. We bring together artists, institutions, communities and partners to create projects that are thoughtful, ambitious and publicly meaningful.</p>
       <p>We believe good cultural projects emerge when artists can focus on the work, and partners feel supported in bringing that work into the world.</p>
@@ -37,14 +38,14 @@ const areas = [
       </div>
     </section>
   )}
-  <section class="ethos-block">
-    <p class="label">Our ethos / 拙研坊</p>
+  <section class="ethos-block" id="ethos">
+    <p class="label ethos-label">Our ethos / <span lang="zh-Hans">拙研坊</span></p>
     <h2>A workshop for ongoing inquiry</h2>
     <p class="read">Three characters anchor the way we approach our practice.</p>
     <div class="g12 stair">
       {ethos.map(([id, ch, label, title, text], i) => (
         <article class={`step step--${i + 1}`} lang="en">
-          <img class="hot hot--fine step__char" src={`${logo}char-${id}-ink.svg`} alt="" aria-hidden="true" width="96" height="94" />
+          <Ink effect={(['displace','open','gather'] as const)[i]} fine><img class="step__char" src={`${logo}char-${id}-ink.svg`} alt="" aria-hidden="true" width="96" height="94" /></Ink>
           <p class="label"><span lang="zh">{ch}</span> · {label}</p>
           <h3>{title}</h3>
           <p class="read">{text}</p>

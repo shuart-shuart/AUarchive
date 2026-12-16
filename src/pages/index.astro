@@ -1,4 +1,5 @@
 ---
+import Ink from '../components/Ink.astro';
 import Base from '../layouts/Base.astro';
 import Wordmark from '../components/Wordmark.astro';
 import HomeLedger from '../components/HomeLedger.astro';
@@ -31,7 +32,7 @@ const notes = (await getCollection('notes', ({ data }) => data.published))
 
 <Base home>
   <section class="hero">
-    <Wordmark />
+    <Wordmark randomize />
   </section>
   <section class="g12 intro">
     <p class="label gut">Singapore · Producing experience since 2015</p>
@@ -102,13 +103,13 @@ const notes = (await getCollection('notes', ({ data }) => data.published))
     <p class="label gut">03 · Tallies · Selected producing experience since 2015</p>
     <div class="tallies">
       <div class="tally tally--1">
-        <div class="tally__figure"><span class="hot">100+</span></div>
+        <div class="tally__figure"><Ink>100+</Ink></div>
         <p class="tally__label read">
           Artists worked alongside across the founder’s practice
         </p>
       </div>
       <div class="tally tally--2">
-        <div class="tally__figure"><span class="hot">Countless</span></div>
+        <div class="tally__figure"><Ink>Countless</Ink></div>
         <p class="tally__label read">
           WhatsApp messages, venue walk-throughs and improbable deadlines
         </p>

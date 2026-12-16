@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import ProjectLedger from '../../components/ProjectLedger.astro';
 import MarkerKey from '../../components/MarkerKey.astro';
 import { getPublicProjects, originLabel } from '../../lib/records';
-const base = import.meta.env.BASE_URL;
 const projects = (await getPublicProjects()).sort(
   (a, b) =>
     b.data.yearStart - a.data.yearStart ||

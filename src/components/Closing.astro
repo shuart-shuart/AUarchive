@@ -5,6 +5,7 @@
  * variant="mail" is for an email address: smaller type so it fits on one line.
  * The default slot is the short text beside the link.
  */
+import Ink from './Ink.astro';
 interface Props { label: string; href: string; text: string; variant?: 'default' | 'mail' }
 const { label, href, text, variant = 'default' } = Astro.props;
 ---
@@ -31,7 +32,7 @@ const { label, href, text, variant = 'default' } = Astro.props;
       <rect class="wt__line" x="96" y="14" width="190" height="190" />
       <circle class="wt__line" cx="290" cy="170" r="100" />
     </svg>
-    <a class="wt__link" href={href}><span class="hot">{text}</span></a>
+    <a class="wt__link" href={href}><Ink effect="gather">{text}</Ink></a>
     <div class="wt__side">
       <p class="label">{label}</p>
       {Astro.slots.has('default') && <p class="read"><slot /></p>}
