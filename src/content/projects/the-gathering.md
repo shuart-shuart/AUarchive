@@ -8,4 +8,5 @@ featured: false
 published: false
 origin: prior-experience
 ---
-[PROJECT DESCRIPTION PENDING REVIEW]
+
+A public art project at Kreta Ayer Square, presented within Art Around the City, an initiative involving NAC and STB. Project management supported its realisation in a public setting.
