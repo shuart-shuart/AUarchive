@@ -1,7 +1,7 @@
 ---
 /**
  * The project ledger used on the homepage and the Projects index.
- * - The marker column appears only when at least one project has a verb.
+ * - Every project has a marker: a relation if a verb is confirmed, otherwise the shapes stand apart.
  * - Verbs are printed only where assigned (no "not assigned" filler).
  * - Origin (Studio / Earlier experience / Origin to verify) is always shown.
  */
@@ -10,12 +10,11 @@ import { formatYears, originLabel } from '../lib/records';
 interface Props { projects: any[]; detailed?: boolean }
 const { projects, detailed = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const hasMarkers = projects.some((p) => p.data.verbs.length > 0);
 ---
-<table class:list={['ledger', !hasMarkers && 'ledger--plain']}>
+<table class="ledger">
   <thead>
     <tr>
-      {hasMarkers && <th>Marker</th>}
+      <th>Marker</th>
       <th>Year</th>
       <th>Project</th>
       <th>Origin</th>
@@ -30,11 +29,9 @@ const hasMarkers = projects.some((p) => p.data.verbs.length > 0);
         data-tags={JSON.stringify(p.data.tags)}
         data-origin={p.data.origin}
       >
-        {hasMarkers && (
-          <td class="marker-cell">
-            <ProjectMarker slug={p.id} verbs={p.data.verbs} width={120} height={70} />
-          </td>
-        )}
+        <td class="marker-cell">
+          <ProjectMarker slug={p.id} verbs={p.data.verbs} width={120} height={70} />
+        </td>
         <td class="nowrap">{formatYears(p.data.yearStart, p.data.yearEnd)}</td>
         <th scope="row">
           <a href={base + 'projects/' + p.id + '/'}>{p.data.title}</a>

@@ -27,7 +27,7 @@ const years = [
   <section>
     <h1>Projects</h1>
     <p>Studio work and earlier producing experience, with credited roles.</p>
-    {projects.some((p) => p.data.verbs.length > 0) && <MarkerKey />}
+    {projects.length > 0 && <MarkerKey />}
     {projects.length > 0 && (
       <form id="filters">
         <label>

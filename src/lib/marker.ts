@@ -70,15 +70,18 @@ function place(rel: Verb, A: Shape, r: () => number): Shape[] {
 
 /**
  * Build the shapes for a project.
- * No verbs assigned = no shapes. A marker states a relation, so it is only drawn
- * once a verb has been confirmed. (An earlier version drew a square and a circle
- * "standing apart" here; it read as the Translate relation and was removed.)
+ * No verb assigned yet = a square and a circle standing apart, with a gap between
+ * them. That is a state, not a relation: the key on the Projects page says so.
+ * Once a verb is confirmed, the shapes take that relation instead.
  */
 export function buildShapes(slug: string, verbs: Verb[] = []): Shape[] {
   const r = rng(slug);
   const t0: Kind = r() < 0.5 ? 's' : 'c';
   const A = mk(t0, 0, 0, 30 + 4 * r());
-  if (verbs.length === 0) return [];
+  if (verbs.length === 0) {
+    const eb = A.e * (0.8 + 0.2 * r());
+    return [A, mk(opp(t0), (A.e + eb) * 1.25, (r() - 0.5) * A.e * 0.8, eb)]; // apart: a gap, no relation claimed
+  }
   const shapes = [A];
   let cur = A;
   for (const v of verbs) {

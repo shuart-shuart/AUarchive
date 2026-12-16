@@ -406,10 +406,6 @@ input {
 .prose > :first-child {
   margin-top: 0;
 }
-/* Project header: no empty column when no marker is drawn. */
-.project-head--plain {
-  grid-template-columns: 1fr;
-}
 /* Marker key */
 .marker-key {
   margin-top: 16px;
@@ -439,22 +435,14 @@ input {
 .marker-key dd {
   margin: 4px 0 0;
 }
-/* Ledger without a marker column: single column on small screens. */
 @media (max-width: 700px) {
-  .ledger--plain tr {
-    grid-template-columns: 1fr;
-  }
-  .ledger--plain th[scope='row'],
-  .ledger--plain td {
-    grid-column: 1;
-  }
   .marker-key dl {
     grid-template-columns: 1fr;
   }
 }
 /* Project detail: details beside the text on wide screens. */
 @media (min-width: 1000px) {
-  .project-head:not(.project-head--plain) {
+  .project-head {
     grid-template-columns: minmax(0, 320px) 1fr;
   }
 }
