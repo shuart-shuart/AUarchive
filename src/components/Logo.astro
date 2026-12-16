@@ -1,0 +1,26 @@
+---
+/**
+ * another unit / 拙研坊 lockup.
+ *  - variant="header": solid wordmark + vertical 拙研坊 + hairline shapes. One image, no motion.
+ *  - variant="hero":   the same with moving grain. Base layer plus three grain layers that show in turn.
+ * Assets live in /public/logo. tone="reversed" is for dark grounds.
+ * Import ../styles/logo.css once in the layout.
+ */
+interface Props { variant?: 'header' | 'hero'; tone?: 'ink' | 'reversed'; class?: string }
+const { variant = 'header', tone = 'ink', class: cls = '' } = Astro.props;
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/logo/`;
+const W = 777, H = 321; // viewBox 776.8 x 320.7
+const label = 'another unit / 拙研坊';
+---
+{variant === 'hero' ? (
+  <span class:list={['au-logo', 'au-logo--hero', cls]} role="img" aria-label={label}>
+    <img class="au-logo__base" src={`${base}lockup-base-${tone}.svg`} alt="" width={W} height={H} />
+    {[0, 1, 2].map((i) => (
+      <img class={`au-logo__grain au-logo__grain--${i}`} src={`${base}lockup-grain-${i}-${tone}.svg`}
+           alt="" aria-hidden="true" width={W} height={H} decoding="async" />
+    ))}
+  </span>
+) : (
+  <img class:list={['au-logo', 'au-logo--header', cls]} src={`${base}lockup-header-${tone}.svg`}
+       alt={label} width={W} height={H} />
+)}

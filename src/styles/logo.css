@@ -1,0 +1,16 @@
+/* Logo motion: the grain moves, nothing else does.
+   Three baked grain scatters show in turn (0.2s each, a 0.6s loop), which reads as random at that speed.
+   Reduced motion: one still scatter. */
+.au-logo--hero { position: relative; display: block; width: 100%; aspect-ratio: 776.8 / 320.7; }
+.au-logo--hero img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.au-logo__grain { opacity: 0; animation: au-seed 0.6s step-end infinite; }
+.au-logo__grain--1 { animation-delay: 0.2s; }
+.au-logo__grain--2 { animation-delay: 0.4s; }
+@keyframes au-seed { 0% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .au-logo__grain { animation: none; }
+  .au-logo--hero .au-logo__grain--1, .au-logo--hero .au-logo__grain--2 { display: none; }
+  .au-logo__grain--0 { opacity: 1; }
+}
+/* Header lockup: solid, no grain, hairlines at a constant 1px. */
+.au-logo--header { display: block; height: var(--logo-header-h); width: auto; }

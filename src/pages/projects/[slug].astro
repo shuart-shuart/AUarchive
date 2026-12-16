@@ -1,12 +1,105 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ProjectMarker from '../../components/ProjectMarker.astro';
 import Plate from '../../components/Plate.astro';
-import {getCollection,render} from 'astro:content';
-export async function getStaticPaths(){return (await getCollection('projects',({data})=>data.published||import.meta.env.DEV||import.meta.env.PUBLIC_AU_PREVIEW==='true')).map(project=>({params:{slug:project.id},props:{project}}));}
-const {project}=Astro.props;
-const {Content}=await render(project);
-const plates=await getCollection('plates',({data})=>data.approved&&data.relatedProject===project.id);
-const related=(await getCollection('projects',({data})=>data.published||import.meta.env.DEV||import.meta.env.PUBLIC_AU_PREVIEW==='true')).filter(p=>p.id!==project.id&&p.data.tags.some(t=>project.data.tags.includes(t))).slice(0,3);
-const d=project.data;
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  return (
+    await getCollection(
+      'projects',
+      ({ data }) =>
+        data.published ||
+        import.meta.env.DEV ||
+        import.meta.env.PUBLIC_AU_PREVIEW === 'true',
+    )
+  ).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const base = import.meta.env.BASE_URL;
+const plates = await getCollection(
+  'plates',
+  ({ data }) => data.approved && data.relatedProject === project.id,
+);
+const related = (
+  await getCollection(
+    'projects',
+    ({ data }) =>
+      data.published ||
+      import.meta.env.DEV ||
+      import.meta.env.PUBLIC_AU_PREVIEW === 'true',
+  )
+)
+  .filter(
+    (p) => p.id !== project.id && p.data.tags.some((t) => d.tags.includes(t)),
+  )
+  .slice(0, 3);
 ---
-<Base title={d.title+' | another unit'}><article class="unit unit--anchored"><p class="label"><a href={import.meta.env.BASE_URL+'projects/'}>Projects</a> / {d.origin==='prior-experience'?'Earlier producing experience':d.origin==='studio'?'Studio project':'Project record'}</p><h1>{d.title}</h1><p class="mono">{d.yearStart}{d.yearEnd&&d.yearEnd!==d.yearStart?'–'+d.yearEnd:''} · {d.role}</p><div class="prose"><Content/></div><p class="label">{d.tags.join(' / ')}</p></article>{plates.slice(0,2).map((p,i)=><Plate plate={p.data} number={i+1}/>)}{(d.collaborators.length>0||d.partners.length>0)&&<section class="unit"><h2>Project credits</h2>{d.collaborators.length>0&&<><p class="label">People</p><p class="read">{d.collaborators.join(' · ')}</p></>}{d.partners.length>0&&<><p class="label">Organisations and production partners</p><p class="read">{d.partners.join(' · ')}</p></>}<p class="label">Project-specific credits; not studio affiliations.</p></section>}{related.length>0&&<section class="unit unit--related"><h2>Related projects</h2>{related.map(p=><p><a href={import.meta.env.BASE_URL+'projects/'+p.id+'/'}>{p.data.title}</a></p>)}</section>}</Base>
+
+<Base title={d.title + ' | another unit'}>
+  <article>
+    <p class="label">
+      <a href={base + 'projects/'}>Projects</a> /{' '}
+      {d.origin === 'prior-experience'
+        ? 'Earlier producing experience'
+        : d.origin === 'studio'
+          ? 'Studio project'
+          : 'Project record · origin to verify'}
+    </p>
+    <div class="project-head">
+      <ProjectMarker
+        slug={project.id}
+        verbs={d.verbs}
+        width={320}
+        height={220}
+      />
+      <div>
+        <h1>{d.title}</h1>
+        <p class="mono">
+          {d.yearStart}
+          {d.yearEnd && d.yearEnd !== d.yearStart ? '–' + d.yearEnd : ''} ·{' '}
+          {d.role}
+        </p>
+        <p class="label">{d.verbs.join(' / ') || 'Verbs not assigned'}</p>
+      </div>
+    </div>
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="label">{d.tags.join(' / ')}</p>
+  </article>
+  {plates.slice(0, 2).map((p, i) => (
+    <Plate plate={p.data} number={i + 1} />
+  ))}
+  {(d.collaborators.length > 0 || d.partners.length > 0) && (
+    <section class="unit">
+      <h2>Project credits</h2>
+      {d.collaborators.length > 0 && (
+        <>
+          <p class="label">People</p>
+          <p class="read">{d.collaborators.join(' · ')}</p>
+        </>
+      )}
+      {d.partners.length > 0 && (
+        <>
+          <p class="label">Organisations and production partners</p>
+          <p class="read">{d.partners.join(' · ')}</p>
+        </>
+      )}
+      <p class="label">Project-specific credits; not studio affiliations.</p>
+    </section>
+  )}
+  {related.length > 0 && (
+    <section class="unit unit--related">
+      <h2>Related projects</h2>
+      {related.map((p) => (
+        <p>
+          <a href={import.meta.env.BASE_URL + 'projects/' + p.id + '/'}>
+            {p.data.title}
+          </a>
+        </p>
+      ))}
+    </section>
+  )}
+</Base>

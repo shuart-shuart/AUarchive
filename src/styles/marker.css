@@ -1,0 +1,9 @@
+/* Project markers. Hairline at rest, full-ink line on hover or focus, flat ink only for the favicon. */
+.au-marker { display: block; overflow: visible; }
+.au-marker path {
+  fill: none; stroke: var(--ink); stroke-opacity: 0.6; stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+a:hover .au-marker path, a:focus-visible .au-marker path, .au-marker--strong path { stroke-opacity: 1; }
+.au-marker--flat path { fill: var(--ink); fill-rule: evenodd; stroke: none; }
+.ledger tr:is(:hover, :focus-within) .au-marker path { stroke-opacity: 1; }

@@ -1,1 +1,40 @@
-:root{--paper:#fff;--ink:#222;--accent:#a63d28;--grid-ink:rgba(0,0,0,.035);--unit:12px;--half-unit:6px;--major-unit:60px;--font-mono:'IBM Plex Mono',monospace;--font-reading:'Newsreader',Georgia,serif;--font-editorial:var(--font-reading);--font-tally:var(--font-mono);--font-chinese:'Noto Serif SC',serif;--tally-filter:none}@media(max-width:600px){:root{--grid-ink:rgba(0,0,0,.02)}}
+/* another unit / 拙研坊 — design tokens
+   Replaces the old tokens.css (IBM Plex Mono, Newsreader, #a63d28 accent, 12px grid).
+   Black and white only for now. A single spot ink may come later; do not add colours. */
+:root {
+  /* colour */
+  --paper: #fafaf7;              /* off-white ground: clean but relaxing */
+  --ink: #111111;                /* text, rules, flat shapes */
+  --dark: #141414;               /* reserved for dark mode later */
+  --hairline: rgb(17 17 17 / 0.6);       /* logo shapes, project markers (1px) */
+  --hairline-soft: rgb(17 17 17 / 0.45); /* hero lockup shapes */
+  --muted: #555555;              /* captions, secondary labels */
+  --placeholder-fill: rgb(17 17 17 / 0.03);
+
+  /* type */
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;     /* headlines (700) and reading text (400) */
+  --font-mono: 'DM Mono', ui-monospace, monospace;                 /* navigation, labels, dates, credits */
+  --font-testimony: 'Fraunces Variable', Georgia, serif;           /* approved testimony only; italic, SOFT 100, WONK 1 */
+  --font-zh-sans: 'Noto Sans SC', sans-serif;                      /* Chinese beside sans text */
+  --font-zh-serif: 'Noto Serif SC', serif;                         /* Chinese beside serif text */
+  /* The logo and its Chinese characters are outlined artwork (M PLUS Rounded 1c). No webfont is loaded for them. */
+
+  --fs-display: clamp(2.25rem, 4.6vw, 3.75rem);   /* 36px mobile, 60px desktop */
+  --fs-h2: clamp(1.75rem, 3.4vw, 2.75rem);
+  --fs-tally: clamp(3.25rem, 7.5vw, 6rem);        /* 52px mobile, 96px desktop */
+  --fs-read: 1.0625rem;                            /* 17px, line-height 1.6 */
+  --fs-small: 0.9375rem;
+  --fs-label: 0.75rem;                             /* mono, uppercase, letter-spacing .06em */
+  --lh-tight: 1.05;
+  --lh-read: 1.6;
+
+  /* layout */
+  --gutter: 56px;
+  --gutter-m: 20px;
+  --rule: 1px solid var(--ink);
+  --target: 44px;                                  /* minimum touch target */
+  --logo-header-h: 5.5rem;                         /* 88px desktop */
+}
+@media (max-width: 600px) {
+  :root { --gutter: var(--gutter-m); --logo-header-h: 4rem; }  /* 64px mobile */
+}

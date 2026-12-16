@@ -1,7 +1,226 @@
 ---
-import Base from '../layouts/Base.astro';import Unit from '../components/Unit.astro';import Plate from '../components/Plate.astro';import {getCollection} from 'astro:content';
-const featuredOrder=['on-paper','artists-proof','eye-and-tiger','marking-matters','house-against-house','dingdongbeep','process-roving-ideas','forest-institute'];
-const projects=await getCollection('projects',({data})=>data.featured&&(data.published||(import.meta.env.DEV || import.meta.env.PUBLIC_AU_PREVIEW === 'true')));projects.sort((a,b)=>featuredOrder.indexOf(a.id)-featuredOrder.indexOf(b.id));
-const plates=await getCollection('plates',({data})=>data.approved||(import.meta.env.DEV || import.meta.env.PUBLIC_AU_PREVIEW === 'true'));
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import ProjectMarker from '../components/ProjectMarker.astro';
+import { getCollection } from 'astro:content';
+const preview =
+  import.meta.env.DEV || import.meta.env.PUBLIC_AU_PREVIEW === 'true';
+const base = import.meta.env.BASE_URL;
+const order = [
+  'on-paper',
+  'artists-proof',
+  'eye-and-tiger',
+  'marking-matters',
+  'house-against-house',
+  'dingdongbeep',
+  'process-roving-ideas',
+  'forest-institute',
+];
+const projects = (
+  await getCollection(
+    'projects',
+    ({ data }) => data.featured && (data.published || preview),
+  )
+).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+const notes = (await getCollection('notes', ({ data }) => data.published))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 2);
+const verbs = [
+  ['Commission', 'Create the conditions for new artistic work to take shape.'],
+  [
+    'Convene',
+    'Bring artists, communities and partners into meaningful conversation.',
+  ],
+  [
+    'Translate',
+    'Work across languages, sectors and ways of working, without losing the nuance.',
+  ],
+  [
+    'Steward',
+    'Support ideas, relationships and resources through the process of making things happen.',
+  ],
+];
 ---
-<Base><section class="unit unit--anchored intro"><span class="mark-cjk" lang="zh">拙</span><div class="intro-copy"><h1>another unit / <span lang="zh">拙研坊</span></h1><p class="read">An independent producing studio for contemporary art and culture.</p><p class="read">We bring together artists, institutions, communities and partners to create projects that are thoughtful, ambitious and publicly meaningful.</p><p class="read">We create the conditions for ideas to take shape and connect with audiences.</p><p class="label"><a href={import.meta.env.BASE_URL+'about/'}>拙 · 研 · 坊 / Our ethos</a></p></div></section><div class="verbs">{[{title:'Commission',copy:'Create the conditions for new artistic work to take shape.'},{title:'Convene',copy:'Bring artists, communities and partners into meaningful conversation.'},{title:'Translate',copy:'Work across languages, sectors and ways of working, without losing the nuance.'},{title:'Steward',copy:'Support ideas, relationships and resources through the process of making things happen.'}].map((v,i)=><Unit anchored={false}><p class="label">0{i+1}</p><h2>{v.title}</h2><p class="read">{v.copy}</p></Unit>)}</div><section class="on-paper"><h2 class="label">Selected projects</h2><p class="label">Studio work and earlier producing experience, with credited roles.</p><table class="ledger ledger--limit"><thead><tr><th scope="col">A Year</th><th scope="col">B Project</th><th scope="col">C Credited role</th><th scope="col">D Tags</th></tr></thead><tbody>{projects.map(p=><tr><td>{p.data.yearStart}{p.data.yearEnd&&p.data.yearEnd!==p.data.yearStart?'–'+p.data.yearEnd:''}</td><th scope="row"><a href={import.meta.env.BASE_URL+'projects/'+p.id+'/'}>{p.data.title}</a></th><td>{p.data.role}</td><td>{p.data.tags.join(' / ')}</td></tr>)}</tbody></table><a href={import.meta.env.BASE_URL+'projects/'}>All projects</a></section>{plates.slice(0,1).map(p=><Plate plate={p.data}/>)}<section class="on-paper"><h2 class="label">Tallies</h2><div class="tallies"><div class="tally"><div class="tally__figure rough">100+</div><div class="tally__label">Artists worked alongside across the founder’s practice</div></div><div class="tally"><div class="tally__figure">Across languages</div><div class="tally__label">Across sectors and disciplines, without losing the nuance</div></div><div class="tally"><div class="tally__figure rough">Countless</div><div class="tally__label">WhatsApp messages, venue walk-throughs and improbable deadlines</div></div></div></section><Unit anchored={false}><h2 class="label">Notes from practice</h2><p class="read">Field notes, conversations and reflections across languages and ways of working.</p><a href={import.meta.env.BASE_URL+'notes/'}>Notes index</a></Unit><Unit anchored={false}><h2 class="label">Work Together</h2><p class="read">For artists, institutions, communities and partners with ideas to bring into the world.</p><a href={import.meta.env.BASE_URL+'work-together/'}>Get in touch</a></Unit></Base>
+
+<Base>
+  <section>
+    <Logo variant="hero" />
+    <p class="label">Singapore · Producing experience since 2015</p>
+    <div class="hero-intro">
+      <h1>An independent producing studio for contemporary art and culture.</h1>
+      <div>
+        <p>
+          We bring together artists, institutions, communities and partners to
+          create projects that are thoughtful, ambitious and publicly
+          meaningful.
+        </p>
+        <p>
+          We create the conditions for ideas to take shape and connect with
+          audiences.
+        </p>
+        <a href={base + 'work-together/'}>Work Together →</a>
+      </div>
+    </div>
+  </section>
+  {preview && (
+    <section class="plates" aria-label="Evidence plates">
+      {[
+        'FROM A SITE VISIT',
+        'INSTALLATION VIEW, ANNOTATED',
+        'HANDWRITTEN INSTRUCTION',
+      ].map((s, i) => (
+        <figure class="plate">
+          <div class="photo-placeholder">[PHOTO: {s}]</div>
+          <figcaption class="plate__caption">
+            FIG. 0{i + 1} · [CAPTION IN PRODUCER VOICE]
+          </figcaption>
+        </figure>
+      ))}
+    </section>
+  )}
+  <section>
+    <p class="label">01 · Practice</p>
+    <h2>What we do together</h2>
+    <div class="verbs">
+      {verbs.map(([v, c], i) => (
+        <article>
+          <p class="label">0{i + 1}</p>
+          <h3>{v}</h3>
+          <p>{c}</p>
+        </article>
+      ))}
+    </div>
+    <a href={base + 'about/'}>拙 · 研 · 坊 / Our ethos →</a>
+  </section>
+  <section>
+    <p class="label">02 · Selected projects</p>
+    <h2>Projects</h2>
+    {projects.length > 0 && (
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th>Marker</th>
+            <th>Year</th>
+            <th>Project</th>
+            <th>Credited role / verbs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {projects.map((p) => (
+            <tr>
+              <td class="marker-cell">
+                <ProjectMarker
+                  slug={p.id}
+                  verbs={p.data.verbs}
+                  width={120}
+                  height={70}
+                />
+              </td>
+              <td>
+                {p.data.yearStart}
+                {p.data.yearEnd && p.data.yearEnd !== p.data.yearStart
+                  ? '–' + p.data.yearEnd
+                  : ''}
+              </td>
+              <th scope="row">
+                <a href={base + 'projects/' + p.id + '/'}>{p.data.title}</a>
+              </th>
+              <td>
+                {p.data.role}
+                <br />
+                {p.data.verbs.join(' / ') || 'Verbs not assigned'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+    <p class="label">
+      Studio work and earlier producing experience. Markers show only confirmed
+      verb assignments.
+    </p>
+    <a href={base + 'projects/'}>All projects →</a>
+  </section>
+  {preview && (
+    <section class="testimony">
+      <p class="label">Approved testimony</p>
+      <p class="quote">
+        [Approved testimony goes here. One or two sentences, quoted exactly.]
+      </p>
+      <p class="label">[NAME, ROLE] · APPROVAL PENDING</p>
+    </section>
+  )}
+  <section>
+    <p class="label">03 · Tallies · Selected producing experience since 2015</p>
+    <h2>In numbers, roughly</h2>
+    <div class="tallies">
+      <div class="tally">
+        <div class="tally__figure">100+</div>
+        <p class="tally__label">
+          Artists worked alongside across the founder’s practice
+        </p>
+      </div>
+      {preview && (
+        <div class="tally">
+          <div class="tally__figure">S$1.2M+</div>
+          <p class="tally__label">Funds mobilised for cultural projects</p>
+          <p class="label">Provisional · to be reconciled</p>
+        </div>
+      )}
+      <div class="tally">
+        <div class="tally__figure">Countless</div>
+        <p class="tally__label">
+          WhatsApp messages, venue walk-throughs and improbable deadlines
+        </p>
+      </div>
+      {preview && (
+        <>
+          <div class="tally-secondary">
+            <h3>To be reconciled</h3>
+            <p class="label">Project value stewarded · awaiting figure</p>
+          </div>
+          <div class="tally-secondary">
+            <h3>To be verified</h3>
+            <p class="label">Collaborators · awaiting figure</p>
+          </div>
+        </>
+      )}
+      <div class="tally-secondary">
+        <h3>Across languages</h3>
+        <p class="label">
+          Across sectors and disciplines, without losing the nuance
+        </p>
+      </div>
+    </div>
+    {preview && <p class="label">Last reconciled: [DATE]</p>}
+  </section>
+  <div class="bottom-grid">
+    <section>
+      <p class="label">04 · Notes from practice</p>
+      <p>
+        Field notes, conversations and reflections on producing contemporary art
+        and culture, across languages and ways of working.
+      </p>
+      {notes.length ? (
+        notes.map((n) => (
+          <p>
+            <a href={base + 'notes/' + n.id + '/'}>{n.data.title}</a>
+          </p>
+        ))
+      ) : (
+        <p>Notes will be added as the practice develops.</p>
+      )}
+      <a href={base + 'notes/'}>All Notes →</a>
+    </section>
+    <section>
+      <p class="label">05 · Work Together</p>
+      <h2>
+        <a href={base + 'work-together/'}>Work together →</a>
+      </h2>
+      <p>
+        For artists, institutions, communities and partners with ideas to bring
+        into the world.
+      </p>
+    </section>
+  </div>
+</Base>

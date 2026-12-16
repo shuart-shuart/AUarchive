@@ -1,17 +1,65 @@
 ---
-import '@fontsource/dm-mono/300.css';
-import '@fontsource/dm-mono/400.css';
-import '@fontsource/dm-mono/500.css';
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
-import '@fontsource/atkinson-hyperlegible/400-italic.css';
+import '@fontsource/dm-mono/400.css';
 import '@fontsource-variable/fraunces/full-italic.css';
-import '@fontsource/noto-sans-sc/300.css';
-import '@fontsource/noto-sans-sc/500.css';
-import '@fontsource/noto-sans-sc/700.css';
-import '@fontsource/noto-serif-sc/300.css';
-import '@fontsource/noto-serif-sc/500.css';
-import '../styles/another-unit-design.css';
-const {title='another unit / 拙研坊'}=Astro.props;
+import '@fontsource/noto-sans-sc/400.css';
+import '@fontsource/noto-serif-sc/400.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/logo.css';
+import '../styles/marker.css';
+import Logo from '../components/Logo.astro';
+const {
+  title = 'another unit / 拙研坊',
+  description = 'Independent producing studio for contemporary art and culture in Singapore.',
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content="Independent producing studio for contemporary art and culture in Singapore."/><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4"/></filter></svg><a class="skip-link" href="#main">Skip to content</a><div class="strip-top" aria-hidden="true">A workshop for ongoing inquiry</div><header class="site-header"><a href={import.meta.env.BASE_URL+''}>another unit / <span lang="zh">拙研坊</span></a><nav class="site-nav" aria-label="Main"><a href={import.meta.env.BASE_URL+'projects/'}>Projects</a><a href={import.meta.env.BASE_URL+'notes/'}>Notes</a><a href={import.meta.env.BASE_URL+'about/'}>About</a><a href={import.meta.env.BASE_URL+'work-together/'}>Work Together</a></nav></header><main id="main" class="page"><slot/></main><footer class="site-footer"><span>another unit / 拙研坊 · Singapore</span><a href={import.meta.env.BASE_URL+'orbit/'}>Orbit</a><a href="mailto:work@anotherunit.xyz">Contact</a></footer></body></html>
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={base + 'favicon.svg'} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta
+      property="og:image"
+      content={new URL(base + 'logo/lockup-solid-ink.svg', Astro.site)}
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <a href={base} aria-label="another unit home">
+        <Logo variant="header" />
+      </a>
+      <nav aria-label="Main">
+        {[
+          ['Projects', 'projects/'],
+          ['Notes', 'notes/'],
+          ['About', 'about/'],
+          ['Work Together', 'work-together/'],
+        ].map(([label, path]) => (
+          <a href={base + path}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main" class="page">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <span>another unit / 拙研坊 · Singapore</span>
+      <a href={base + 'orbit/'}>Orbit</a>
+      <a href="mailto:work@anotherunit.xyz">Contact</a>
+      <a href={base + 'search/'}>Search</a>
+    </footer>
+  </body>
+</html>

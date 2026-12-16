@@ -1,0 +1,17 @@
+---
+/**
+ * Project marker: square and circle in the relation given by the project's verbs.
+ * Decorative (aria-hidden). Always print the verbs as text somewhere nearby, because the drawing alone is not accessible.
+ * Import ../styles/marker.css once in the layout.
+ */
+import { markerGeometry, type Verb } from '../lib/marker';
+interface Props { slug: string; verbs?: Verb[]; width?: number; height?: number; flat?: boolean; strong?: boolean; class?: string }
+const { slug, verbs = [], width = 120, height = 84, flat = false, strong = false, class: cls = '' } = Astro.props;
+const g = markerGeometry(slug, verbs, width, height);
+---
+<svg class:list={['au-marker', flat && 'au-marker--flat', strong && 'au-marker--strong', cls]}
+     viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden="true" focusable="false">
+  <g transform={g.transform}>
+    {flat ? <path d={g.flat} /> : g.paths.map((d) => <path d={d} />)}
+  </g>
+</svg>

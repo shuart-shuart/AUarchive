@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const base = import.meta.env.BASE_URL;
+const projects = await getCollection(
+  'projects',
+  ({ data }) =>
+    data.published ||
+    import.meta.env.DEV ||
+    import.meta.env.PUBLIC_AU_PREVIEW === 'true',
+);
+const notes = await getCollection('notes', ({ data }) => data.published);
+const entries = [
+  ...projects.map((p) => ({
+    title: p.data.title,
+    url: base + 'projects/' + p.id + '/',
+    text: [p.data.role, ...p.data.tags, p.body].join(' '),
+  })),
+  ...notes.map((n) => ({
+    title: n.data.title,
+    url: base + 'notes/' + n.id + '/',
+    text: n.data.summary + ' ' + n.body,
+  })),
+];
+---
+
+<Base title="Search | another unit">
+  <section>
+    <h1>Search</h1>
+    <label for="query">Search projects and notes</label>
+    <input id="query" type="search" />
+    <p id="result-count" aria-live="polite"></p>
+    <div id="results">
+      {entries.map((e) => (
+        <article
+          class="unit"
+          data-search={(e.title + ' ' + e.text).toLowerCase()}
+        >
+          <h2>
+            <a href={e.url}>{e.title}</a>
+          </h2>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#query');
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-search]')];
+  function filter() {
+    const q = input?.value.trim().toLowerCase() ?? '';
+    let n = 0;
+    for (const row of rows) {
+      row.hidden = !row.dataset.search?.includes(q);
+      if (!row.hidden) n++;
+    }
+    const count = document.querySelector('#result-count');
+    if (count) count.textContent = n + ' results';
+  }
+  input?.addEventListener('input', filter);
+  filter();
+</script>
