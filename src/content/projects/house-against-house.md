@@ -3,9 +3,10 @@ title: "For the House Against the House"
 yearStart: 2022
 yearEnd: 2023
 role: "Project Manager"
-tags: []
+tags: ["Unconventional spaces","Artist commissioning","Exhibitions"]
 featured: true
 published: false
 origin: prior-experience
 ---
-[PROJECT DESCRIPTION PENDING REVIEW]
+
+An OH! Open House exhibition at Tanglin Shopping Centre, curated by John Tung and Adele Tan. Project management supported the presentation of 11 new commissions and 21 loaned works, alongside a venue partnership and production collaboration with FACTORY1611.
