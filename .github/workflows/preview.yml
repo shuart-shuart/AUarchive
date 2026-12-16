@@ -18,11 +18,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci
       - run: npm run build
         env:
           AU_PREVIEW: 'true'
           PUBLIC_AU_PREVIEW: 'true'
+      - name: Refuse to publish a preview that can be indexed
+        run: |
+          grep -q 'name="robots" content="noindex' dist/index.html
+          test ! -e dist/sitemap-index.xml
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
