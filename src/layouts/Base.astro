@@ -9,11 +9,15 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/logo.css';
 import '../styles/marker.css';
+import '../styles/grain.css';
+import '../styles/home.css';
+import GrainDefs from '../components/GrainDefs.astro';
 import Logo from '../components/Logo.astro';
 import { isPreviewBuild } from '../lib/records';
 const {
   title = 'another unit / 拙研坊',
   description = 'Independent producing studio for contemporary art and culture in Singapore.',
+  home = false, // the homepage shows the lockup in its hero, so the header carries navigation only
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
@@ -35,14 +39,17 @@ const base = import.meta.env.BASE_URL;
       content={new URL(base + 'logo/lockup-solid-ink.svg', Astro.site)}
     />
   </head>
-  <body>
+  <body style={`--grain-0:url(${base}grain/dots-0.svg);--grain-1:url(${base}grain/dots-1.svg);--grain-2:url(${base}grain/dots-2.svg)`}>
+    <GrainDefs />
     <a class="skip-link" href="#main">
       Skip to content
     </a>
-    <header class="site-header">
-      <a href={base} aria-label="another unit home">
-        <Logo variant="header" />
-      </a>
+    <header class:list={['site-header', home && 'site-header--home']}>
+      {!home && (
+        <a href={base} aria-label="another unit home">
+          <Logo variant="header" />
+        </a>
+      )}
       <nav aria-label="Main">
         {[
           ['Projects', 'projects/'],

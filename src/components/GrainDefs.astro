@@ -1,0 +1,22 @@
+---
+/**
+ * SVG definitions for the grain. Include once in the layout (Base.astro does).
+ * - #hot0-2 / #hotm0-2: filters for display words (desktop / mobile scale)
+ * - #plume0-2 / #plumem0-2: plume only, used under the logo
+ * - #au-dA-C: random dot patterns for marker hover and the shapes beside "Work together"
+ * Three seeds, shown in turn (see grain.css). Nothing here carries meaning; it is texture.
+ */
+import { SEEDS, hotFilter, tileDots } from '../lib/grain';
+const filters = SEEDS.map((s, i) =>
+  hotFilter(`hot${i}`, s) + hotFilter(`hotm${i}`, s, 0.55) + hotFilter(`plume${i}`, s, 1, true) + hotFilter(`plumem${i}`, s, 0.4, true),
+).join('');
+const patterns = SEEDS.map((s, i) => {
+  const dots = tileDots(s, 64, 3.4, 1.0, 1.5)
+    .map((d) => `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${d.r.toFixed(2)}"/>`)
+    .join('');
+  return `<pattern id="au-d${'ABC'[i]}" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="#111111">${dots}</g></pattern>`;
+}).join('');
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs set:html={filters + patterns} />
+</svg>

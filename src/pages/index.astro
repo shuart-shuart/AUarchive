@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import ProjectLedger from '../components/ProjectLedger.astro';
+import HomeLedger from '../components/HomeLedger.astro';
+import ProjectMarker from '../components/ProjectMarker.astro';
 import MarkerKey from '../components/MarkerKey.astro';
 import { getCollection } from 'astro:content';
 import { showDrafts as preview, isPublic } from '../lib/records';
@@ -39,38 +40,46 @@ const verbs = [
     'Steward',
     'Support ideas, relationships and resources through the process of making things happen.',
   ],
-];
+] as const;
 ---
 
-<Base>
-  <section>
+<Base home>
+  <section class="hero">
     <Logo variant="hero" />
-    <p class="label">Singapore · Producing experience since 2015</p>
-    <div class="hero-intro">
-      <h1>An independent producing studio for contemporary art and culture.</h1>
-      <div>
-        <p>
-          We bring together artists, institutions, communities and partners to
-          create projects that are thoughtful, ambitious and publicly
-          meaningful.
-        </p>
-        <p>
-          We create the conditions for ideas to take shape and connect with
-          audiences.
-        </p>
-        <a class="more" href={base + 'work-together/'}>Work Together →</a>
-      </div>
+  </section>
+  <section class="g12 intro">
+    <p class="label gut">Singapore · Producing experience since 2015</p>
+    <h1 class="intro__title">An independent producing studio for contemporary art and culture.</h1>
+    <div class="intro__side">
+      <p class="read">
+        We bring together artists, institutions, communities and partners to
+        create projects that are thoughtful, ambitious and publicly
+        meaningful.
+      </p>
+      <p class="read">
+        We create the conditions for ideas to take shape and connect with
+        audiences.
+      </p>
+      <a class="more" href={base + 'work-together/'}>Work Together →</a>
     </div>
   </section>
   {preview && (
-    <section class="plates" aria-label="Evidence plates">
+    <section class="g12 plates" aria-label="Evidence plates">
       {[
-        'FROM A SITE VISIT',
-        'INSTALLATION VIEW, ANNOTATED',
-        'HANDWRITTEN INSTRUCTION',
-      ].map((s, i) => (
-        <figure class="plate">
-          <div class="photo-placeholder">[PHOTO: {s}]</div>
+        ['FROM A SITE VISIT', 'a'],
+        ['INSTALLATION VIEW, ANNOTATED', 'b'],
+        ['HANDWRITTEN INSTRUCTION', 'c'],
+      ].map(([s, k], i) => (
+        <figure class={`plate plate--${k}`}>
+          <div class={`photo-placeholder photo-placeholder--${k}`}>
+            <span>[PHOTO: {s}]</span>
+            {k === 'b' && (
+              <svg class="plate__note" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                <rect x="6" y="14" width="42" height="42" />
+                <circle cx="52" cy="62" r="30" />
+              </svg>
+            )}
+          </div>
           <figcaption class="plate__caption">
             FIG. 0{i + 1} · [CAPTION IN PRODUCER VOICE]
           </figcaption>
@@ -78,12 +87,13 @@ const verbs = [
       ))}
     </section>
   )}
-  <section>
+  <section class="practice">
     <p class="label">01 · Practice</p>
     <h2>What we do together</h2>
-    <div class="verbs">
+    <div class="g12 verbs">
       {verbs.map(([v, c], i) => (
-        <article>
+        <article class={`verb verb--${i + 1}`}>
+          <ProjectMarker slug={'verb-' + v.toLowerCase()} verbs={[v.toLowerCase() as any]} width={110} height={76} />
           <p class="label">0{i + 1}</p>
           <h3>{v}</h3>
           <p>{c}</p>
@@ -92,74 +102,65 @@ const verbs = [
     </div>
     <a class="more" href={base + 'about/'}>拙 · 研 · 坊 / Our ethos →</a>
   </section>
-  <section>
-    <p class="label">02 · Selected projects</p>
-    <h2>Projects</h2>
-    {projects.length > 0 && <ProjectLedger projects={projects} />}
-    {projects.length > 0 && <MarkerKey />}
-    <p class="label">
-      Studio work and earlier producing experience, labelled as such. A marker
-      shows a relation only where a verb has been confirmed.
-    </p>
-    <a class="more" href={base + 'projects/'}>All projects →</a>
+  <section class="g12 projects">
+    <p class="label gut">02 · Selected projects</p>
+    <div class="projects__body">
+      <h2>Projects</h2>
+      {projects.length > 0 && <HomeLedger projects={projects} />}
+      {projects.length > 0 && <MarkerKey />}
+      <p class="label">
+        Studio work and earlier producing experience, labelled as such. A marker
+        shows a relation only where a verb has been confirmed. Hover a row to
+        fill its marker with grain.
+      </p>
+      <a class="more" href={base + 'projects/'}>All projects →</a>
+    </div>
   </section>
   {preview && (
     <section class="testimony">
-      <p class="label">Approved testimony</p>
+      <p class="label">Approved testimony · placeholder</p>
       <p class="quote">
         [Approved testimony goes here. One or two sentences, quoted exactly.]
       </p>
       <p class="label">[NAME, ROLE] · APPROVAL PENDING</p>
     </section>
   )}
-  <section>
-    <p class="label">03 · Tallies · Selected producing experience since 2015</p>
-    <h2>In numbers, roughly</h2>
+  <section class="g12 tallies-wrap">
+    <p class="label gut">03 · Tallies · Selected producing experience since 2015</p>
     <div class="tallies">
-      <div class="tally">
-        <div class="tally__figure">100+</div>
-        <p class="tally__label">
+      <div class="tally tally--1">
+        <div class="tally__figure"><span class="hot">100+</span></div>
+        <p class="tally__label read">
           Artists worked alongside across the founder’s practice
         </p>
       </div>
-      {preview && (
-        <div class="tally">
-          <div class="tally__figure">S$1.2M+</div>
-          <p class="tally__label">Funds mobilised for cultural projects</p>
-          <p class="label">Provisional · to be reconciled</p>
-        </div>
-      )}
-      <div class="tally">
-        <div class="tally__figure">Countless</div>
-        <p class="tally__label">
+      <div class="tally tally--2">
+        <div class="tally__figure"><span class="hot">Countless</span></div>
+        <p class="tally__label read">
           WhatsApp messages, venue walk-throughs and improbable deadlines
         </p>
       </div>
-      {preview && (
-        <>
-          <div class="tally-secondary">
-            <h3>To be reconciled</h3>
-            <p class="label">Project value stewarded · awaiting figure</p>
-          </div>
-          <div class="tally-secondary">
-            <h3>To be verified</h3>
-            <p class="label">Collaborators · awaiting figure</p>
-          </div>
-        </>
-      )}
-      <div class="tally-secondary">
+      <div class="tally-secondary tally--3">
         <h3>Across languages</h3>
         <p class="label">
           Across sectors and disciplines, without losing the nuance
         </p>
       </div>
     </div>
-    {preview && <p class="label">Last reconciled: [DATE]</p>}
+    {preview && (
+      <div class="tallies-draft">
+        <p class="label">Provisional figures, preview only · to be reconciled before they are shown</p>
+        <p class="label">S$1.2M+ · Funds mobilised for cultural projects · provisional</p>
+        <p class="label">Project value stewarded · awaiting figure</p>
+        <p class="label">Collaborators · awaiting figure</p>
+        <p class="label">Last reconciled: [DATE]</p>
+      </div>
+    )}
   </section>
-  <div class="bottom-grid">
-    <section>
+  <section class="g12 notes-home">
+    <div class="notes-home__body">
       <p class="label">04 · Notes from practice</p>
-      <p>
+      <p class="read">
         Field notes, conversations and reflections on producing contemporary art
         and culture, across languages and ways of working.
       </p>
@@ -170,19 +171,41 @@ const verbs = [
           </p>
         ))
       ) : (
-        <p>Notes will be added as the practice develops.</p>
+        <p class="read">Notes will be added as the practice develops.</p>
       )}
       <a class="more" href={base + 'notes/'}>All Notes →</a>
-    </section>
-    <section>
+    </div>
+  </section>
+  <section class="wt">
+    <svg class="wt__shapes" viewBox="0 0 1168 300" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="wt-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.95" />
+          <stop offset="0.15" stop-color="#fff" stop-opacity="0.5" />
+          <stop offset="0.21" stop-color="#fff" stop-opacity="0" />
+          <stop offset="0.62" stop-color="#fff" stop-opacity="0" />
+          <stop offset="0.68" stop-color="#fff" stop-opacity="0.95" />
+          <stop offset="0.9" stop-color="#fff" stop-opacity="0.35" />
+          <stop offset="1" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <mask id="wt-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1168" height="300">
+          <rect x="0" y="0" width="1168" height="300" fill="url(#wt-fade)" />
+        </mask>
+      </defs>
+      <g mask="url(#wt-mask)">
+        <rect class="au-dots wt__pool" x="96" y="14" width="190" height="190" />
+        <circle class="au-dots wt__pool" cx="290" cy="170" r="100" />
+      </g>
+      <rect class="wt__line" x="96" y="14" width="190" height="190" />
+      <circle class="wt__line" cx="290" cy="170" r="100" />
+    </svg>
+    <a class="wt__link" href={base + 'work-together/'}><span class="hot">Work together →</span></a>
+    <div class="wt__side">
       <p class="label">05 · Work Together</p>
-      <h2>
-        <a class="more" href={base + 'work-together/'}>Work together →</a>
-      </h2>
-      <p>
+      <p class="read">
         For artists, institutions, communities and partners with ideas to bring
         into the world.
       </p>
-    </section>
-  </div>
+    </div>
+  </section>
 </Base>
