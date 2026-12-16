@@ -139,3 +139,51 @@
   .wt__shapes { left: 0; }
 }
 @media (max-width: 360px) { .verbs .verb { grid-template-columns: 1fr; } .verb .au-marker { grid-row: auto; } }
+
+/* About and Work Together: the same grid and the same grain.
+   .display is a big grain headline; .stair steps three or four blocks down and across. */
+.display {
+  grid-column: 2 / 12;
+  margin: 0;
+  font-size: clamp(2.6rem, 7.2vw, 6.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.lead { grid-column: 6 / 12; grid-row: 2; margin-top: 28px; }
+.founder__body { grid-column: 2 / 9; }
+.ethos-block { padding-top: 12px; }
+.ethos-block > h2 { margin-top: 0; }
+.stair { margin-top: 28px; }
+.stair .step { grid-column: span 4; border-top: var(--rule); padding-top: 18px; }
+.stair .step--2 { margin-top: 70px; }
+.stair .step--3 { margin-top: 140px; }
+.stair .step h2, .stair .step h3 { margin: 0 0 8px; }
+.step__char { display: block; height: clamp(88px, 11vw, 140px); width: auto; margin: 56px 0 14px; }
+.how__body { grid-column: 2 / 9; }
+.how__body h2, .growing__body h2 { margin-top: 0; }
+.areas-block > h2 { margin-top: 0; }
+.areas { row-gap: 8px; margin-top: 24px; }
+.areas .area { border-top: var(--rule); padding-top: 14px; grid-column: 2 / 7; }
+.areas .area:nth-child(even) { grid-column: 8 / 13; margin-top: 56px; }
+.areas .area h3 { margin: 0 0 6px; }
+.growing__body { grid-column: 3 / 11; }
+.growing__body p { font-size: 1.25rem; }
+.audiences .step { grid-column: span 4; }
+.start__body { grid-column: 2 / 9; }
+.start__body h2 { margin-top: 0; }
+/* email as the closing line: smaller type so the whole address sits on one line */
+.wt--mail .wt__link { font-size: clamp(1.6rem, 5.1vw, 4.5rem); }
+.wt--mail .wt__side { margin: 6px 0 0 8.2%; }
+@media (max-width: 700px) {
+  .display, .lead, .founder__body, .how__body, .growing__body, .start__body { grid-column: auto; grid-row: auto; }
+  .display { margin-top: 8px; font-size: 3rem; }
+  /* an email address at phone size is too small for grain to stay readable: plain text, the forms keep their grain */
+  .wt--mail .hot { filter: none; animation: none; }
+  .stair.g12, .areas.g12 { display: grid; grid-template-columns: 1fr; }
+  .stair .step, .areas .area, .areas .area:nth-child(even) { grid-column: auto; margin-top: 0 !important; padding-bottom: 18px; }
+  .stair .step--2 { margin-left: 22px; }
+  .stair .step--3 { margin-left: 44px; }
+  .areas .area:nth-child(even) { margin-left: 22px; }
+  .step__char { margin-top: 36px; }
+  .wt--mail .wt__link { font-size: clamp(1.3rem, 6.6vw, 2rem); }
+}
