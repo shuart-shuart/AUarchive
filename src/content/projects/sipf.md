@@ -8,4 +8,5 @@ featured: false
 published: false
 origin: prior-experience
 ---
-[PROJECT DESCRIPTION PENDING REVIEW]
+
+The 2020 Singapore International Photography Festival included a festival village at 37 Emerald Hill and exhibitions at the Esplanade Tunnel. Exhibition and project management included artist liaison and coordination across venues.
