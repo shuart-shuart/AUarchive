@@ -3,6 +3,7 @@ title: "Singapore International Photography Festival"
 yearStart: 2020
 yearEnd: 2020
 role: "Exhibitions & Project Manager"
+verbs: ["commission", "convene", "translate", "steward"]
 tags: ["Exhibitions","Public programmes"]
 featured: false
 published: false

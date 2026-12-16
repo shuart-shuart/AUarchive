@@ -3,6 +3,7 @@ title: "ENVISION"
 yearStart: 2015
 yearEnd: 2016
 role: "Gallery Intern — production support"
+verbs: ["steward", "commission"]
 tags: ["Public art"]
 featured: false
 published: false

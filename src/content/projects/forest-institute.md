@@ -3,6 +3,7 @@ title: "The Forest Institute"
 yearStart: 2021
 yearEnd: 2022
 role: "Project Manager"
+verbs: ["convene", "translate", "steward"]
 tags: ["Unconventional spaces","Public art","Exhibitions"]
 featured: true
 published: false

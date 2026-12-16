@@ -2,6 +2,7 @@
 title: on paper
 yearStart: 2024
 role: Initiator & Producer
+verbs: ["commission", "convene", "steward"]
 tags: ["Artist commissioning","Publishing","Unconventional spaces"]
 featured: true
 published: false

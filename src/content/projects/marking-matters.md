@@ -3,6 +3,7 @@ title: "Marking Matters?"
 yearStart: 2024
 yearEnd: 2025
 role: "Artistic Producer"
+verbs: ["convene", "steward"]
 tags: ["Public programmes","Artist commissioning","Partnerships"]
 featured: true
 published: false

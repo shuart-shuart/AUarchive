@@ -3,6 +3,7 @@ title: "across the way"
 yearStart: 2023
 yearEnd: 2023
 role: "Producer"
+verbs: ["convene", "translate", "steward"]
 tags: ["Public programmes"]
 featured: false
 published: false

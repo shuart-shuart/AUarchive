@@ -3,6 +3,7 @@ title: "Artist’s Proof: Singapore at 60"
 yearStart: 2024
 yearEnd: 2025
 role: "Programmes, Outreach & Partnerships Lead"
+verbs: ["convene", "translate", "steward"]
 tags: ["Partnerships","Public programmes","Exhibitions"]
 featured: true
 published: false
