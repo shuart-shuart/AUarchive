@@ -22,11 +22,16 @@ test('a known marker has not drifted (snapshot)', () => {
   assert.equal(markerGeometry('on-paper', ['commission', 'convene']).transform, 'translate(60.0 42.0) scale(1.189) translate(0.0 0.0)');
 });
 
-test('no verbs means no marker at all', () => {
-  assert.deepEqual(buildShapes('anything'), []);
+test('no verb yet: a square and a circle stand apart, with a gap and no relation', () => {
+  for (const s of slugs) {
+    const shapes = buildShapes(s, []);
+    assert.equal(shapes.length, 2);
+    assert.notEqual(shapes[0].t, shapes[1].t);
+    const [A, B] = shapes;
+    assert.ok(Math.abs(B.x - A.x) > A.e + B.e, `${s}: the shapes must not touch or overlap`);
+  }
   const g = markerGeometry('anything', []);
-  assert.equal(g.paths.length, 0);
-  assert.equal(g.flat, '');
+  assert.equal(g.paths.length, 2);
 });
 
 test('different slugs give different markers', () => {

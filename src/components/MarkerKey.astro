@@ -1,26 +1,27 @@
 ---
 /**
- * How to read the markers. Shown only on pages where at least one project has
- * a verb assigned (otherwise there is nothing to read).
+ * How to read the markers. The fifth entry matters: shapes standing apart are a state
+ * (no verb confirmed yet), not a relation.
  * The drawings are examples, drawn with the same function as the real markers.
  */
 import ProjectMarker from './ProjectMarker.astro';
 import type { Verb } from '../lib/marker';
-const keys: [Verb, string, string][] = [
+const keys: [Verb | null, string, string][] = [
   ['commission', 'Commission', 'the smaller shape grows out of the larger one'],
   ['convene', 'Convene', 'the two overlap, and the overlap stays empty'],
   ['translate', 'Translate', 'the two touch at one point'],
   ['steward', 'Steward', 'one shape holds two or three smaller ones'],
+  [null, 'Not yet assigned', 'the two stand apart, with a gap: no relation confirmed yet'],
 ];
 ---
 <details class="marker-key">
   <summary>How to read the markers</summary>
-  <p class="label">A marker shows how the studio worked on a project. It appears only once a verb has been confirmed.</p>
+  <p class="label">A marker shows how the studio worked on a project. A relation is drawn only once a verb has been confirmed.</p>
   <dl>
     {keys.map(([verb, name, line]) => (
       <div>
         <dt>
-          <ProjectMarker slug={'key-' + verb} verbs={[verb]} width={72} height={52} />
+          <ProjectMarker slug={'key-' + (verb ?? 'none')} verbs={verb ? [verb] : []} width={72} height={52} />
           {name}
         </dt>
         <dd>{line}</dd>

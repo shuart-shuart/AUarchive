@@ -96,10 +96,10 @@ const verbs = [
     <p class="label">02 · Selected projects</p>
     <h2>Projects</h2>
     {projects.length > 0 && <ProjectLedger projects={projects} />}
-    {projects.some((p) => p.data.verbs.length > 0) && <MarkerKey />}
+    {projects.length > 0 && <MarkerKey />}
     <p class="label">
       Studio work and earlier producing experience, labelled as such. A marker
-      appears only where a verb has been confirmed.
+      shows a relation only where a verb has been confirmed.
     </p>
     <a class="more" href={base + 'projects/'}>All projects →</a>
   </section>

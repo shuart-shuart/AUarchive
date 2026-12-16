@@ -36,7 +36,7 @@ const related = (await getPublicProjects())
           ? 'Studio project'
           : 'Project record · origin to verify'}
     </p>
-    <div class:list={['project-head', d.verbs.length === 0 && 'project-head--plain']}>
+    <div class="project-head">
       <ProjectMarker
         slug={project.id}
         verbs={d.verbs}

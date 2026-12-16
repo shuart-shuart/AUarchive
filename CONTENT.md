@@ -33,7 +33,7 @@ Working drafts, not publication approvals.
 - **Drafts:** a project is public only when `published: true`. The preview build shows drafts, so it is marked `noindex`, has no sitemap, and `robots.txt` disallows crawling. This is a request to search engines, not access control: if drafts are sensitive, make the preview private in the repository's Pages settings or stop deploying the preview.
 - **Credits:** names under `collaborators` and `partners` are hidden everywhere on the public site until a project has `creditsVerified: true`. Set it only after the credits are checked against source records and with the people and organisations named. In `npm run dev` unverified names show, labelled as editing view. Names written into a project's body text are not hidden by this setting.
 - **Origin:** a published project must say `origin: studio` or `origin: prior-experience`. The site labels every project with it.
-- **Markers:** a project marker is drawn only when `verbs` has at least one confirmed verb. No verb, no marker.
+- **Markers:** a relation (Commission, Convene, Translate, Steward) is drawn only when `verbs` has a confirmed verb. With no verb, the square and circle stand apart with a gap, and the key on the Projects page says that means "not yet assigned".
 - **About:** the "Who runs the studio" block is a placeholder shown in preview only. Name and first-person wording come from the founder; do not publish until written.
 
 ## Checks
