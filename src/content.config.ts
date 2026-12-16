@@ -56,4 +56,38 @@ const notes = defineCollection({
     published: z.boolean().default(false),
   }),
 });
-export const collections = { projects, plates, notes };
+
+const documentation = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/documentation' }),
+  schema: z.object({
+    project: z.string().min(1),
+    kind: z.enum(['artwork', 'evidence', 'drawn']),
+    figure: z.string().optional(),
+    caption: z.string().min(1),
+    credit: z.string().min(1),
+    alt: z.string().min(1),
+    language: z.string().default('en'),
+    artist: z.string().optional(),
+    work: z.string().optional(),
+    grouping: z.enum(['cover', 'artwork', 'details', 'comic', 'evidence']).optional(),
+    order: z.number().int().nonnegative().default(0),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+    image: z.string().min(1),
+    derivatives: z.array(z.object({
+      src: z.string().min(1),
+      width: z.number().int().positive(),
+      format: z.enum(['avif', 'webp', 'png', 'jpeg']),
+    })).default([]),
+    panels: z.array(z.object({
+      x: z.number().min(0).max(1),
+      y: z.number().min(0).max(1),
+      width: z.number().positive().max(1),
+      height: z.number().positive().max(1),
+    }).refine(p => p.x + p.width <= 1 && p.y + p.height <= 1, 'Panel must fit within image')).default([]),
+    rights: z.enum(['unverified', 'cleared', 'restricted']).default('unverified'),
+    approved: z.boolean().default(false),
+  }).refine(d => !d.approved || d.rights === 'cleared', 'Approved documentation requires cleared rights'),
+});
+
+export const collections = { projects, plates, notes, documentation };
