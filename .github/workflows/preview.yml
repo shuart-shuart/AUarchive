@@ -1,7 +1,7 @@
 name: Preview site
 on:
   push:
-    branches: [setup/astro-foundation]
+    branches: [design/v2-handoff]
   workflow_dispatch:
 permissions:
   contents: read
