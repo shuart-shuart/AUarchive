@@ -1,4 +1,8 @@
 ---
+import { projectPath, projectRoutes, projectSlug } from '../../lib/project-path';
+import ProjectRedirect from '../../components/ProjectRedirect.astro';
+import Edition from '../../components/Edition.astro';
+import { proofs } from '../../lib/editions';
 import Editorial from '../../layouts/Editorial.astro';
 import { reading } from '../../lib/reading';
 import Plate from '../../components/Plate.astro';
@@ -12,13 +16,16 @@ import {
   originLabel,
 } from '../../lib/records';
 export async function getStaticPaths() {
-  return (await getPublicProjects()).map((project) => ({
-    params: { slug: project.id },
-    props: { project },
-  }));
+  return (await getPublicProjects()).flatMap((project) =>
+    projectRoutes(project.id).map((slug) => ({
+      params: { slug },
+      props: { project },
+    })),
+  );
 }
 const { project } = Astro.props;
 const d = project.data;
+const edition = proofs()?.editions[project.id];
 const { Content } = await render(project);
 const base = import.meta.env.BASE_URL;
 const plates = await getCollection(
@@ -46,7 +53,11 @@ const sheets =
   project.id === 'on-paper' && !comics.length ? reading()?.comics : undefined;
 ---
 
+{Astro.params.slug !== projectSlug(project.id) ? (
+<ProjectRedirect title={d.title} destination={base + projectPath(project.id)} />
+) : (
 <Editorial title={d.title} page="on-paper">
+  {edition ? <Edition edition={edition}/> : <>
   <section class="opener">
     <small class="rail">01 / {d.published ? 'Project' : 'Draft'} record</small>
     <a href={base + 'projects/#index'}>← Projects / Archive</a>
@@ -161,7 +172,7 @@ const sheets =
         <h2>Related projects</h2>
         {related.map((p) => (
           <p>
-            <a href={base + 'projects/' + p.id + '/'}>{p.data.title}</a>
+            <a href={base + projectPath(p.id)}>{p.data.title}</a>
           </p>
         ))}
       </>
@@ -170,4 +181,7 @@ const sheets =
       Projects / Archive ↗
     </a>
   </section>
+  </>}
 </Editorial>
+
+)}

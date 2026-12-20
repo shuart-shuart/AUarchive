@@ -1,4 +1,5 @@
 ---
+import { projectPath } from '../lib/project-path';
 import Editorial from '../layouts/Editorial.astro';
 import Readings from '../components/Readings.astro';
 import Characters from '../components/Characters.astro';
@@ -105,7 +106,7 @@ const [lead, ...rest] = order.flatMap((id) =>
               {lead.data.role}
             </small>
             <h2>
-              <a href={base + 'projects/' + lead.id + '/'}>
+              <a href={base + projectPath(lead.id)}>
                 {lead.data.title} ↗
               </a>
             </h2>

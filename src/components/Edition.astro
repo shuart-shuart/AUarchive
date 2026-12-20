@@ -1,0 +1,250 @@
+---
+import { projectPath } from '../lib/project-path';
+import '@fontsource-variable/fraunces/full-italic.css';
+import Photo from './Proof.astro';
+import { proofs, type Edition } from '../lib/editions';
+import { reading } from '../lib/reading';
+import '../styles/editions.css';
+interface Props {
+  edition: Edition;
+}
+const { edition: e } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const { layout, photos: p, headings: h, text: t } = e;
+const all = proofs()!;
+const entries = Object.entries(all.editions);
+const [nextId, next] =
+  entries[
+    (entries.findIndex(([, item]) => item.code === e.code) + 1) % entries.length
+  ];
+const credits = [...new Set(p.map((id) => all.images[id].credit))];
+---
+
+<article class={'edition ' + layout}>
+  <div class="folio-line">
+    <a href={base + 'projects/#index'}>← 余音余香</a>
+    <span>
+      {e.code}　/　{e.years}
+    </span>
+    <span>{e.role}</span>
+  </div>
+  {layout === 'paper' && (
+    <>
+      <div class="paper-cover">
+        <h1>{e.title}</h1>
+        <small>210 × 297 mm</small>
+      </div>
+      {reading()?.comics.map((c, i) => (
+        <div class={'sheet sheet-' + i}>
+          <figure>
+            <a data-enlarge href={base + 'reading/' + (i + 1) + '.jpg'}>
+              <img
+                src={base + 'reading/' + (i + 1) + '.jpg'}
+                width={c.width}
+                height={c.height}
+                alt={c.alt}
+                loading={i ? 'lazy' : 'eager'}
+              />
+            </a>
+            <figcaption>{c.caption}</figcaption>
+            <details>
+              <summary>Read the text</summary>
+              <p>{c.text}</p>
+            </details>
+          </figure>
+          {i === 0 ? (
+            <p class="opening">{e.lead}</p>
+          ) : (
+            <blockquote>{e.marginalia}</blockquote>
+          )}
+        </div>
+      ))}
+      <div class="table-view">
+        <Photo id={p[0]} size={65} />
+        <p>{t[0]}</p>
+      </div>
+      <div class="pair stacks">
+        <Photo id={p[1]} />
+        <Photo id={p[2]} size={32} />
+      </div>
+      <div class="pair spread">
+        <Photo id={p[3]} />
+        <Photo id={p[4]} />
+      </div>
+      <div class="pair window">
+        <Photo id={p[5]} />
+        <Photo id={p[6]} size={30} />
+      </div>
+      <a class="outgoing" href={e.source}>
+        onpaper.online ↗
+      </a>
+    </>
+  )}
+  {layout === 'forest' && (
+    <>
+      <div class="canopy">
+        <h1>
+          The Forest
+          <br />
+          <span>Institute</span>
+        </h1>
+        <Photo id={p[0]} size={78} lead />
+      </div>
+      <div class="clearing">
+        <p class="opening">{e.lead}</p>
+        <p>{t[0]}</p>
+      </div>
+      <div class="keynote">
+        <Photo id={p[3]} size={28} />
+        <div>
+          <small>01　/　Checking in</small>
+          <blockquote>{e.marginalia}</blockquote>
+        </div>
+      </div>
+      <div class="forest-body">
+        <div>
+          <h2>{h[0]}</h2>
+          <p>{t[1]}</p>
+        </div>
+        <Photo id={p[1]} size={60} />
+      </div>
+      <div class="forest-body morning">
+        <Photo id={p[2]} size={58} />
+        <div>
+          <h2>{h[1]}</h2>
+          <p>{t[2]}</p>
+          <h2>{h[2]}</h2>
+          <p>{t[3]}</p>
+        </div>
+      </div>
+      <div class="night">
+        <div class="forest-body">
+          <div>
+            <h2>{h[3]}</h2>
+            <p>{t[4]}</p>
+            <h2>{h[4]}</h2>
+            <p>{t[5]}</p>
+          </div>
+          <Photo id={p[4]} />
+        </div>
+        <Photo id={p[5]} size={85} />
+      </div>
+      <div class="dates">
+        {[5, 6].map((i) => (
+          <div>
+            <h2>{h[i]}</h2>
+            <p>{t[i + 1]}</p>
+          </div>
+        ))}
+      </div>
+    </>
+  )}
+  {layout === 'truck' && (
+    <>
+      <h1 aria-label={e.title} class="chime">
+        <span aria-hidden="true">ding</span>
+        <span aria-hidden="true">dong</span>
+        <span aria-hidden="true">beep!</span>
+      </h1>
+      <div class="road">
+        <Photo stop={0} id={p[0]} size={62} lead />
+        <p class="opening">{e.lead}</p>
+      </div>
+      <div class="score" aria-label="Photo index" role="navigation">
+        {p.map((id, i) => (
+          <a
+            href={'#stop-' + i}
+            aria-label={'0' + (i + 1) + ' ' + all.images[id].caption}
+            style={'--beat:' + i}
+          >
+            <span>0{i + 1}</span>
+            <i aria-hidden="true"></i>
+          </a>
+        ))}
+      </div>
+      <div class="inside">
+        <Photo stop={1} id={p[1]} size={57} />
+        <div>
+          <Photo stop={2} id={p[2]} size={32} />
+          <blockquote>{e.marginalia}</blockquote>
+        </div>
+      </div>
+      <div class="players">
+        <Photo stop={3} id={p[3]} size={66} />
+        <p>{t[0]}</p>
+      </div>
+      <div class="finale">
+        <div>
+          <Photo stop={4} id={p[4]} />
+          <a class="outgoing" href={e.source}>
+            sounds from
+            <br />
+            dingdongbeep! ↗
+          </a>
+          <small>Listen on Bandcamp</small>
+        </div>
+        <Photo stop={5} id={p[5]} size={36} />
+      </div>
+    </>
+  )}
+  <details class="colophon">
+    <summary>Image credits　/　{p.length} photographs</summary>
+    {credits.map((credit) => (
+      <p>
+        <small>
+          {p.filter((id) => all.images[id].credit === credit).join('　')}
+        </small>
+        {credit}
+      </p>
+    ))}
+    <p>
+      Private review only. Image permissions and credits remain under review.
+    </p>
+  </details>
+  <div class="turn-page">
+    <a href={base + 'projects/#index'}>← 余音余香</a>
+    <a href={base + projectPath(nextId)}>
+      <small>Next record</small>
+      {next.title} ↗
+    </a>
+  </div>
+</article>
+<dialog id="viewer" aria-label="Enlarged image">
+  <form method="dialog">
+    <button>Close ×</button>
+  </form>
+  <button type="button" id="scale">
+    Zoom in
+  </button>
+  <div class="viewport" tabindex="0" role="region" aria-label="Image">
+    <img alt="" />
+  </div>
+</dialog>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#viewer');
+  if (viewer) {
+    const image = viewer.querySelector('img')!;
+    const scale = viewer.querySelector<HTMLButtonElement>('#scale')!;
+    const viewport = viewer.querySelector<HTMLElement>('.viewport')!;
+    const zoom = (active: boolean) => {
+      viewer.classList.toggle('zoom', active);
+      scale.textContent = active ? 'Fit image' : 'Zoom in';
+      viewport.scrollTo(0, 0);
+    };
+    document
+      .querySelectorAll<HTMLAnchorElement>('[data-enlarge]')
+      .forEach((a) =>
+        a.addEventListener('click', (ev) => {
+          if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+          ev.preventDefault();
+          image.src = a.href;
+          image.alt = a.querySelector('img')!.alt;
+          viewer.showModal();
+          zoom(false);
+        }),
+      );
+    image.onclick = scale.onclick = () =>
+      zoom(!viewer.classList.contains('zoom'));
+    viewer.onclose = () => image.removeAttribute('src');
+  }
+</script>

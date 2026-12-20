@@ -1,4 +1,5 @@
 ---
+import { projectPath } from '../lib/project-path';
 import type { CollectionEntry } from 'astro:content';
 import ProjectMarker from './ProjectMarker.astro';
 import { originLabel, formatYears } from '../lib/records';
@@ -30,6 +31,6 @@ const {
     </small>
     <p>{d.tags.join(' · ')}</p>
     <p>{d.verbs.join(' / ')}</p>
-    <a href={import.meta.env.BASE_URL + 'projects/' + id + '/'}>{d.title} ↗</a>
+    <a href={import.meta.env.BASE_URL + projectPath(id)}>{d.title} ↗</a>
   </div>
 </details>

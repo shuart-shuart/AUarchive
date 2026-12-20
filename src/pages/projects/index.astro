@@ -1,4 +1,5 @@
 ---
+import { projectPath } from '../../lib/project-path';
 import Editorial from '../../layouts/Editorial.astro';
 import RecordRow from '../../components/RecordRow.astro';
 import FormStudy from '../../components/FormStudy.astro';
@@ -45,7 +46,7 @@ const years = [
         <div class="entry">
           <FormStudy index={i} />
           <h2>
-            <a href={base + 'projects/' + project.id + '/'}>
+            <a href={base + projectPath(project.id)}>
               {project.data.title} ↗
             </a>
           </h2>
