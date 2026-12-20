@@ -1,0 +1,93 @@
+---
+import Symposium from './Symposium.astro';
+import '../styles/field.css';
+import {mulberry} from '../lib/grain';
+const {ap}=Astro.props;
+const base=import.meta.env.BASE_URL;
+const img=(key:string)=>base+'field/'+key+'.jpg';
+const rand=mulberry(42);
+const cards=[
+ ['bptb_reservoir','A small boat on still water beneath a line of trees','Pang Sua Pond','Mohd Aris bin Selamat & Gwee Mui Seng','Twice a day, at eight and at one, a little blue boat crosses the pond. Mr Aris steers. Mr Gwee fishes leaves and litter out of the water. On his first day, Mr Aris had to take up the oars to rescue a cat.'],
+ ['bptb_spring','A path and a drain running through a grassy clearing','Zhenghua Park','Lim Moo Sooi','Mr Lim cycles from Fajar two or three times a week to collect spring water from a drain. He takes home about eight five-litre bottles at a time. Growing up in a kampong in Yew Tee, he drank well water.'],
+ ['bptb_chua','A view across the treetops and housing blocks of Bukit Panjang','Zhenghua Nature Park','Chua PT','For six years, Mr Chua returned almost every day with his camera. He spotted more than sixty species of birds. He also looked much closer, photographing the tiny eggs of snails before the rain could wash them away.']
+];
+---
+<article class:list={['field',ap?'people':'places']}>
+<div class="fline"><a href={base+'projects/#index'}>← Projects / Archive</a><small>{ap?'AU704　 /　 2024–25':'Bukit Panjang　 /　 2022'}</small></div>
+<div class="cover">
+<svg class="dust" aria-hidden="true" viewBox="0 0 500 500">
+{[0,1].map(layer=><g class={layer?'fast':'slow'}>{Array.from({length:1100},()=>{
+const t=rand()*6.28, r=170+(rand()-.5)*(20+130*rand())+20*Math.sin(3*t);
+return <circle cx={250+r*Math.cos(t)} cy={250+r*Math.sin(t)} r={rand()*1.6+.25} opacity={rand()*.75+.15}/>})}
+</g>)} </svg>
+{ap ? <>
+<h1>Artist’s Proof<span>Singapore at 60</span></h1>
+<figure><img src={img('p-046')} alt="A guide speaking to a group seated among the paintings" fetchpriority="high"/><figcaption>A Picture of Home　 /　 Gallery session</figcaption></figure>
+</> : <>
+<h1>Bukit<br/>Panjang<span>Tourism Board</span></h1>
+<a class="stack" href="#postcards" aria-label="Read the three postcard stories">
+{[cards[2],cards[1],cards[0]].map(([key,alt],i)=><img src={img(key)} alt={i===2?alt:''}/>)}
+</a></>}
+</div>
+<div class="intro">
+<aside>{ap?'Outreach, programmes and partnerships lead':'Research assistant and community manager'}</aside>
+<div><h2>{ap?'Who gets to lead a tour of a private collection?':'Where would you take a visitor to Bukit Panjang?'}</h2>
+<p>{ap?'At Artist’s Proof, young people with diverse needs took visitors through the exhibition and led workshops as Junior Captains.':'For eight days in January 2022, a unit at Greenridge Shopping Centre became a tourism board. A map and fifteen postcards told stories of the neighbourhood through the people who knew it.'}</p></div></div>
+{ap ? <>
+<div class="intro"><aside>Family Office for Art<br/>Singapore<br/><br/><a href="#symposium">Voices &amp; Vision ↓</a></aside><div><h2>Opening a collection</h2>
+<p>Kwok Kian Chow and Charmaine Toh curated a survey drawn from Chong Huai Seng’s collection and new commissions. A visitor might come to look at the works, spend a morning making something in response, or join an afternoon discussion about who gets to shape a collection like this one.</p>
+<p>shu led outreach, programmes and partnerships. The work included developing the Junior Captain programme with Superhero Me, organising the two-day Voices &amp; Vision symposium and working on the English and Chinese exhibition texts. The catalogue credits Jocelyn Koh alongside shu for translation.</p></div></div>
+<div class="pair">
+<figure><img loading="lazy" src={img('p-048')} alt="Two people in conversation beneath a landscape painting"/><figcaption>01　 /　 In conversation</figcaption></figure>
+<figure><img loading="lazy" src={img('p-047')} alt="A participant making marks on an activity sheet"/><figcaption>02　 /　 Looking and drawing</figcaption></figure>
+</div>
+<div class="intro"><aside>Superhero Me<br/>A Picture of Home</aside><div><h2>Junior Captains</h2>
+<p>Hannah and Vito, two young guides from Rainbow Centre, trained to lead visitors through the galleries. Superhero Me paid the Junior Captains for both the hours they spent learning and the sessions they facilitated.</p>
+<p>In <em>A Picture of Home</em>, a tour continued into a workshop. Participants carried something they had seen in the gallery back to the table, where they could draw, make and share their own pictures of home.</p>
+<p>Across three tours, 49 students, teachers, caregivers and alumni took part. The groups came from Rainbow Centre, Pathlight School and Cerebral Palsy Alliance School.</p></div></div>
+<figure class="wide"><img loading="lazy" src={img('p-040')} alt="Visitors gathering around a guide by a wall of framed works"/><figcaption>03　 /　 Gentle Mornings</figcaption></figure>
+<div class="intro"><aside>Outreach<br/>Shaw Foundation<br/>Objectifs</aside><div><h2>Gentle Mornings</h2><p>Across six sessions, 132 seniors explored the exhibition through tours in English and Mandarin and activities inspired by the art. The programme paired time in the galleries with a chance to make something by hand.</p><p>In feedback from family service centres, one detail stood out. Visitors liked being able to move at their own pace. Some recognised their own experiences in the works and wanted to come back with their families.</p></div></div>
+<Symposium/>
+<div class="numbers">{[['7,099','Exhibition audience'],['1,012','Programme audience'],['68','Public programmes']].map(([n,label])=><div><b>{n}</b><small>{label}</small></div>)}</div>
+<small>Exhibition totals and photographs　 /　 Artist’s Proof post-event report</small>
+</> : <>
+<div class="intro"><aside>Community Arts Residency<br/>Greenridge Shopping Centre</aside><div><h2>A local itinerary</h2><p>Adeline Chia and Robert Zhao’s tourism board offered an unusual way to get to know Bukit Panjang. Start with a cleaning round on a pond. Follow a bicycle from Fajar to a drain. Return to the same park tomorrow, and the day after that.</p>
+<p>Each journey has a different measure of time. A boat goes out twice a day. A household runs low on water. A photographer waits for a bird to appear. Put the routes together and a map of the neighbourhood begins to take shape.</p></div></div>
+<div id="postcards">
+<div class="fline"><small>Three encounters　 /　 15 postcards</small><div class="switcher" hidden><button aria-label="Previous story">←</button><output aria-live="polite">01 / 03</output><button aria-label="Next story">→</button></div></div>
+{cards.map(([key,alt,place,name],i)=><div class="post"><a href={img(key)}><img src={img(key)} alt={alt}/></a><div><small>0{i+1}　 /　 {place}</small><h2>{name}</h2><p>{['A motorboat, two oars and a net meant for leaves.','How much water can you carry home on a bicycle?','Sixty species of birds, and something much smaller.'][i]}</p><a href={'#story-'+i}>Read the field note ↓</a></div></div>)}
+</div>
+<div class="intro"><aside>Fieldwork<br/>Interviews & translation</aside><div><h2>Between languages</h2><p>As research assistant and community manager, shu interviewed and translated for all the Chinese participants in Bukit Panjang Tourism Board.</p><p>At Hillion Mall, Mr Chong stood where his home had once been. He was one of the people the team interviewed. For someone arriving at the mall for the first time, the address points to a place to shop. For Mr Chong, it also points home.</p><p>That difference matters in an interview. The name on a map tells you where to go. It takes someone who remembers the place to tell you what used to be there.</p></div></div>
+<div class="fline"><h2>Notes from the route</h2><small>01 — 03</small></div>
+<div class="running">
+{cards.map(([,,place,name,text],i)=><div class="session route" id={'story-'+i}>
+<aside>{['8 am & 1 pm','Two or three trips a week','Almost daily for six years'][i]}<br/>{place}</aside>
+<div><h3>{name}</h3><p>{text}</p>
+<p>{[
+'The pond collects rainwater to keep the surrounding neighbourhood from flooding. After a storm, a single morning’s work can yield twenty bags of leaves and branches. The men tow the largest trunks to the boathouse to cut them up.',
+'The water comes through a hole in the wall of a drain. People arrive with bicycles and trolleys, each with their own assortment of bottles. Mr Lim’s family uses the water for cooking as well as drinking. He never quite got used to the taste of tap water.',
+'Among the birds he recorded were the tiger shrike, the crested honey buzzard and the common tailorbird. At the time of the interview, he and two friends were assembling a book of photographs of the park’s biodiversity.'
+][i]}</p></div><small>0{i+1}</small></div>)}
+</div>
+<div class="intro"><aside>15–22 January 2022<br/>Greenridge Shopping Centre<br/>#02-13</aside><div><h2>Back at the shop</h2><p>Inside the shopping centre, visitors could walk between photographs and accounts of places just outside. The portraits stood on freestanding panels, with space to move around them and choose a route through the room.</p>
+<p>The exhibition lasted eight days. The fifteen postcards and map give those stories a second form, as a small, portable record of Bukit Panjang.</p></div></div>
+<div class="pair"><figure><img loading="lazy" src={img('bptb_MG_3319')} alt="The exhibition with freestanding panels on a chequered floor"/><figcaption>Greenridge Shopping Centre, #02-13<br/>15–22 January 2022</figcaption></figure><figure><img loading="lazy" src={img('bptb01')} alt="The brown paper cover of the postcard and map set"/><figcaption>Postcards and map</figcaption></figure></div>
+<small>Photography and source stories　 /　 <a href="https://www.criticalzoologists.org/bptb/index.html">Institute of Critical Zoologists ↗</a></small>
+</>}
+<div class="endpaper"><small>Along the way</small><a href={base+'projects/'+(ap?'bptb':'AP60')+'/'}>{ap?'Bukit Panjang Tourism Board':'Artist’s Proof: Singapore at 60'} ↗</a></div>
+</article>
+<script>
+const controls=document.querySelector<HTMLElement>('.switcher');
+if(controls){
+ const cards=document.querySelectorAll<HTMLElement>('.post');
+ let index=0;
+ function show(n:number){
+ index=(n+cards.length)%cards.length;
+ cards.forEach((card,i)=>card.hidden=i!==index);
+ document.querySelector('output')!.textContent='0'+(index+1)+' / 03';
+ }
+ controls.hidden=false;
+ controls.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(index+(i?1:-1)));
+ show(0);
+}
+</script>

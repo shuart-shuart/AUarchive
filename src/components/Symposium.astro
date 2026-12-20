@@ -1,0 +1,27 @@
+---
+const photos=import.meta.env.BASE_URL+'field/';
+const panels=[
+ ['Sat　26 Jul','2.15–3.30 pm','Proof of Concept: The Artist’s Role in a New Nation','What can an artist say about a new country that a national history might leave out?','Paul Tan','Adeline Chia and Dr Seng Yu Jin'],
+ ['Sat　26 Jul','4–5.30 pm','The Power of Patronage: Shaping Art, Culture, and Lasting Legacies','Who gets to decide which work is made, collected and eventually remembered?','Usha Chandradas','Mae Anderson, T. Sasitharan and Prof Ho Puay Peng'],
+ ['Sun　27 Jul','2–3.30 pm','Changing Skylines: Evolving Practices in Urban Planning and Cultural Stewardship','When a city changes shape, what happens to the memories attached to its buildings?','Ho Weng Hin','Darren Soh, Prof Ho Puay Peng and Karen Tan'],
+ ['Sun　27 Jul','4–5.30 pm','Present and Away','How does working between countries change an artist’s sense of home?','Dr Adele Tan','Sonny Liew, Suzann Victor and Zulkhairi Zulkiflee']
+];
+---
+<div id="symposium">
+<div class="intro"><aside>26–27 July 2025<br/>Presented by<br/>The Culture Story<br/><br/>With Mastercard</aside>
+<div><h2>Voices &amp; Vision</h2><small>Art Thought Leadership Symposium</small>
+<p>For two afternoons in July, visitors pulled up chairs in the gallery. The paintings stayed on the walls. The conversation moved from the artists who made them to the people who collect them, and out into the changing city.</p>
+<p>shu organised the symposium as part of the exhibition’s public programme. Prof Tan Tai Yong opened with a historian’s account of nation-building in Singapore. Four panels followed, bringing artists into conversation with writers, curators, patrons and people working in architecture and conservation.</p></div></div>
+<figure class="wide"><img loading="lazy" src={photos+'p-021.jpg'} alt="Opening speaker addressing the seated audience in the exhibition space"/><figcaption>Voices &amp; Vision　 /　 Opening address</figcaption></figure>
+<div class="running">
+{panels.map(([day,time,title,question,host,guests],i)=><div class="session">
+<aside>{day}<br/>{time}</aside><div><h3>{title}</h3><p>{question}</p><div class="byline">{guests}<br/>Moderated by {host}</div></div>
+<small>0{i+1}</small>
+</div>)}
+</div>
+<div class="pair">
+<figure><img loading="lazy" src={photos+'p-025.jpg'} alt="Four panellists seated in a row facing the audience"/></figure>
+<figure><img loading="lazy" src={photos+'p-028.jpg'} alt="A panel discussion seen from the audience"/></figure>
+</div>
+<div class="fline"><small>238 in-person attendees　 /　 Two days</small><a href="https://theculturestory.co/projects/artists-proof-singapore-at-60-voices-vision-symposium/">Full symposium programme ↗</a></div>
+</div>
