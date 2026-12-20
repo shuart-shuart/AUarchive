@@ -1,0 +1,28 @@
+/* Key each palette by collection ID so slug and layout changes preserve it.
+   Check small type against #faf9f5 and provide a reverse ink for dark passages. */
+[data-project="artists-proof"] { --ink: #9f3720; }
+[data-project="bptb"] { --ink: #355842; }
+[data-project="on-paper"] { --ink: #606164; }
+[data-project="forest-institute"] {
+  --ink: #10534e;
+  --reverse-ink: #aedac7;
+}
+[data-project="dingdongbeep"] {
+  --ink: #2946b2;
+  --second: #ae2458;
+  --third: #69349d;
+}
+
+[data-project] .night { --ink: var(--reverse-ink, currentColor); }
+[data-project] :where(h1, h2, h3, .opening, blockquote, .outgoing,
+  .paper-cover small, .folio-line span:last-child, .score, .colophon summary) {
+  color: var(--ink, inherit);
+}
+
+/* Repeat the three syllables across the six stops in the sound score. */
+[data-project="dingdongbeep"] :is(.chime span, .score a):nth-child(3n + 2) {
+  color: var(--second);
+}
+[data-project="dingdongbeep"] :is(.chime span, .score a):nth-child(3n) {
+  color: var(--third);
+}
