@@ -37,7 +37,7 @@ const documentation = (
   await getCollection(
     'documentation',
     ({ data }) =>
-      data.project === project.id && data.approved && data.rights === 'cleared',
+      data.project === project.id && data.approved && data.rights === 'cleared' && !data.galleryOnly,
   )
 ).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 const comics = documentation.filter(

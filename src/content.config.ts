@@ -76,6 +76,9 @@ const documentation = defineCollection({
     work: z.string().optional(),
     grouping: z.enum(['cover', 'artwork', 'details', 'comic', 'evidence']).optional(),
     order: z.number().int().nonnegative().default(0),
+    // Gallery curation is independent of a project's own image sequence.
+    galleryOrder: z.number().int().positive().optional(),
+    galleryOnly: z.boolean().default(false),
     width: z.number().int().positive(),
     height: z.number().int().positive(),
     image: z.string().min(1),
@@ -92,7 +95,8 @@ const documentation = defineCollection({
     }).refine(p => p.x + p.width <= 1 && p.y + p.height <= 1, 'Panel must fit within image')).default([]),
     rights: z.enum(['unverified', 'cleared', 'restricted']).default('unverified'),
     approved: z.boolean().default(false),
-  }).refine(d => !d.approved || d.rights === 'cleared', 'Approved documentation requires cleared rights'),
+  }).refine(d => !d.approved || d.rights === 'cleared', 'Approved documentation requires cleared rights')
+    .refine(d => !d.galleryOnly || d.galleryOrder !== undefined, 'Gallery-only documentation requires a gallery order'),
 });
 
 export const collections = { projects, plates, notes, documentation };
