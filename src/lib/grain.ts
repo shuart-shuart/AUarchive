@@ -76,7 +76,7 @@ export function hotFilter(id: string, seed: number, scale = 1, plumeOnly = false
   const body = layers.map(([t, l]) => layer(t, { ...l, blur: +l.blur.toFixed(1), dy: l.dy ? +l.dy.toFixed(1) : undefined })).join('');
   const merge = layers.map(([t]) => `<feMergeNode in="dots${t}"/>`).join('') + (plumeOnly ? '' : '<feMergeNode in="SourceGraphic"/>');
   const region = plumeOnly
-    ? 'x="-10%" y="-45%" width="120%" height="160%"'
-    : 'x="-30%" y="-190%" width="160%" height="320%"';
+    ? 'x="-8%" y="-45%" width="116%" height="130%"'
+    : 'x="-20%" y="-150%" width="140%" height="210%"'; // the plume only rises, so the region reaches far above the word and little below
   return `<filter id="${id}" ${region} color-interpolation-filters="sRGB">${body}<feMerge>${merge}</feMerge></filter>`;
 }
