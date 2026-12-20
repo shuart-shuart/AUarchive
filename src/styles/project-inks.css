@@ -28,3 +28,5 @@
 }
 [data-project="eye-and-tiger"] { --ink:#874512; --reverse-ink:#ffcc80; }
 [data-project="house-against-house"] { --ink:#993526; --reverse-ink:#f5ebd5; }
+[data-project="marking-matters"]{--ink:#763555}
+[data-project="process-roving-ideas"]{--ink:#594900;--canary:#ffeb39}

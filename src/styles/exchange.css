@@ -1,0 +1,58 @@
+.exchange{--pause4:clamp(76px,9vw,151px);margin:3vw 0 var(--pause4)}
+.exchange .xrow{display:flex;gap:24px;justify-content:space-between;align-items:center;margin:2em 0}
+.xrow>:last-child{text-align:right}
+.xcover{position:relative;isolation:isolate;padding:7% 0 2%;color:var(--ink)}
+.xcover h1{font-size:min(11vw,188px);line-height:.96;letter-spacing:-.072em}
+.xcover span{display:block;margin-left:19%}
+.xcover small{display:block;margin-top:6vw}
+.xcover svg{position:absolute;inset:0 0 0 auto;height:100%;width:82%;z-index:-1;overflow:visible}
+.xcover path{stroke-linecap:round;stroke-width:1;opacity:.73}
+.matters .xcover svg{width:69%}
+.matters .xcover span{margin-left:31%}
+.exchange .xtext{margin:var(--pause4) 5%;display:grid;grid-template-columns:31% 62%;justify-content:space-between}
+.exchange aside{color:var(--ink);padding-top:.6rem}
+.exchange h2{font-size:clamp(33px,4.3vw,74px);max-width:21ch}
+.exchange p{max-width:49ch;margin-top:1.2em;font-size:clamp(18px,1.6vw,26px)}
+.exchange .xband{padding:6vw;background:#fff6ad;margin:var(--pause4) 0}
+.matters .xband{background:#f5ebdb}
+.xband h2{margin:1em 0}
+.xband p{margin-left:auto}
+.deck4{margin:3em 0 1em}
+.deck4 button{padding:.45em .8em;text-align:left;font:14px/1.4 'DM Mono',monospace;text-decoration:none}
+.deck4 button[aria-pressed=true]{background:var(--ink);color:white}
+.deck4 button:hover{text-decoration:underline}
+.deck4 img{width:100%;height:auto;display:block}
+.deck4 figure>a{display:block;cursor:zoom-in}
+.matters .pick4{margin-bottom:1.3em}
+.matters .deck4{border-block:1px dotted var(--ink);padding:1em 0}
+.roving .deck4{display:grid;grid-template-columns:42% 45%;align-items:center;gap:6%;background:#fff9cc;padding:4vw 7vw}
+.roving .deck4 img{height:min(47vw,720px);object-fit:contain}
+.roving .pick4 button{display:block;width:100%;font-size:clamp(14px,1.35vw,21px);border-bottom:1px dotted;padding:1em .5em}
+.exchange .xrow:last-child{border-top:1px solid;padding-top:1.5em}
+@media(prefers-reduced-motion:no-preference){
+.xcover path{animation:footfall 9s ease-in-out infinite alternate}
+.matters .xcover path{animation-name:exchange4}
+@keyframes footfall{to{transform:translate(5px,-6px);opacity:.37}}
+@keyframes exchange4{to{transform:translate(-3px,4px);opacity:.48}}
+}
+@media(max-width:740px){
+.exchange .xtext{display:block;margin-inline:0}
+.exchange aside{margin-bottom:22px}
+.exchange .xcover{padding:16vw 0 4vw}
+.xcover h1{font-size:14vw}
+.xcover span{margin-left:7%}
+.matters .xcover span{margin-left:22%}
+.xcover svg,.matters .xcover svg{width:96%}
+.xcover small{margin-top:15vw}
+.exchange .xband{padding:13vw 5vw;margin-inline:-5vw}
+.exchange .xrow{gap:8px}
+.roving .deck4{display:block;padding:4vw}
+.roving .deck4 img{height:100vw;margin-top:18px}
+.deck4 button{font-size:12px}
+}
+
+.roving .xcover{--ink:var(--canary);background:#252419;padding-inline:3%;isolation:isolate}
+.roving .xcover svg{width:76%;right:4%}
+.roving .xcover small{color:#fff9cc}
+.roving .pick4 button[aria-pressed=true]{color:#252419;background:var(--canary)}
+.roving .xtext h2{text-decoration:underline solid var(--canary) .11em;text-underline-offset:.1em}
