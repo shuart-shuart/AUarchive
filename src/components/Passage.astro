@@ -1,0 +1,88 @@
+---
+import Plate from './Plate03.astro';
+import {mulberry} from '../lib/grain';
+import '../styles/passage.css';
+const {tiger}=Astro.props;
+const base=import.meta.env.BASE_URL;
+const rand=mulberry(tiger?706:712);
+const dust=Array.from({length:2},()=>Array.from({length:1450},()=>{
+ const y=rand()*800,x=tiger?100+Math.sin(y/155)*62:100;
+ return 'M'+(x+(rand()-.5)*rand()**2*190).toFixed(1)+' '+y.toFixed(1)+'h.1';
+}).join(''));
+const route=tiger?['The walk','Artists & loans','Patrons’ Night','The fundraiser']:['Studio visits','Two motions','Securing Tanglin','The essay'];
+---
+<article class:list={['passage',tiger?'walk':'split']}>
+<div class="folio3"><a href={base+'projects/#index'}>← 余音余香</a><small>OH! Open House　 /　 {tiger?'AU706　2024–25':'AU712　2022–23'}</small></div>
+<div class="front3">
+<svg viewBox="0 0 200 800" aria-hidden="true" preserveAspectRatio="none">{dust.map(d=><path d={d}/>)}</svg>
+{tiger?<>
+<h1>The Eye <span>and The Tiger</span></h1>
+<Plate file="fac6" lead alt="The black-and-white bungalow at 7 Adam Park behind an orange exhibition banner" caption="7 Adam Park　 /　 FACTORY1611"/>
+</>:<>
+<h1>For the House;<span>Against the House</span><em>_____ is Dead</em></h1>
+<div class="doors">
+<Plate file="I086" lead alt="An open corner unit with pink walls and illuminated signs" caption="Tanglin Shopping Centre"/>
+<Plate file="I088" lead alt="A gallery bathed in red light, with a bright rectangle on the far wall" caption="Desire is Dead　 /　 Room 3"/>
+</div>
+</>}
+</div>
+<div class="copy3"><aside>{tiger?'Artistic producer and assistant curator':'Producer'}<br/><br/>Singapore Art Week<br/>{tiger?'January 2025':'January 2023'}</aside>
+<div><h2>{tiger?'An art walk and a fundraiser, under one roof.':'Before the exhibition, a studio visit.'}</h2>
+<p>{tiger?'At 7 Adam Park, visitors passed a tiger on the way in. Drawn in black on orange, it marked the entrance to a house where people would come to look at art, meet one another and support OH! Open House.':'Long before the works arrived at Tanglin Shopping Centre, shu arranged for collectors to visit artists in their studios. The visits gave them time to get to know one another while the work was still taking shape.'}</p>
+<p>{tiger?'As artistic producer and assistant curator, shu worked with the artists, arranged loans and coordinated production for visiting artists. She also worked with sponsors and hospitality partners, including Eclipse on a bespoke menu for Patrons’ Night.':'As producer for OH! Open House, shu worked with curators John Tung and Adele Tan, the collectors lending works and the artists making new commissions. She also secured the shopping centre as a rent-free venue.'}</p></div></div>
+<div class="stops3" role="navigation" aria-label="Reading stops">{route.map((name,i)=><a href={'#part'+i}>0{i+1}　{name}</a>)}</div>
+{tiger?<>
+<div id="part0" class="copy3"><aside>01　 /　 The public walk<br/>12–19 January 2025</aside><div><h2>Finding the way in</h2>
+<p>The art walk is OH! Open House’s signature programme. For Singapore Art Week 2025, curator Alan Oei brought it to a black-and-white bungalow in Adam Park. The house, its grounds and the way people moved between them were part of the exhibition.</p>
+<p>The title put two figures in the frame. Who gets to look, and who is being watched? The walk traced that question through colonial ways of seeing animals, land and people. FACTORY1611 drew a prowling tiger and a fallen man into the signs that led visitors around the property.</p></div></div>
+<div class="doors"><Plate file="fac2" alt="An orange tiger-shaped sign among the trees" caption="Outdoor wayfinding　 /　 FACTORY1611"/><Plate file="fac7" alt="A room in the bungalow with framed works and orange window graphics" caption="Inside the house　 /　 FACTORY1611"/></div>
+<div class="copy3" id="part1"><aside>02　 /　 Production<br/>17 artists</aside><div><h2>What could be made here?</h2><p>Some works needed a particular part of the property. Others had a life before the exhibition. shu worked with artists on site-specific commissions and with lenders to bring existing works into the house. For artists travelling to Singapore, she coordinated the production work on the ground.</p>
+<p>Outside, the trunks of trees carried the colour of Mit Jai Inn’s <em>Mimesis</em>. Nearby, a vessel lay on its side in the grass in Ezzam Rahman’s <em>and this is what i was told, and this is what i heard</em>. Inside, Tayeba Begum Lipi’s <em>The Stolen Dream</em>, made in 2013, occupied a bare corner. A visitor crossed the lawn and the threshold to see all three.</p></div></div>
+<Plate file="oh015" alt="Colourful bands encircle tree trunks in dense greenery" caption="Mit Jai Inn　 /　 Mimesis, 2025　 /　 OH! Open House"/>
+<div class="doors"><Plate file="oh020" alt="A dark vessel with orange markings lies on the lawn" caption="Ezzam Rahman　 /　 2024–25　 /　 OH! Open House"/><Plate file="oh027" alt="A metallic pram on a worn floor in an empty corner" caption="Tayeba Begum Lipi　 /　 The Stolen Dream, 2013　 /　 OH! Open House"/></div>
+<div class="shade3" id="part2"><small>03　 /　 Patrons’ Night</small><h2>A menu for the evening</h2>
+<p>How do you host a fundraiser in a house that people have come to explore? The walk kept guests moving. A meal gave them a reason to stay and pick up a conversation that might have started in another room.</p>
+<p>shu worked with Eclipse, the culinary partner, on a menu created especially for the occasion. She brought the hospitality arrangements and the work with sponsors into the same production process as the art walk. Amici Events and Catering was the official hospitality partner.</p>
+<p>The same house would open to the public for a week of guided walks.</p></div>
+<Plate file="oh035" alt="A group gathered around a framed work inside the bungalow" caption="The public art walk　 /　 OH! Open House"/>
+<div class="copy3" id="part3"><aside>04　 /　 Event totals<br/>OH! Open House</aside><div><h2>$327,307 raised</h2><p>Over the course of the event, 1,734 visitors came through 7 Adam Park. Sixty-one volunteers joined as guides and crew across 112 tours. shu also developed training for the volunteer docents who led groups through the house.</p>
+<p>On the final morning, a public conversation brought the discussion back to the building. <em>Reinterpreting Colonial Spaces</em> asked how bungalows, gardens and estates could be used today, a question the house itself had hosted all week.</p>
+<details><summary>Programme, partners and sources</summary><p><a href="https://ohopenhouse.org/The-Eye-and-The-Tiger">OH! Open House · Artist list and programme ↗</a><br/><a href="https://drive.google.com/file/d/1lTvvb4xT7noPMxEG3bBLbPe5XuMApfZh/view">OH! Open House · Post-event overview ↗</a><br/><a href="https://factory1611.com/projects/theeyeandthetiger/">FACTORY1611 · Identity and wayfinding ↗</a></p></details></div></div>
+</>:<>
+<div class="copy3" id="part0"><aside>01　 /　 Before opening<br/>Artist studios</aside><div><h2>Meeting the person behind the work</h2><p>A collector can spend years living with a work without seeing the room where it was made. In a studio, the artist can point to a material, a test or an unfinished piece. The conversation can begin with a decision the artist is still making.</p>
+<p>shu organised the visits to cultivate relationships between collectors and commissioned artists. The exhibition gave them a reason to meet. The studio gave them a setting in which to talk about the practice beyond the particular work going on show.</p></div></div>
+<Plate file="I089" alt="Large framed works line both sides of a narrow passage" caption="Joshua Kon　 /　 78–81, 2022　 /　 Benjamin Tan"/>
+<div class="copy3" id="part1"><aside>02　 /　 OH! Open House<br/>5–15 January 2023</aside><div><h2>Two motions for debate</h2><p>For the third edition of <em>For the House; Against the House</em>, each curator filled in the blank in the title. Works from private collections hung alongside new commissions. Together, they made the arguments for and against each motion.</p></div></div>
+<div class="doors motions"><div><h3>The Museum is Dead</h3><p>John Tung worked with loans from Jim Amberson and the Michelangelo &amp; Lourdes Samson Collection.</p></div><div><h3>Desire is Dead</h3><p>Adele Tan’s exhibition drew on the Shi’ai Liang Collection and The Yan Collection.</p></div></div>
+<div class="doors"><Plate file="I024" alt="A black catalogue spread with Desire is Dead broken across several lines" caption="Catalogue　 /　 Courtesy of FACTORY"/><Plate file="I090" alt="Detail of a red uniform with gold buttons and a name tag" caption="Thitibodee Rungteerawattananon　 /　 Ghost, 2022　 /　 Benjamin Tan"/></div>
+<div class="copy3"><aside>11 new commissions<br/>21 works on loan</aside><div><h2>Making the two shows fit</h2><p>shu coordinated the loans with collectors and the fabrication of new works with artists. For the curators, placing a commission beside a loan was part of making an argument. For the producer, that pairing also meant bringing a work out of a private collection and getting another made in time for the two to meet in a shop unit.</p></div></div>
+<div class="doors"><Plate file="I091" alt="A stack of worn and uneven pages rests on a narrow shelf" caption="Wantanee Siripattananuntakul　 /　 Racharudee (Zhu clan), 2022　 /　 Benjamin Tan"/><Plate file="I092" alt="A small projected figure on a white wall beside a plinth" caption="Moe Satt　 /　 F _n_ F (Face and Fingers), 2009　 /　 FACTORY"/></div>
+<div class="shade3" id="part2"><small>03　 /　 Securing Tanglin Shopping Centre</small><h2>The mall already had an art history.</h2>
+<p>With redevelopment approaching, shu secured the use of Tanglin Shopping Centre free of charge. The building offered the two exhibitions a run of shop units. It also had a history of artists, dealers and neighbours showing work to one another.</p>
+<p>In 1972, the year the mall opened, Chen Wen Hsi opened the Old and New Gallery there. Mr Tan of Tzen Gallery remembered people gathering in the basement atrium for temporary exhibitions of local art. Older tenants recalled Cheong Soo Pieng and Chen Wen Hsi giving weekend painting classes and passing works on to neighbouring shopkeepers.</p>
+<p>Decades before the studio visits for this show, a painting could change hands between people who saw one another every weekend.</p></div>
+<div class="copy3" id="part3"><aside>04　 /　 Catalogue<br/>Pages 48–49<br/>Shu-ying Hong</aside><div><h2>What Do Desires and the Museum Have to Do with Tanglin Shopping Centre?</h2><p>In her catalogue essay, shu follows the two motions through the building. Upstairs, coloured light escapes the soundproofed rooms of a karaoke club. At Steeple’s Deli, the furniture has stayed in place for more than forty years. Even the electrical knobs in the basement lift begin to look like museum objects.</p>
+<p>shu worked with FACTORY1611 on the visual identity and catalogue, and served on the editorial team with Lim Su Pei and Yeo Boon Ping.</p>
+<p><a href={base+'third/essay.webp'}>Read the original spread at full size ↗</a></p></div></div>
+<Plate file="essay" alt="Shu-ying Hong’s signed essay opens with a photograph of Tanglin Shopping Centre’s stairs and neon exhibition signage" caption="Pages 48–49　 /　 OH Open House Limited, 2023"/>
+<div class="doors"><Plate file="I027" alt="Open catalogue showing two colour plates on white pages" caption="Plate spread　 /　 Courtesy of FACTORY"/><Plate file="I030" alt="An installation view shares a catalogue spread with an essay" caption="Essay spread　 /　 Courtesy of FACTORY"/></div>
+<small><a href="https://ohopenhouse.org/FTHATH-2023">OH! Open House · Exhibition record ↗</a><br/>Opening shopfront photograph　 /　 credit to be confirmed. Room 3　 /　 Benjamin Tan.</small>
+</>}
+<div class="folio3"><a href={base+'projects/#index'}>← Projects / Archive</a><a href={base+'projects/'+(tiger?'house-against-house':'eye-and-tiger')+'/'}>{tiger?'For the House; Against the House':'The Eye and The Tiger'} ↗</a></div>
+<dialog aria-label="Enlarged photograph"><button>Close ×</button><img alt=""/><p></p></dialog>
+</article>
+<script>
+const box=document.querySelector<HTMLDialogElement>('.passage dialog');
+if(box){
+ box.querySelector('button')!.onclick=()=>box.close();
+ document.querySelectorAll<HTMLAnchorElement>('[data-plate]').forEach(a=>a.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();
+ const img=box.querySelector('img')!;
+ img.alt=a.querySelector('img')!.alt;
+ img.src=a.href;
+ box.querySelector('p')!.textContent=a.nextElementSibling!.textContent;
+ box.showModal();
+ });
+}
+</script>

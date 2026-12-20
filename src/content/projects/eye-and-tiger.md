@@ -1,15 +1,23 @@
 ---
-title: "The Eye and the Tiger"
+title: The Eye and The Tiger
 yearStart: 2024
-yearEnd: 2025
-role: "Artistic Producer & Assistant Curator"
-verbs: ["steward"]
-verbsBefore: ["commission"]
-tags: ["Artist commissioning","Partnerships","Exhibitions"]
+role: Artistic producer and assistant curator
+verbs:
+- steward
+verbsBefore:
+- commission
+tags:
+- Artist commissioning
+- Partnerships
+- Exhibitions
 featured: true
 published: false
 origin: prior-experience
 collaborators: []
-partners: ["OH! Open House"]
+partners:
+- OH! Open House
+creditsVerified: false
 ---
-An OH! Open House project bringing together local and regional artists. The artistic producing and assistant curatorial role included supporting new commissions and working with the organisation’s leadership, board and fundraising committee to mobilise resources for the project.
+At 7 Adam Park, visitors passed a tiger on the way in. Drawn in black on orange, it marked the entrance to a house where people would come to look at art, meet one another and support OH! Open House.
+
+As artistic producer and assistant curator, shu worked with the artists, arranged loans and coordinated production for visiting artists. She also worked with sponsors and hospitality partners, including Eclipse on a bespoke menu for Patrons’ Night.
