@@ -16,7 +16,7 @@ const prose = [
 ];
 const projectById = new Map(projects.map((project) => [project.id, project]));
 const gallery = (await getCollection('documentation', ({ data }) =>
-  data.approved && data.rights === 'cleared' && data.galleryOrder !== undefined && projectById.has(data.project),
+  data.gallerySelected && data.approved && data.rights === 'cleared' && data.galleryOrder !== undefined && projectById.has(data.project),
 )).sort((a, b) => (a.data.galleryOrder ?? 0) - (b.data.galleryOrder ?? 0) || a.id.localeCompare(b.id)).slice(0, 6);
 
 const statement = [
@@ -74,7 +74,7 @@ const years = [
     </h1>
     <a class="skip-index" href="#index">Skip to full index ↓</a>
   </section>
-  <section class:list={['archive-essay', { 'has-images': gallery.length > 0, 'four-images': gallery.length === 4, 'full-essay': gallery.length >= 5 }]} aria-label="Archive statement and photographs">
+  <section class:list={['archive-essay', { 'has-images': gallery.length > 0, 'four-images': gallery.length === 4, 'five-images': gallery.length === 5, 'full-essay': gallery.length >= 5 }]} aria-label="Archive statement and photographs">
     <small class="rail">02 / Archive note</small>
     <div class="essay-grid">
       {essay.map((item) => item.type === 'text' ? (
@@ -280,6 +280,8 @@ const years = [
   .full-essay .mid-en { grid-column: 1 / 5; }
   .full-essay .photo-three { grid-column: 6 / 9; width: 100%; }
   .full-essay .photo-six { grid-column: 9 / 13; width: 83%; justify-self: end; align-self: end; }
+  .five-images .close-zh { grid-column: 9 / 13; align-self: end; }
+  .five-images .close-en { grid-column: 7 / 12; }
   .essay-photo { min-width: 0; margin: 0; }
   .essay-photo a, .essay-photo picture, .essay-photo img {
     display: block;

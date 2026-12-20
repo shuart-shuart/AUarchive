@@ -44,8 +44,17 @@ for (const p of projects) {
   if (p.data.yearEnd && p.data.yearEnd < p.data.yearStart) err(`${p.file}: yearEnd is before yearStart`);
 }
 
+const selectedProjects = new Set();
+const selectedOrders = new Set();
 for (const d of documentation) {
   if (!ids.has(d.data.project)) err(`${d.file}: project "${d.data.project}" does not exist`);
+  if (d.data.gallerySelected) {
+    if (!d.data.approved || d.data.rights !== 'cleared' || !Number.isInteger(d.data.galleryOrder) || d.data.galleryOrder < 1) err(`${d.file}: selected gallery image must be cleared, approved and ordered`);
+    if (selectedProjects.has(d.data.project)) err(`${d.file}: select only one gallery image per project`);
+    if (selectedOrders.has(d.data.galleryOrder)) err(`${d.file}: duplicate gallery order`);
+    selectedProjects.add(d.data.project);
+    selectedOrders.add(d.data.galleryOrder);
+  }
   if (d.data.approved) {
     const files = [d.data.image, ...(d.data.derivatives ?? []).map((v) => v.src)];
     for (const f of files) if (!existsSync(join('public', f.replace(/^\/+/, '')))) err(`${d.file}: file not found in public/: ${f}`);
