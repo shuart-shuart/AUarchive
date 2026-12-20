@@ -32,13 +32,6 @@ const photoFor = (id: string) =>
   photos.filter((r) => r.data.project === id).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))[0];
 const withPhoto = picks.filter((p) => photoFor(p.id));
 const withoutPhoto = picks.filter((p) => !photoFor(p.id));
-const projectById = new Map(projects.map((p) => [p.id, p]));
-// Questions the projects themselves ask, quoted from their own pages.
-const questions = [
-  ['artists-proof', 'Who gets to lead a tour of a private collection?'],
-  ['eye-and-tiger', 'Who gets to look, and who is being watched?'],
-  ['bptb', 'Where would you take a visitor to Bukit Panjang?'],
-].filter(([id]) => projectById.has(id));
 ---
 
 <Editorial page="index" title="another unit / 拙研坊">
@@ -125,19 +118,6 @@ const questions = [
       Projects / Archive →
     </a>
   </section>
-  {questions.length > 0 && (
-    <section class="asks">
-      <small class="rail">04 / Inquiry</small>
-      <ul>
-        {questions.map(([id, text]) => (
-          <li>
-            <a href={base + projectPath(id)}>{text}</a>
-            <small>{projectById.get(id)!.data.title}</small>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
   <section class="closing">
     <div class="echo" role="img" lang="zh-Hans" aria-label="余音余香">
       <span aria-hidden="true">余</span>

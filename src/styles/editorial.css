@@ -1701,7 +1701,7 @@ main a {
   }
 }
 
-/* Homepage: selected work as photographs, then the questions the projects ask. */
+/* Homepage: selected work as photographs. */
 .picks {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -1762,35 +1762,6 @@ main a {
 .pick-credit {
   opacity: 0.62;
 }
-.asks ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.asks li {
-  margin: 0 0 clamp(28px, 4vw, 64px);
-}
-.asks li:nth-child(2) {
-  margin-left: 24%;
-}
-.asks li:nth-child(3) {
-  margin-left: 9%;
-}
-.asks a {
-  display: block;
-  font: 800 clamp(28px, 3.9vw, 62px) / 1.08 'M PLUS Rounded 1c', 'Noto Sans SC', sans-serif;
-  letter-spacing: -0.05em;
-  text-wrap: balance;
-  text-decoration: none;
-  max-width: 12em;
-}
-.asks a:hover {
-  text-decoration: underline;
-}
-.asks small {
-  display: block;
-  margin-top: 0.6em;
-}
 @media (max-width: 700px) {
   .picks {
     display: block;
@@ -1801,11 +1772,5 @@ main a {
   }
   .pick:nth-child(2) {
     margin-left: 10%;
-  }
-  .asks li:nth-child(n) {
-    margin-left: 0;
-  }
-  .asks li:nth-child(2) {
-    margin-left: 8%;
   }
 }
