@@ -1,0 +1,9 @@
+/* Motion that is scrolled out of view is paused (src/scripts/offscreen-pause.js sets data-still). */
+[data-still],
+[data-still] *,
+[data-still]::before,
+[data-still]::after,
+[data-still] *::before,
+[data-still] *::after {
+  animation-play-state: paused !important;
+}

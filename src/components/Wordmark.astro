@@ -103,7 +103,7 @@ const source = import.meta.env.BASE_URL + 'logo/wordmark-solid-ink.svg';
   }
   @media (prefers-reduced-motion: no-preference) {
     [data-ready] .halo {
-      animation: rustle 1.9s ease-in-out infinite;
+      animation: rustle 1.9s steps(3, end) infinite;
     }
     [data-ready] .unit-word .halo {
       animation-delay: -0.74s;

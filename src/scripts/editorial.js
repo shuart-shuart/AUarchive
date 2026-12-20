@@ -1,3 +1,4 @@
+import './offscreen-pause.js';
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const pause = $('#pause');
