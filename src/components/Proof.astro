@@ -1,0 +1,32 @@
+---
+import { proofs, widths } from '../lib/editions';
+interface Props {
+  id: string;
+  stop?: number;
+  size?: number;
+  lead?: boolean;
+}
+const { id, stop, size = 50, lead = false } = Astro.props;
+const plate = proofs()!.images[id];
+const url = (w: number) =>
+  import.meta.env.BASE_URL + 'proofs/' + id + '-' + w + '.webp';
+---
+
+<figure class="frame" id={stop === undefined ? undefined : 'stop-' + stop}>
+  <a data-enlarge href={url(2000)} aria-label={'Enlarge — ' + plate.alt}>
+    <img
+      src={url(1280)}
+      srcset={widths.map((w) => url(w) + ' ' + w + 'w').join(', ')}
+      sizes={`(max-width: 720px) 94vw, ${size}vw`}
+      width={plate.w}
+      height={plate.h}
+      alt={plate.alt}
+      loading={lead ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </a>
+  <figcaption>
+    <span>{id}</span>
+    {plate.caption}
+  </figcaption>
+</figure>

@@ -1,4 +1,5 @@
 ---
+import { projectPath } from '../lib/project-path';
 /**
  * The project ledger used on the homepage and the Projects index.
  * - Every project has a marker: a relation if a verb is confirmed, otherwise the shapes stand apart.
@@ -34,7 +35,7 @@ const base = import.meta.env.BASE_URL;
         </td>
         <td class="nowrap">{formatYears(p.data.yearStart, p.data.yearEnd)}</td>
         <th scope="row">
-          <a href={base + 'projects/' + p.id + '/'}>{p.data.title}</a>
+          <a href={base + projectPath(p.id)}>{p.data.title}</a>
         </th>
         <td>{originLabel[p.data.origin as keyof typeof originLabel]}</td>
         <td>

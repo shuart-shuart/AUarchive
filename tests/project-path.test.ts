@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { projectRoutes, projectPath } from '../src/lib/project-path.ts';
+
+test('canonical project paths retain case and work below a preview base', () => {
+  assert.equal(projectPath('on-paper'), 'projects/onpaper/');
+  assert.equal(projectPath('forest-institute'), 'projects/TFI/');
+  assert.equal(projectPath('dingdongbeep'), 'projects/dingdongbeep/');
+  assert.equal(projectPath('artists-proof'), 'projects/artists-proof/');
+});
+
+test('generate old links only where the URL changed', () => {
+  assert.deepEqual(projectRoutes('on-paper'), ['onpaper', 'on-paper']);
+  assert.deepEqual(projectRoutes('forest-institute'), ['TFI', 'forest-institute']);
+  assert.deepEqual(projectRoutes('dingdongbeep'), ['dingdongbeep']);
+});

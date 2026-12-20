@@ -1,0 +1,20 @@
+---
+import { showDrafts } from "../lib/records";
+interface Props { title: string; destination: string }
+const { title, destination } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} | another unit</title>
+    {showDrafts && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={new URL(destination, Astro.site)} />
+    <script is:inline define:vars={{ destination }}>
+      location.replace(destination + location.search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content={'0;url=' + destination} /></noscript>
+  </head>
+  <body><main><h1>{title}</h1><a href={destination}>Continue to the project</a></main></body>
+</html>
