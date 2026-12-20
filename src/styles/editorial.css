@@ -1140,7 +1140,7 @@ b.han {
     animation: intersect 18s ease-in-out infinite;
   }
   .paths .trail {
-    animation: flow 27s linear infinite;
+    animation: flow 27s steps(270, end) infinite;
     animation-delay: calc(-4s * var(--i));
   }
   .paused *,
@@ -1419,7 +1419,7 @@ h2 .arrow:after,
 }
 @media (prefers-reduced-motion: no-preference) {
   .halo {
-    animation: rustle 1.9s ease-in-out infinite;
+    animation: rustle 1.9s steps(3, end) infinite;
   }
   .w1.halo {
     animation-delay: -0.74s;
@@ -1668,7 +1668,7 @@ main a {
 }
 @media (prefers-reduced-motion: no-preference) {
   .edge {
-    animation: ink-pulse 4.8s ease-in-out infinite;
+    animation: ink-pulse 4.8s steps(3, end) infinite;
   }
   .w1.edge,
   .edge.yan {
