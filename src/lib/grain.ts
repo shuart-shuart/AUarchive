@@ -76,7 +76,16 @@ export function hotFilter(id: string, seed: number, scale = 1, plumeOnly = false
   const body = layers.map(([t, l]) => layer(t, { ...l, blur: +l.blur.toFixed(1), dy: l.dy ? +l.dy.toFixed(1) : undefined })).join('');
   const merge = layers.map(([t]) => `<feMergeNode in="dots${t}"/>`).join('') + (plumeOnly ? '' : '<feMergeNode in="SourceGraphic"/>');
   const region = plumeOnly
-    ? 'x="-8%" y="-45%" width="116%" height="130%"'
-    : 'x="-20%" y="-150%" width="140%" height="210%"'; // the plume only rises, so the region reaches far above the word and little below
+    ? 'x="-10%" y="-45%" width="120%" height="160%"'
+    : 'x="-30%" y="-190%" width="160%" height="320%"';
   return `<filter id="${id}" ${region} color-interpolation-filters="sRGB">${body}<feMerge>${merge}</feMerge></filter>`;
+}
+
+/** A centred halo of ink. The solid glyph is rendered separately and never moves. */
+export function haloFilter(id: string, scale: number) {
+  const fine = layer('Fine', { blur: 4 * scale, freq: .72, seed: 9, k2: 9, k4: .7, cap: .66 });
+  const loose = layer('Loose', { blur: 11 * scale, freq: .48, seed: 38, k2: 9, k4: -.32, cap: .49, spread: 2.3 });
+  return `<filter id="${id}" x="-25%" y="-50%" width="150%" height="200%" color-interpolation-filters="sRGB">
+    ${fine}${loose}<feMerge><feMergeNode in="dotsFine"/><feMergeNode in="dotsLoose"/></feMerge>
+  </filter>`;
 }

@@ -1,0 +1,225 @@
+---
+import PorousForm from './PorousForm.astro';
+import Character from './Character.astro';
+interface Props {
+  randomize?: boolean;
+  composition?: 'displaced' | 'stacked';
+  motion?: 'displace' | 'open' | 'gather';
+}
+const {
+  randomize = false,
+  composition = 'displaced',
+  motion = 'displace',
+} = Astro.props;
+const source = import.meta.env.BASE_URL + 'logo/wordmark-solid-ink.svg';
+---
+
+<div class="identity" data-composition={composition} data-motion={motion}>
+  {randomize && <script is:inline>
+    // Run before parsing the artwork so the static fallback never flashes.
+    const identity = document.currentScript.parentElement;
+    identity.dataset.composition =
+      Math.random() < 0.5 ? 'displaced' : 'stacked';
+    identity.dataset.motion = ['displace', 'open', 'gather'][
+      Math.floor(Math.random() * 3)
+    ];
+  </script>}
+  <div class="signature" role="img" aria-label="another unit / 拙研坊">
+    <PorousForm shape="square" />
+    <PorousForm shape="circle" />
+    <!-- Independent crops preserve the original outlined English lettering. -->
+    {['52 173 376 79', '462 173 192 79'].map((box, i) => (
+      <span class={i ? 'unit-word' : 'another'}>
+        {[true, false].map((dust) => (
+          <svg class:list={[dust && 'halo']} viewBox={box} aria-hidden="true">
+            <image
+              href={source}
+              x="48.2"
+              y="169.9"
+              width="608.8"
+              height="85.1"
+            />
+          </svg>
+        ))}
+      </span>
+    ))}
+    <span class="hand">
+      <Character glyph="拙" />
+    </span>
+    <span class="stone">
+      <Character glyph="研" />
+    </span>
+    <span class="earth">
+      <Character glyph="坊" />
+    </span>
+  </div>
+  <button type="button" hidden>
+    Pause motion
+  </button>
+</div>
+<script>
+  for (const mark of document.querySelectorAll<HTMLElement>('.identity')) {
+    const button = mark.querySelector('button')!;
+    button.hidden = false;
+    mark.dataset.ready = '';
+    button.onclick = () => {
+      button.textContent = mark.toggleAttribute('data-paused')
+        ? 'Resume motion'
+        : 'Pause motion';
+    };
+  }
+</script>
+<style>
+  .identity {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+  .signature {
+    position: relative;
+    aspect-ratio: 1.9;
+    container-type: inline-size;
+  }
+  .signature > * {
+    position: absolute;
+  }
+  .signature svg {
+    overflow: hidden;
+    display: block;
+    width: 100%;
+  }
+  .signature span {
+    font-size: 9.2cqw;
+  }
+  .halo {
+    position: absolute;
+    inset: 0;
+    filter: url(#halo);
+    pointer-events: none;
+  }
+  @media (max-width: 700px) {
+    .halo {
+      filter: url(#fine-halo);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-ready] .halo {
+      animation: rustle 1.9s ease-in-out infinite;
+    }
+    [data-ready] .unit-word .halo {
+      animation-delay: -0.74s;
+    }
+    [data-paused] .halo {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes rustle {
+    25% {
+      transform: translate(0.13cqw, -0.09cqw);
+    }
+    50% {
+      transform: translate(-0.1cqw, 0.13cqw);
+    }
+    75% {
+      transform: translate(-0.09cqw, -0.13cqw);
+    }
+  }
+  .another {
+    left: 2%;
+    top: 2%;
+    width: 66%;
+  }
+  .unit-word {
+    left: 59%;
+    top: 53%;
+    width: 34%;
+  }
+  .hand {
+    left: 7%;
+    top: 37%;
+  }
+  .stone {
+    left: 43%;
+    top: 31%;
+  }
+  .earth {
+    left: 78%;
+    top: 81%;
+  }
+  .signature :global(.square) {
+    left: 12%;
+    top: 30%;
+    width: 36%;
+  }
+  .signature :global(.circle) {
+    left: 61%;
+    top: 2%;
+    width: 36%;
+  }
+  [data-composition='displaced'] .signature :global(.circle img) {
+    mask-image: radial-gradient(
+      circle,
+      transparent 33%,
+      #0005 58%,
+      transparent 62%
+    );
+  }
+  [data-composition='stacked'] .another {
+    left: 5%;
+    top: 15%;
+    width: 60%;
+  }
+  [data-composition='stacked'] .unit-word {
+    left: 5%;
+    top: 42%;
+    width: 31%;
+  }
+  [data-composition='stacked'] .hand {
+    left: 70%;
+    top: 1%;
+  }
+  [data-composition='stacked'] .stone {
+    left: 82%;
+    top: 35%;
+  }
+  [data-composition='stacked'] .earth {
+    left: 70%;
+    top: 72%;
+  }
+  [data-composition='stacked'] .signature :global(.square) {
+    left: 2%;
+    top: 5%;
+    width: 46%;
+  }
+  [data-composition='stacked'] .signature :global(.circle) {
+    left: 36%;
+    top: 43%;
+    width: 46%;
+    transform: scaleY(-1);
+    clip-path: inset(38% 0 0 0);
+  }
+  [data-composition='stacked'] .signature :global(.circle img) {
+    mask-image: linear-gradient(to right, #000 22%, transparent 89%);
+  }
+  button {
+    position: absolute;
+    bottom: -2.4rem;
+    left: 0;
+    font: var(--fs-label) var(--font-mono);
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      display: none;
+    }
+  }
+  @media (max-width: 700px) {
+    button {
+      bottom: -2.5rem;
+    }
+  }
+</style>

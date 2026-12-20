@@ -1,0 +1,16 @@
+---
+const { index } = Astro.props;
+---
+
+<figure class={'plate p' + (index + 1)}>
+  <img
+    class="drawing"
+    width="600"
+    height="355"
+    alt=""
+    src={import.meta.env.BASE_URL + 'grain/study' + index + '.svg'}
+  />
+  <figcaption>
+    Fig. 0{index + 1} / {['Fold', 'Repeat', 'Register'][index]} · form study
+  </figcaption>
+</figure>

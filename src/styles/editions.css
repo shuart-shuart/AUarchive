@@ -1,0 +1,545 @@
+.edition {
+  --space: clamp(72px, 10vw, 164px);
+  font-size: clamp(18px, 1.53vw, 26px);
+  line-height: 1.48;
+}
+.edition img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+.edition [data-enlarge] {
+  display: block;
+}
+.edition figure {
+  min-width: 0;
+  scroll-margin-top: 5vh;
+}
+.edition figcaption {
+  display: flex;
+  gap: 1.4em;
+  text-transform: none;
+  margin-top: 0.75em;
+  line-height: 1.5;
+}
+.edition figcaption span {
+  white-space: nowrap;
+}
+:where(.edition) .folio-line,
+:where(.edition) .turn-page {
+  display: flex;
+  gap: 2em;
+  align-items: baseline;
+  justify-content: space-between;
+  font:
+    400 clamp(12px, 1vw, 16px)/1.5 'DM Mono',
+    'Noto Sans SC',
+    monospace;
+}
+:where(.edition) .folio-line {
+  margin: 2.4em 0 5vw;
+}
+:where(.edition) .folio-line span:last-child {
+  margin-left: auto;
+}
+.edition .opening,
+.edition h2,
+:where(.edition) .outgoing,
+:where(.edition) .turn-page a:last-child {
+  font:
+    800 clamp(27px, 2.6vw, 46px)/1.16 'M PLUS Rounded 1c',
+    sans-serif;
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+}
+.edition h2 {
+  margin-bottom: 0.55em;
+}
+.edition h2:not(:first-child) {
+  margin-top: 1.8em;
+}
+.edition blockquote {
+  white-space: pre-line;
+  margin: 0;
+  max-width: 30ch;
+  text-wrap: pretty;
+  font:
+    italic 450 clamp(24px, 2.7vw, 48px)/1.23 'Fraunces Variable',
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.edition .outgoing {
+  display: block;
+  width: fit-content;
+  margin: 1.6em 0 0.5em auto;
+}
+:where(.edition) .colophon {
+  margin: var(--space) 0 0 9%;
+  border-top: 1px solid;
+  padding: 1em 0;
+}
+:where(.edition) .colophon summary,
+:where(.edition) .sheet summary {
+  font:
+    400 13px/1.6 'DM Mono',
+    monospace;
+  padding: 0.8em 0;
+}
+:where(.edition) .colophon p {
+  max-width: 50ch;
+  margin: 1.4em 0;
+  font-size: 0.9em;
+}
+:where(.edition) .colophon small,
+:where(.edition) .turn-page small {
+  display: block;
+  margin-bottom: 0.6em;
+}
+:where(.edition) .turn-page {
+  margin: 4em 0 7em;
+  align-items: end;
+}
+:where(.edition) .turn-page a:last-child {
+  text-align: right;
+  text-decoration: none;
+  max-width: 62%;
+}
+:where(.edition) .turn-page a:hover {
+  text-decoration: underline;
+}
+:where(.edition) .paper-cover {
+  position: relative;
+  margin-left: 7%;
+  padding: 2vw 0;
+}
+:where(.edition) .paper-cover h1 {
+  font-size: 12.6vw;
+  white-space: pre;
+  letter-spacing: -0.07em;
+}
+:where(.edition) .paper-cover small {
+  position: absolute;
+  left: 6%;
+  top: 0;
+}
+:where(.edition) .sheet,
+:where(.edition) .table-view,
+:where(.edition) .pair,
+:where(.edition) .forest-body,
+:where(.edition) .keynote,
+:where(.edition) .clearing,
+:where(.edition) .dates,
+:where(.edition) .road,
+:where(.edition) .inside,
+:where(.edition) .players,
+:where(.edition) .finale {
+  display: grid;
+  align-items: center;
+  margin: var(--space) 0;
+  gap: 7%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+:where(.edition) .sheet-0 {
+  grid-template-columns: 57% 36%;
+  margin-top: 3vw;
+}
+:where(.edition) .sheet-1 {
+  grid-template-columns: 21% 72%;
+}
+:where(.edition) .sheet-1 figure {
+  grid-column: 2;
+  grid-row: 1;
+}
+:where(.edition) .sheet blockquote {
+  margin-left: 8%;
+  font-size: clamp(23px, 2.2vw, 40px);
+}
+:where(.edition) .sheet details p {
+  white-space: pre-line;
+  max-width: 50ch;
+  margin: 1em 0;
+}
+:where(.edition) .sheet figure {
+  position: relative;
+}
+:where(.edition) .sheet figure:before {
+  content: '';
+  position: absolute;
+  left: -1.2em;
+  top: -0.42em;
+  width: 0.8em;
+  height: 1px;
+  background: currentColor;
+  box-shadow: 0.8em -0.75em currentColor;
+  pointer-events: none;
+}
+:where(.edition) .table-view {
+  grid-template-columns: 62% 31%;
+  align-items: end;
+}
+:where(.edition) .pair {
+  gap: 3%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+:where(.edition) .stacks {
+  grid-template-columns: 55% 34%;
+  align-items: start;
+  margin-left: 7%;
+}
+:where(.edition) .stacks figure + figure {
+  margin-top: 12vw;
+}
+:where(.edition) .window {
+  grid-template-columns: 58% 32%;
+  gap: 10%;
+  margin-left: 6%;
+}
+:where(.edition) .window figure + figure {
+  margin-top: 14vw;
+}
+:where(.edition) .canopy h1 {
+  font-size: clamp(60px, 10vw, 166px);
+  line-height: 0.95;
+  margin: 0 0 -0.19em 6%;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+:where(.edition) .canopy h1 span {
+  margin-left: 11%;
+}
+:where(.edition) .canopy .frame {
+  width: 85%;
+  margin-left: auto;
+}
+:where(.edition) .clearing {
+  margin-left: 7%;
+  grid-template-columns: 56% 31%;
+  gap: 11%;
+  align-items: end;
+}
+:where(.edition) .keynote {
+  margin-left: 16%;
+  grid-template-columns: 32% 55%;
+  gap: 10%;
+}
+:where(.edition) .keynote small {
+  display: block;
+  margin-bottom: 2em;
+}
+:where(.edition) .forest-body {
+  grid-template-columns: 31% 62%;
+}
+:where(.edition) .morning {
+  grid-template-columns: 58% 35%;
+}
+:where(.edition) .night {
+  margin-inline: calc((100% - 100vw) / 2);
+  padding: var(--space) max(5vw, calc((100vw - 1494px) / 2));
+  background: #111310;
+  color: #faf9f5;
+}
+:where(.edition) .night .forest-body {
+  margin-top: 0;
+  grid-template-columns: 37% 56%;
+}
+:where(.edition) .night > .frame {
+  margin: auto;
+  width: 85%;
+}
+:where(.edition) .dates {
+  align-items: start;
+  margin-left: 9%;
+}
+:where(.edition) .dates p {
+  white-space: pre-line;
+}
+:where(.edition) .chime {
+  font-size: min(11.6vw, 196px);
+  line-height: 1;
+  display: flex;
+  justify-content: space-between;
+  letter-spacing: -0.075em;
+  margin-bottom: 5vw;
+}
+:where(.edition) .chime span:nth-child(2) {
+  transform: translateY(42%);
+}
+:where(.edition) .chime span:last-child {
+  transform: rotate(-6deg);
+  margin-right: 2%;
+}
+:where(.edition) .road {
+  margin-top: 8vw;
+  grid-template-columns: 57% 36%;
+}
+:where(.edition) .score {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  position: relative;
+  margin: 5em 0;
+}
+:where(.edition) .score:before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+:where(.edition) .score a {
+  display: grid;
+  width: 15%;
+  height: 9em;
+  justify-items: center;
+  text-decoration: none;
+  align-content: center;
+  gap: 0.7em;
+  font:
+    13px 'DM Mono',
+    monospace;
+}
+:where(.edition) .score i {
+  background: currentColor;
+  width: clamp(14px, 2.3vw, 40px);
+  height: 4.6em;
+  transform: rotate(12deg);
+}
+:where(.edition) .score a:nth-child(2n) i {
+  border-radius: 50%;
+  height: clamp(23px, 4vw, 70px);
+  width: clamp(23px, 4vw, 70px);
+}
+:where(.edition) .score a:nth-child(3n) {
+  transform: translateY(-36%);
+}
+:where(.edition) .score a:focus-visible i,
+:where(.edition) .score a:hover i {
+  filter: url(#fuzz);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.edition) .score i {
+    animation: timbre 8s ease-in-out infinite;
+    animation-delay: calc(var(--beat) * -0.85s);
+  }
+}
+@keyframes timbre {
+  40%,
+  65% {
+    transform: translateY(-10px) rotate(-8deg);
+  }
+}
+:where(.edition) .inside {
+  grid-template-columns: 58% 35%;
+  align-items: start;
+}
+:where(.edition) .inside > div {
+  margin-top: 9vw;
+}
+:where(.edition) .inside blockquote {
+  margin-top: 1.4em;
+}
+:where(.edition) .players {
+  grid-template-columns: 25% 68%;
+  align-items: end;
+}
+:where(.edition) .players .frame {
+  grid-column: 2;
+  grid-row: 1;
+}
+:where(.edition) .finale {
+  align-items: start;
+  grid-template-columns: 54% 39%;
+}
+:where(.edition) .finale > div {
+  margin-top: 8vw;
+}
+:where(.edition) .finale .outgoing {
+  margin-left: 0;
+}
+.edition .frame:target figcaption span {
+  text-decoration: underline;
+}
+#viewer {
+  background: #faf9f5;
+  border: none;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  color: #161614;
+}
+#viewer form,
+#viewer #scale {
+  position: absolute;
+  top: 8px;
+  margin: 0;
+  right: 5vw;
+}
+#viewer #scale {
+  left: 5vw;
+  right: auto;
+}
+#viewer .viewport {
+  overflow: auto;
+  margin-top: 62px;
+  height: calc(100dvh - 70px);
+}
+#viewer img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+#viewer.zoom img {
+  width: max(1700px, 155vw);
+  max-width: none;
+  height: auto;
+  cursor: zoom-out;
+}
+html:has(#viewer[open]) {
+  overflow: hidden;
+}
+@media (max-width: 720px) {
+  :where(.edition) .folio-line {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.7em;
+    margin: 1.8em 0 3em;
+  }
+  :where(.edition) .folio-line span:last-child {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  :where(.edition) .paper-cover {
+    margin-left: 1%;
+    padding: 6vw 0;
+  }
+  :where(.edition) .paper-cover small {
+    font-size: 10px;
+  }
+  :where(.edition) .paper-cover h1 {
+    font-size: 13vw;
+  }
+  :where(.edition) .sheet,
+  :where(.edition) .table-view,
+  :where(.edition) .pair,
+  :where(.edition) .forest-body,
+  :where(.edition) .keynote,
+  :where(.edition) .clearing,
+  :where(.edition) .dates,
+  :where(.edition) .road,
+  :where(.edition) .inside,
+  :where(.edition) .players,
+  :where(.edition) .finale {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-inline: 0;
+    gap: 2em;
+  }
+  :where(.edition) .sheet-0 {
+    margin-top: 6vw;
+  }
+  :where(.edition) .sheet figure:before {
+    display: none;
+  }
+  :where(.edition) .sheet-1 blockquote,
+  :where(.edition) .clearing p + p,
+  :where(.edition) .inside blockquote,
+  :where(.edition) .players p {
+    margin-left: 12%;
+  }
+  :where(.edition) .table-view p,
+  :where(.edition) .forest-body > div,
+  :where(.edition) .opening {
+    max-width: 34ch;
+  }
+  :where(.edition) .pair figure + figure,
+  :where(.edition) .inside > div,
+  :where(.edition) .finale > div {
+    margin-top: 0;
+  }
+  :where(.edition) .stacks figure + figure,
+  :where(.edition) .window figure + figure,
+  :where(.edition) .inside > div,
+  :where(.edition) .finale > figure {
+    width: 75%;
+    align-self: end;
+  }
+  :where(.edition) .canopy h1 {
+    font-size: 13vw;
+    margin-left: 0;
+  }
+  :where(.edition) .canopy .frame,
+  :where(.edition) .night > .frame {
+    width: 100%;
+  }
+  :where(.edition) .keynote .frame {
+    width: 58%;
+    margin-left: 8%;
+  }
+  :where(.edition) .morning > div,
+  :where(.edition) .keynote > div {
+    margin-left: 9%;
+  }
+  :where(.edition) .night {
+    margin-inline: -5vw;
+  }
+  :where(.edition) .chime {
+    font-size: 11.6vw;
+    margin: 8vw 0 16vw;
+  }
+  :where(.edition) .road {
+    margin-top: 0;
+  }
+  :where(.edition) .score {
+    margin: 4em 0;
+  }
+  :where(.edition) .score a {
+    font-size: 11px;
+    width: 16.6%;
+  }
+  :where(.edition) .colophon {
+    margin-left: 0;
+  }
+  :where(.edition) .turn-page {
+    gap: 1em;
+    align-items: start;
+    flex-direction: column;
+  }
+  :where(.edition) .turn-page a:last-child {
+    max-width: 100%;
+    align-self: end;
+  }
+}
+body:has(.edition) .review-label {
+  max-width: none;
+  border: 0;
+  margin: 0;
+  padding: 1.2em 0 0;
+  line-height: 1.3;
+}
+.edition .frame a:focus-visible {
+  outline-offset: 5px;
+}
+.edition .score a:focus-visible {
+  outline-offset: 0;
+}
+.edition .score i {
+  pointer-events: none;
+}
+@media (min-width: 721px) and (max-width: 980px) {
+  .edition .opening {
+    font-size: 2.8vw;
+  }
+  .edition .forest-body,
+  .edition .players {
+    grid-template-columns: 37% 56%;
+  }
+}

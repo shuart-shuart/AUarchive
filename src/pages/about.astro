@@ -1,87 +1,125 @@
 ---
-import Base from '../layouts/Base.astro';
-import Closing from '../components/Closing.astro';
-import { showDrafts } from '../lib/records';
+import Editorial from '../layouts/Editorial.astro';
+import Readings from '../components/Readings.astro';
+import Characters from '../components/Characters.astro';
 const base = import.meta.env.BASE_URL;
-const logo = `${base.replace(/\/$/, '')}/logo/`;
-const ethos = [
-  ['zhuo', '拙', '01 / Humility and imperfection', 'A willingness to learn', 'We make room for uncertainty, imperfection and the possibility of doing things differently. Producing begins with listening, rather than assuming we already have the answers.'],
-  ['yan', '研', '02 / Research and experimentation', 'An ongoing inquiry', 'We approach projects as opportunities to investigate, experiment and learn. Each context brings its own questions, and each project informs the next.'],
-  ['fang', '坊', '03 / Collective practice', 'A place for practice', 'We think of the studio as a workshop: a place where ideas take shape through collective effort, dialogue and the often unseen work of making things happen.'],
-] as const;
-const areas = [
-  ['Artist commissions', 'supporting the development and realisation of new artistic work.'],
-  ['Public art and unconventional spaces', 'exploring how art encounters places and publics beyond conventional exhibition settings.'],
-  ['Partnerships and public engagement', 'bringing artistic, civic and commercial contexts into conversation.'],
-  ['Research, publishing and documentation', 'making space for inquiry, interpretation and the records that projects leave behind.'],
-];
 ---
-<Base title="About | another unit">
-  <section class="g12 intro">
-    <p class="label gut">About the studio</p>
-    <h1 class="display"><span class="hot">A workshop for ongoing inquiry.</span></h1>
-    <div class="lead prose">
-      <p>another unit / 拙研坊 is an independent producing studio for contemporary art and culture in Singapore. We bring together artists, institutions, communities and partners to create projects that are thoughtful, ambitious and publicly meaningful.</p>
-      <p>We believe good cultural projects emerge when artists can focus on the work, and partners feel supported in bringing that work into the world.</p>
-    </div>
-  </section>
-  {showDrafts && (
-    <section class="g12 founder">
-      <p class="label gut">Who runs the studio</p>
-      <div class="founder__body">
-        <h2>[NAME], founder and producer</h2>
-        <div class="prose">
-          <p>[Two or three sentences, first person, written by the founder: where producing began in 2015, what the studio is for, what working with it is like. State plainly which projects were studio commissions and which came from earlier roles.]</p>
-        </div>
-        <p class="label">[PLACEHOLDER · shown in preview only · name and wording to be supplied by the founder]</p>
-      </div>
-    </section>
-  )}
-  <section class="ethos-block">
-    <p class="label">Our ethos / 拙研坊</p>
-    <h2>A workshop for ongoing inquiry</h2>
-    <p class="read">Three characters anchor the way we approach our practice.</p>
-    <div class="g12 stair">
-      {ethos.map(([id, ch, label, title, text], i) => (
-        <article class={`step step--${i + 1}`} lang="en">
-          <img class="hot hot--fine step__char" src={`${logo}char-${id}-ink.svg`} alt="" aria-hidden="true" width="96" height="94" />
-          <p class="label"><span lang="zh">{ch}</span> · {label}</p>
-          <h3>{title}</h3>
-          <p class="read">{text}</p>
-        </article>
+
+<Editorial page="about" title="About">
+  <section class="studio">
+    <small class="rail">01 / About the studio</small>
+    <h1>
+      {['halo', 'edge'].map((layer) => (
+        <span class={layer} aria-hidden="true">
+          A workshop for
+          <br />
+          ongoing enquiry.
+        </span>
       ))}
+      A workshop for
+      <br />
+      ongoing enquiry.
+    </h1>
+    <Characters />
+  </section>
+  <section class="intro">
+    <small class="rail">02 / Singapore</small>
+    <h2>
+      another unit / is an independent producing studio for contemporary art and
+      culture.
+    </h2>
+    <p>
+      We bring together artists, institutions, communities and partners to
+      create projects that are thoughtful, ambitious and publicly meaningful.
+    </p>
+  </section>
+  <section>
+    <small class="rail">03 / Ethos</small>
+    <h2>Three readings of a name.</h2>
+    <Readings />
+  </section>
+  <section class="founder" aria-labelledby="founder-name">
+    <small class="rail">04 / Behind another unit</small>
+    <figure class="founder-portrait">
+      <img
+        src={base + 'profile/hong-shu-ying.webp'}
+        width="1254"
+        height="1254"
+        loading="lazy"
+        decoding="async"
+        alt="Motion-blurred self-portrait of Hong Shu-ying carrying a flat parcel."
+      />
+      <figcaption>Self-portrait · Hong Shu-ying</figcaption>
+    </figure>
+    <div class="founder-copy">
+      <h2 id="founder-name">
+        Hong Shu-ying
+        <span lang="zh-Hans">方舒颖</span>
+      </h2>
+      <p>
+        Hong Shu-ying is an artist and independent producer interested in alternative
+        ways of showmaking. As an artist, she collects found images and traces of
+        everyday life, reworking them into books, moving images and printed matter.
+      </p>
+      <a href="https://hongshuying.art">hongshuying.art ↗</a>
     </div>
   </section>
-  <section class="g12 how">
-    <p class="label gut">02</p>
-    <div class="how__body prose">
-      <h2>How we work</h2>
-      <p>We create the conditions for ideas to take shape and connect with audiences. Our work spans commissioning, unconventional exhibition spaces, public programmes, research, publishing and documentation.</p>
-      <p>We translate across languages, sectors and ways of working, without losing the nuance.</p>
-      <p>The archive brings together the studio's projects and the founder's earlier producing experience. Each project identifies its credited role.</p>
-    </div>
+  <section class="closing">
+    <a href={base + '#practice'}>The work we do together. ↗</a>
   </section>
-  <section class="areas-block">
-    <h2>Areas of practice</h2>
-    <div class="g12 areas">
-      {areas.map(([t, d], i) => (
-        <article class={`area area--${i + 1}`}>
-          <p class="label">0{i + 1}</p>
-          <h3>{t}</h3>
-          <p class="read">{d.charAt(0).toUpperCase() + d.slice(1)}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-  <section class="g12 growing">
-    <p class="label gut">03</p>
-    <div class="growing__body prose">
-      <h2>A growing practice</h2>
-      <p>another unit is arts-fronted: the artistic work and its context guide the producing process. We are interested in building a practice that can grow through sustained collaboration, rather than treating each project as an isolated event.</p>
-      <p>Over time, we hope to make room for more shared inquiry and collective ways of working.</p>
-    </div>
-  </section>
-  <Closing label="Work Together" href={base + 'work-together/'} text="Work together →">
-    An invitation to collaborate.
-  </Closing>
-</Base>
+</Editorial>
+
+<style>
+  .founder {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(28px, 6vw, 96px);
+    max-width: 1100px;
+  }
+  .founder-portrait {
+    width: 100%;
+    max-width: 410px;
+    justify-self: end;
+  }
+  .founder-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: grayscale(1);
+  }
+  .founder-portrait figcaption {
+    margin-top: 0.65em;
+  }
+  .founder-copy h2 {
+    font-size: clamp(30px, 3.6vw, 56px);
+    text-wrap: initial;
+  }
+  .founder-copy h2 span {
+    display: block;
+    font: 400 0.65em/1.5 'Noto Sans SC', sans-serif;
+    letter-spacing: 0;
+    margin-top: 0.15em;
+  }
+  .founder-copy p {
+    max-width: 40ch;
+    margin-top: 1.25em;
+  }
+  .founder-copy a {
+    display: inline-block;
+    margin-top: 1.2em;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8em;
+  }
+  @media (max-width: 700px) {
+    .founder {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.6em;
+    }
+    .founder-portrait {
+      width: 78%;
+      justify-self: start;
+    }
+  }
+</style>

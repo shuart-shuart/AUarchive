@@ -1,177 +1,138 @@
 ---
-import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
-import HomeLedger from '../components/HomeLedger.astro';
-import ProjectMarker from '../components/ProjectMarker.astro';
-import MarkerKey from '../components/MarkerKey.astro';
-import Closing from '../components/Closing.astro';
-import { getCollection } from 'astro:content';
-import { showDrafts as preview, isPublic } from '../lib/records';
+import { projectPath } from '../lib/project-path';
+import Editorial from '../layouts/Editorial.astro';
+import Readings from '../components/Readings.astro';
+import Characters from '../components/Characters.astro';
+import RecordRow from '../components/RecordRow.astro';
+import FormStudy from '../components/FormStudy.astro';
+import { getPublicProjects, formatYears } from '../lib/records';
+import Signature from '../components/Signature.astro';
 const base = import.meta.env.BASE_URL;
+const projects = (await getPublicProjects()).sort(
+  (a, b) =>
+    b.data.yearStart - a.data.yearStart ||
+    a.data.title.localeCompare(b.data.title),
+);
 const order = [
   'on-paper',
   'artists-proof',
   'eye-and-tiger',
-  'marking-matters',
-  'house-against-house',
-  'dingdongbeep',
-  'process-roving-ideas',
   'forest-institute',
 ];
-const projects = (
-  await getCollection(
-    'projects',
-    ({ data }) => data.featured && isPublic(data),
-  )
-).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-const notes = (await getCollection('notes', ({ data }) => data.published))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 2);
-const verbs = [
-  ['Convene', 'Bring people, ideas and resources together to create shared ground.'],
-  ['Translate', 'Work across languages, contexts and ways of working, without losing the nuance.'],
-  [
-    'Steward',
-    'Initiate, commission and carry artistic ideas into the world, caring for the conditions that sustain them.',
-  ],
-] as const;
+const [lead, ...rest] = order.flatMap((id) =>
+  projects.filter((p) => p.id === id && p.data.featured),
+);
 ---
 
-<Base home>
+<Editorial page="index" title="another unit / 拙研坊">
   <section class="hero">
-    <Logo variant="hero" />
-  </section>
-  <section class="g12 intro">
-    <p class="label gut">Singapore · Producing experience since 2015</p>
-    <h1 class="intro__title">An independent producing studio for contemporary art and culture.</h1>
-    <div class="intro__side">
-      <p class="read">
-        We bring together artists, institutions, communities and partners to
-        create projects that are thoughtful, ambitious and publicly
-        meaningful.
-      </p>
-      <p class="read">
-        We create the conditions for ideas to take shape and connect with
-        audiences.
-      </p>
-      <a class="more" href={base + 'work-together/'}>Work Together →</a>
+    <script is:inline>
+      document.currentScript.parentElement.dataset.layout =
+        Math.random() < 0.5 ? 'displaced' : 'stacked';
+      document.currentScript.parentElement.dataset.move = [
+        'displace',
+        'open',
+        'gather',
+      ][Math.floor(Math.random() * 3)];
+    </script>
+    <Signature />
+    <div class="key">
+      <small id="edition"></small>
+      <button id="change">
+        Next arrangement{' '}
+        <span class="arrow" aria-hidden="true">
+          ↗
+        </span>
+      </button>
     </div>
   </section>
-  {preview && (
-    <section class="g12 plates" aria-label="Evidence plates">
-      {[
-        ['FROM A SITE VISIT', 'a'],
-        ['INSTALLATION VIEW, ANNOTATED', 'b'],
-        ['HANDWRITTEN INSTRUCTION', 'c'],
-      ].map(([s, k], i) => (
-        <figure class={`plate plate--${k}`}>
-          <div class={`photo-placeholder photo-placeholder--${k}`}>
-            <span>[PHOTO: {s}]</span>
-            {k === 'b' && (
-              <svg class="plate__note" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-                <rect x="6" y="14" width="42" height="42" />
-                <circle cx="52" cy="62" r="30" />
-              </svg>
-            )}
-          </div>
-          <figcaption class="plate__caption">
-            FIG. 0{i + 1} · [CAPTION IN PRODUCER VOICE]
-          </figcaption>
-        </figure>
-      ))}
-    </section>
-  )}
-  <section class="practice">
-    <p class="label">01 · Practice</p>
-    <h2>What we do together</h2>
-    <div class="g12 verbs">
-      {verbs.map(([v, c], i) => (
-        <article class={`verb verb--${i + 1}`}>
-          <ProjectMarker slug={'verb-' + v.toLowerCase()} verbs={[v.toLowerCase() as any]} width={110} height={76} />
-          <p class="label">0{i + 1}</p>
-          <h3>{v}</h3>
-          <p>{c}</p>
-        </article>
-      ))}
-    </div>
-    <a class="more" href={base + 'about/'}>拙 · 研 · 坊 / Our ethos →</a>
+  <section class="intro">
+    <small class="rail">01 / Singapore</small>
+    <h1>
+      another unit / is an independent producing studio for contemporary art and
+      culture.
+    </h1>
+    <p>
+      We bring together artists, institutions, communities and partners to
+      create projects that are thoughtful, ambitious and publicly meaningful.
+    </p>
   </section>
-  <section class="g12 projects">
-    <p class="label gut">02 · Selected projects</p>
-    <div class="projects__body">
-      <h2>Projects</h2>
-      {projects.length > 0 && <HomeLedger projects={projects} />}
-      {projects.length > 0 && <MarkerKey />}
-      <p class="label">
-        Studio work and earlier producing experience, labelled as such. A marker
-        shows a relation only where a verb has been confirmed. Hover a row to
-        fill its marker with grain.
-      </p>
-      <a class="more" href={base + 'projects/'}>All projects →</a>
-    </div>
-  </section>
-  {preview && (
-    <section class="testimony">
-      <p class="label">Approved testimony · placeholder</p>
-      <p class="quote">
-        [Approved testimony goes here. One or two sentences, quoted exactly.]
-      </p>
-      <p class="label">[NAME, ROLE] · APPROVAL PENDING</p>
-    </section>
-  )}
-  <section class="g12 tallies-wrap">
-    <p class="label gut">03 · Tallies · Selected producing experience since 2015</p>
-    <div class="tallies">
-      <div class="tally tally--1">
-        <div class="tally__figure"><span class="hot">100+</span></div>
-        <p class="tally__label read">
-          Artists worked alongside across the founder’s practice
-        </p>
-      </div>
-      <div class="tally tally--2">
-        <div class="tally__figure"><span class="hot">Countless</span></div>
-        <p class="tally__label read">
-          WhatsApp messages, venue walk-throughs and improbable deadlines
-        </p>
-      </div>
-      <div class="tally-secondary tally--3">
-        <h3>Across languages</h3>
-        <p class="label">
-          Across sectors and disciplines, without losing the nuance
-        </p>
-      </div>
-    </div>
-    {preview && (
-      <div class="tallies-draft">
-        <p class="label">Provisional figures, preview only · to be reconciled before they are shown</p>
-        <p class="label">S$1.2M+ · Funds mobilised for cultural projects · provisional</p>
-        <p class="label">Project value stewarded · awaiting figure</p>
-        <p class="label">Collaborators · awaiting figure</p>
-        <p class="label">Last reconciled: [DATE]</p>
-      </div>
-    )}
-  </section>
-  <section class="g12 notes-home">
-    <div class="notes-home__body">
-      <p class="label">04 · Notes from practice</p>
-      <p class="read">
-        Field notes, conversations and reflections on producing contemporary art
-        and culture, across languages and ways of working.
-      </p>
-      {notes.length ? (
-        notes.map((n) => (
+  <section class="practice" id="practice">
+    <small class="rail">02 / Practice</small>
+    <h2 class="step">
+      The work
+      <br />
+      <span>we do</span>
+      <br />
+      <em>together.</em>
+    </h2>
+    <div class="duo">
+      <Characters />
+      <div>
+        <div class="action">
+          <h3>Convene</h3>
+          <p>Bring people, ideas and resources together.</p>
+        </div>
+        <div class="action">
+          <h3>Translate</h3>
           <p>
-            <a href={base + 'notes/' + n.id + '/'}>{n.data.title}</a>
+            Work across languages, contexts and ways of working, without losing
+            the nuance.
           </p>
-        ))
-      ) : (
-        <p class="read">Notes will be added as the practice develops.</p>
-      )}
-      <a class="more" href={base + 'notes/'}>All Notes →</a>
+        </div>
+        <div class="action">
+          <h3>Steward</h3>
+          <p>
+            Initiate, commission and carry artistic ideas into the world, caring
+            for the conditions that sustain them.
+          </p>
+        </div>
+      </div>
     </div>
+    <details class="ethos">
+      <summary>Three readings of a name.</summary>
+      <Readings />
+    </details>
   </section>
-  <Closing label="05 · Work Together" href={base + 'work-together/'} text="Work together →">
-    For artists, institutions, communities and partners with ideas to bring
-    into the world.
-  </Closing>
-</Base>
+  <section class="selection">
+    {lead && (
+      <>
+        <small class="rail">03 / Selected work</small>
+        <div class="duo">
+          <FormStudy index={0} />
+          <div>
+            <small>
+              {formatYears(lead.data.yearStart, lead.data.yearEnd)} /{' '}
+              {lead.data.role}
+            </small>
+            <h2>
+              <a href={base + projectPath(lead.id)}>
+                {lead.data.title} ↗
+              </a>
+            </h2>
+          </div>
+        </div>
+      </>
+    )}
+    {rest.map((project) => (
+      <RecordRow project={project} />
+    ))}
+    <a class="next" href={base + 'projects/'}>
+      Projects / Archive →
+    </a>
+  </section>
+  <section class="closing">
+    <div class="echo" role="img" lang="zh-Hans" aria-label="余音余香">
+      <span aria-hidden="true">余</span>
+      <span aria-hidden="true">音</span>
+      <span aria-hidden="true">余</span>
+      <span aria-hidden="true">香</span>
+    </div>
+    <a href={base + 'work-together/'}>
+      Come say hi.{' '}
+      <span class="arrow" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+  </section>
+</Editorial>

@@ -1,4 +1,5 @@
 ---
+import { projectPath } from '../../lib/project-path';
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { getPublicProjects } from '../../lib/records';
@@ -8,7 +9,7 @@ const notes = await getCollection('notes', ({ data }) => data.published);
 const entries = [
   ...projects.map((p) => ({
     title: p.data.title,
-    url: base + 'projects/' + p.id + '/',
+    url: base + projectPath(p.id),
     text: [p.data.role, ...p.data.tags, p.body].join(' '),
   })),
   ...notes.map((n) => ({

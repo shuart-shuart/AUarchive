@@ -1,98 +1,187 @@
 ---
-import Base from '../../layouts/Base.astro';
-import ProjectMarker from '../../components/ProjectMarker.astro';
+import { projectPath, projectRoutes, projectSlug } from '../../lib/project-path';
+import ProjectRedirect from '../../components/ProjectRedirect.astro';
+import Edition from '../../components/Edition.astro';
+import { proofs } from '../../lib/editions';
+import Editorial from '../../layouts/Editorial.astro';
+import { reading } from '../../lib/reading';
 import Plate from '../../components/Plate.astro';
 import ArchiveImage from '../../components/ArchiveImage.astro';
 import { getCollection, render } from 'astro:content';
-import { getPublicProjects, creditsVisible, isEditing, formatYears, originLabel } from '../../lib/records';
+import {
+  getPublicProjects,
+  creditsVisible,
+  isEditing,
+  formatYears,
+  originLabel,
+} from '../../lib/records';
 export async function getStaticPaths() {
-  return (await getPublicProjects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
+  return (await getPublicProjects()).flatMap((project) =>
+    projectRoutes(project.id).map((slug) => ({
+      params: { slug },
+      props: { project },
+    })),
+  );
 }
 const { project } = Astro.props;
 const d = project.data;
+const edition = proofs()?.editions[project.id];
 const { Content } = await render(project);
 const base = import.meta.env.BASE_URL;
 const plates = await getCollection(
   'plates',
   ({ data }) => data.approved && data.relatedProject === project.id,
 );
-const documentation = (await getCollection('documentation', ({data}) => data.project === project.id && data.approved && data.rights === 'cleared')).sort((a,b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
-const comics = documentation.filter(r => r.data.kind === 'drawn' && r.data.grouping === 'comic');
-const images = documentation.filter(r => !comics.includes(r));
+const documentation = (
+  await getCollection(
+    'documentation',
+    ({ data }) =>
+      data.project === project.id && data.approved && data.rights === 'cleared',
+  )
+).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+const comics = documentation.filter(
+  (r) => r.data.kind === 'drawn' && r.data.grouping === 'comic',
+);
+const images = documentation.filter((r) => !comics.includes(r));
 const related = (await getPublicProjects())
   .filter(
     (p) => p.id !== project.id && p.data.tags.some((t) => d.tags.includes(t)),
   )
   .slice(0, 3);
+
+const sheets =
+  project.id === 'on-paper' && !comics.length ? reading()?.comics : undefined;
 ---
 
-<Base title={d.title + ' | another unit'}>
-  <article>
-    <p class="label">
-      <a href={base + 'projects/'}>Projects</a> /{' '}
-      {d.origin === 'prior-experience'
-        ? 'Earlier producing experience'
-        : d.origin === 'studio'
-          ? 'Studio project'
-          : 'Project record · origin to verify'}
-    </p>
-    <div class="project-head">
-      <ProjectMarker
-        slug={project.id}
-        verbs={d.verbs}
-        width={320}
-        height={220}
-      />
-      <div>
-        <h1>{d.title}</h1>
-        <p class="mono nowrap">
-          {formatYears(d.yearStart, d.yearEnd)} · {originLabel[d.origin]}
-        </p>
-        <p class="mono">{d.role}</p>
-        {d.verbs.length > 0 && <p class="label">{d.verbs.join(' / ')}</p>}
-      </div>
+{Astro.params.slug !== projectSlug(project.id) ? (
+<ProjectRedirect title={d.title} destination={base + projectPath(project.id)} />
+) : (
+<Editorial title={d.title} page="on-paper">
+  {edition ? <Edition edition={edition}/> : <>
+  <section class="opener">
+    <small class="rail">01 / {d.published ? 'Project' : 'Draft'} record</small>
+    <a href={base + 'projects/#index'}>← Projects / Archive</a>
+    <div class="title">
+      <h1 class:list={[{ short: d.title.length < 12 }]}>{d.title}</h1>
+      <small>
+        {formatYears(d.yearStart, d.yearEnd)}
+        <br />
+        {d.role}
+        <br />
+        {originLabel[d.origin]}
+      </small>
     </div>
-    {comics.map((record, i) => <ArchiveImage record={record} number={i+1} lead={i===0} />)}
-    <div class="prose">
+    {comics.map((record, i) => (
+      <ArchiveImage record={record} number={i + 1} lead={i === 0} />
+    ))}
+    {sheets?.map((c, i) => {
+      const url = base + 'reading/' + (i + 1) + '.jpg';
+      return (
+        <figure class="folio">
+          <a href={url}>
+            <img
+              src={url}
+              alt={c.alt}
+              width={c.width}
+              height={c.height}
+              loading={i ? 'lazy' : 'eager'}
+            />
+          </a>
+          <figcaption>
+            {c.caption} <a href={url}>Full size ↗</a>
+          </figcaption>
+          <details>
+            <summary>Read the text</summary>
+            <p style="white-space:pre-line">{c.text}</p>
+          </details>
+        </figure>
+      );
+    })}
+  </section>
+  <section class="story">
+    <small class="rail">02 / Project record</small>
+    <div class="copy">
       <Content />
+      {d.tags.length > 0 && (
+        <sup>
+          <a id="ref" href="#fn">
+            01
+          </a>
+        </sup>
+      )}
     </div>
-    {d.tags.length > 0 && <p class="label">{d.tags.join(' / ')}</p>}
-  </article>
+    {d.tags.length > 0 && (
+      <aside id="fn">
+        <a href="#ref">01 ↖</a> / Index terms
+        <br />
+        {d.tags.map((tag) => (
+          <>
+            <a
+              href={
+                base + 'projects/?tag=' + encodeURIComponent(tag) + '#index'
+              }
+            >
+              {tag}
+            </a>
+            <br />
+          </>
+        ))}
+        {d.verbs.join(' / ')}
+      </aside>
+    )}
+  </section>
+  {images.length > 0 && <h2>Documentation</h2>}
+  {images.map((record, i) => (
+    <ArchiveImage record={record} number={comics.length + i + 1} />
+  ))}
   {plates.slice(0, 2).map((p, i) => (
     <Plate plate={p.data} number={i + 1} />
   ))}
-  {(d.collaborators.length > 0 || d.partners.length > 0) && creditsVisible(d) && (
-    <section class="unit unit--minor">
-      <h2>Project credits</h2>
+  {creditsVisible(d) && d.collaborators.length + d.partners.length > 0 && (
+    <section class="credits">
+      <small class="rail">03 / Contributions</small>
+      <h2>Many hands.</h2>
       {isEditing && !d.creditsVerified && (
-        <p class="label">Editing view only: these names are not verified and are hidden on the public site.</p>
+        <p>Draft attribution · verification pending</p>
       )}
-      {d.collaborators.length > 0 && (
-        <>
-          <p class="label">People</p>
-          <p class="read">{d.collaborators.join(' · ')}</p>
-        </>
-      )}
-      {d.partners.length > 0 && (
-        <>
-          <p class="label">Organisations and production partners</p>
-          <p class="read">{d.partners.join(' · ')}</p>
-        </>
-      )}
-      <p class="label">Project-specific credits; not studio affiliations.</p>
+      <dl>
+        {d.collaborators.length > 0 && (
+          <>
+            <dt>People</dt>
+            <dd>{d.collaborators.join(' · ')}</dd>
+          </>
+        )}
+        {d.partners.length > 0 && (
+          <>
+            <dt>Partners</dt>
+            <dd>{d.partners.join(' · ')}</dd>
+          </>
+        )}
+      </dl>
+      <p>Project-specific credits; not studio affiliations.</p>
     </section>
   )}
-  {images.length > 0 && <section class="unit unit--minor"><h2>Documentation</h2>{images.map((record,i) => <ArchiveImage record={record} number={comics.length+i+1} lead={comics.length===0 && i===0} />)}</section>}
-  {related.length > 0 && (
-    <section class="unit unit--minor unit--related">
-      <h2>Related projects</h2>
-      {related.map((p) => (
-        <p>
-          <a href={import.meta.env.BASE_URL + 'projects/' + p.id + '/'}>
-            {p.data.title}
-          </a>
-        </p>
-      ))}
-    </section>
+  {project.id === 'on-paper' && d.tags.includes('Publishing') && (
+    <a class="next" href={base + 'projects/?tag=Publishing#index'}>
+      Elsewhere in publishing ↗
+    </a>
   )}
-</Base>
+  <section>
+    {related.length > 0 && (
+      <>
+        <h2>Related projects</h2>
+        {related.map((p) => (
+          <p>
+            <a href={base + projectPath(p.id)}>{p.data.title}</a>
+          </p>
+        ))}
+      </>
+    )}
+    <a class="next" href={base + 'projects/#index'}>
+      Projects / Archive ↗
+    </a>
+  </section>
+  </>}
+</Editorial>
+
+)}

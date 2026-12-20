@@ -1,47 +1,89 @@
 ---
-import Base from '../layouts/Base.astro';
-import Closing from '../components/Closing.astro';
+import Editorial from '../layouts/Editorial.astro';
 const base = import.meta.env.BASE_URL;
 ---
-<Base title="Work Together | another unit">
-  <section class="g12 intro">
-    <p class="label gut">Work together</p>
-    <h1 class="display"><span class="hot">Good work begins with a conversation.</span></h1>
-    <div class="lead prose">
-      <p>We work with people who want to bring artistic ideas into the world, including those who are still figuring out what that might look like.</p>
+
+<Editorial page="hi" title="Come say hi.">
+  <section class="hello">
+    <small class="rail">01 / Contact</small>
+    <h1 class="display">
+      {['halo', 'edge'].map((layer) => (
+        <b class={layer} aria-hidden="true">
+          Come say hi,
+          <br />
+          <span>and we might</span>
+          <br />
+          <em>make together.</em>
+        </b>
+      ))}
+      Come say hi,
+      <br />
+      <span>and we might</span>
+      <br />
+      <em>make together.</em>
+    </h1>
+    <a class="email" href="mailto:work@anotherunit.xyz">
+      work@anotherunit.xyz{' '}
+      <span class="arrow" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+  </section>
+  <section class="way">
+    <small class="rail">02 / Relationships</small>
+    <h2>Along the way</h2>
+    <div class="network">
+      <svg viewBox="0 0 1200 460" class="paths" aria-hidden="true">
+        <path
+          id="track0"
+          d="M-30 285 C280 0 420 505 820 190 S1100 70 1260 155"
+        />
+        <path
+          class="trail"
+          d="M-30 285 C280 0 420 505 820 190 S1100 70 1260 155"
+          style="--i:0"
+        />
+        <path id="track1" d="M-55 345 Q305 136 583 225 T1250 105" />
+        <path
+          class="trail"
+          d="M-55 345 Q305 136 583 225 T1250 105"
+          style="--i:1"
+        />
+        <path
+          id="track2"
+          d="M80 485 C266 100 462 280 755 198 Q987 138 1150 436"
+        />
+        <path
+          class="trail"
+          d="M80 485 C266 100 462 280 755 198 Q987 138 1150 436"
+          style="--i:2"
+        />
+        <path id="track3" d="M-20 75 Q215 365 560 193 T1250 362" />
+        <path
+          class="trail"
+          d="M-20 75 Q215 365 560 193 T1250 362"
+          style="--i:3"
+        />
+        <path id="track4" d="M180 -30 C465 51 320 417 751 314 T1240 280" />
+        <path
+          class="trail"
+          d="M180 -30 C465 51 320 417 751 314 T1240 280"
+          style="--i:4"
+        />
+      </svg>
+      <b lang="zh-Hans">系</b>
+      <i class="form circle">
+        <img alt="" src={base + 'grain/circle-0.webp'} />
+        <img alt="" src={base + 'grain/circle-1.webp'} />
+      </i>
+      <h3>Constellations</h3>
     </div>
+    <small>Path study · abstract intersections</small>
+    <button id="again">
+      Follow another path{' '}
+      <span class="arrow" aria-hidden="true">
+        ↗
+      </span>
+    </button>
   </section>
-  <section class="g12 stair audiences">
-    <article class="step step--1">
-      <p class="label">01</p>
-      <h2>For artists and cultural practitioners</h2>
-      <div class="prose">
-        <p>Bring us an idea, a question, a work in progress or a project that needs producing support. We can work alongside you to think through context, collaborators, resources, spaces and how the work meets its audiences.</p>
-        <p>Our role is to support the artistic process, not to prescribe its outcome.</p>
-      </div>
-    </article>
-    <article class="step step--2">
-      <p class="label">02</p>
-      <h2>For institutions, developers and partners</h2>
-      <div class="prose">
-        <p>Whether you are considering an artist commission, activating an unconventional space or developing a public cultural programme, we can help shape a meaningful approach and support the relationships that make it possible.</p>
-        <p>We work across artistic, civic and commercial contexts, helping partners understand the needs of artists and artists navigate the conditions of a project.</p>
-      </div>
-    </article>
-    <article class="step step--3">
-      <p class="label">03</p>
-      <h2>For collaborators</h2>
-      <div class="prose">
-        <p>Our practice grows through working with others. We welcome conversations with people whose approaches might complement, challenge or extend our own, across disciplines and languages.</p>
-      </div>
-    </article>
-  </section>
-  <section class="g12 start">
-    <p class="label gut">02</p>
-    <div class="start__body">
-      <h2>Start a conversation</h2>
-      <p class="read">Tell us a little about what you are thinking, where you are in the process and what kind of support you might need.</p>
-    </div>
-  </section>
-  <Closing label="Email" href="mailto:work@anotherunit.xyz" text="work@anotherunit.xyz" variant="mail" />
-</Base>
+</Editorial>

@@ -1,4 +1,5 @@
 ---
+import { projectPath } from '../../lib/project-path';
 import Base from '../../layouts/Base.astro';
 import { getPublicProjects, creditsVisible, isEditing, formatYears } from '../../lib/records';
 const base = import.meta.env.BASE_URL;
@@ -32,7 +33,7 @@ const groups = [{title:'People',entries:index('collaborators')},{title:'Organisa
   ) : (<>
   <label for="credit-search">Filter names or projects</label>
   <input id="credit-search" type="search" />
-  {groups.map(group => <section class="unit"><h2>{group.title}</h2>{group.entries.map(([name,records]) => <div class="credit-record" data-search={[name,...records.map(p=>p.data.title)].join(' ').toLowerCase()}><h3>{name}</h3>{records.map(p=><p><a href={base+'projects/'+p.id+'/'}>{p.data.title}</a> <span class="label nowrap">{formatYears(p.data.yearStart,p.data.yearEnd)}</span></p>)}</div>)}</section>)}
+  {groups.map(group => <section class="unit"><h2>{group.title}</h2>{group.entries.map(([name,records]) => <div class="credit-record" data-search={[name,...records.map(p=>p.data.title)].join(' ').toLowerCase()}><h3>{name}</h3>{records.map(p=><p><a href={base+projectPath(p.id)}>{p.data.title}</a> <span class="label nowrap">{formatYears(p.data.yearStart,p.data.yearEnd)}</span></p>)}</div>)}</section>)}
   <p id="credit-empty" hidden>No matching credits.</p>
   </>)}
   </section>
