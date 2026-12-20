@@ -17,7 +17,7 @@ const prose = [
 const projectById = new Map(projects.map((project) => [project.id, project]));
 const gallery = (await getCollection('documentation', ({ data }) =>
   data.approved && data.rights === 'cleared' && data.galleryOrder !== undefined && projectById.has(data.project),
-)).sort((a, b) => (a.data.galleryOrder ?? 0) - (b.data.galleryOrder ?? 0) || a.id.localeCompare(b.id)).slice(0, 3);
+)).sort((a, b) => (a.data.galleryOrder ?? 0) - (b.data.galleryOrder ?? 0) || a.id.localeCompare(b.id)).slice(0, 6);
 
 const statement = [
   'another unit maintains a growing archive of projects, people and processes encountered through the practice and work of Shu.',
@@ -27,10 +27,13 @@ const statement = [
 const essay = [
   { type: 'text', placement: 'open-en', language: 'en', body: statement[0] },
   { type: 'photo', placement: 'photo-one', record: gallery[0] },
+  { type: 'photo', placement: 'photo-four', record: gallery[3] },
   { type: 'photo', placement: 'photo-two', record: gallery[1] },
   { type: 'text', placement: 'open-zh', language: 'zh-Hans', body: prose[0] },
+  { type: 'photo', placement: 'photo-five', record: gallery[4] },
   { type: 'text', placement: 'mid-en', language: 'en', body: statement[1] },
   { type: 'photo', placement: 'photo-three', record: gallery[2] },
+  { type: 'photo', placement: 'photo-six', record: gallery[5] },
   { type: 'text', placement: 'close-zh', language: 'zh-Hans', body: prose[1] },
   { type: 'text', placement: 'close-en', language: 'en', body: statement[2] },
 ] as const;
@@ -49,17 +52,29 @@ const years = [
 ---
 
 <Editorial page="projects" title="Projects / Archive">
-  <section class="archive-heading">
+  <section class="archive-heading" style={`--archive-square:url("${base}grain/square-1.webp")`}>
     <small class="rail">01 / Archive</small>
     <h1 class="bilingual-heading">
-      <span class="heading-projects">Projects</span>
-      <span class="heading-archive">/ Archive</span>
-      <span class="heading-han heading-yuyin" lang="zh-Hans">余音</span>
-      <span class="heading-han heading-yuxiang" lang="zh-Hans">余香</span>
+      <span class="title-grain" aria-hidden="true">
+        <span class="grain-square"></span>
+        <span class="grain-circle"></span>
+      </span>
+      {[
+        { placement: 'heading-projects', label: 'Projects', lang: 'en' },
+        { placement: 'heading-archive', label: '/ Archive', lang: 'en' },
+        { placement: 'heading-han heading-yuyin', label: '余音', lang: 'zh-Hans' },
+        { placement: 'heading-han heading-yuxiang', label: '余香', lang: 'zh-Hans' },
+      ].map(({placement, label, lang}) => (
+        <span class:list={['heading-word', placement]} lang={lang}>
+          <span class="heading-halo" aria-hidden="true">{label}</span>
+          <span class="heading-edge" aria-hidden="true">{label}</span>
+          <span class="heading-ink">{label}</span>
+        </span>
+      ))}
     </h1>
     <a class="skip-index" href="#index">Skip to full index ↓</a>
   </section>
-  <section class:list={['archive-essay', { 'has-images': gallery.length > 0 }]} aria-label="Archive statement and photographs">
+  <section class:list={['archive-essay', { 'has-images': gallery.length > 0, 'four-images': gallery.length === 4, 'full-essay': gallery.length >= 5 }]} aria-label="Archive statement and photographs">
     <small class="rail">02 / Archive note</small>
     <div class="essay-grid">
       {essay.map((item) => item.type === 'text' ? (
@@ -72,7 +87,7 @@ const years = [
                 const variants = item.record.data.derivatives.filter((variant) => variant.format === format);
                 return variants.length > 0 && (
                   <source type={'image/' + format} srcset={variants.map((variant) => base + variant.src.replace(/^\/+/, '') + ' ' + variant.width + 'w').join(', ')}
-                    sizes="(max-width: 700px) 86vw, (max-width: 1200px) 51vw, 760px" />
+                    sizes="(max-width: 700px) 68vw, (max-width: 1200px) 35vw, 480px" />
                 );
               })}
               <img src={base + item.record.data.image.replace(/^\/+/, '')} alt={item.record.data.alt}
@@ -134,11 +149,13 @@ const years = [
 
 <style>
   .archive-heading {
-    margin: clamp(40px, 5.5vw, 90px) 0 clamp(22px, 3vw, 48px);
+    margin: clamp(40px, 5.5vw, 90px) 0 clamp(20px, 2.5vw, 34px);
   }
   .bilingual-heading {
+    isolation: isolate;
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.36fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr);
     grid-template-rows: auto auto;
     column-gap: clamp(8px, 2vw, 32px);
     align-items: center;
@@ -146,27 +163,79 @@ const years = [
     line-height: 0.99;
     text-wrap: initial;
     letter-spacing: -0.065em;
-    padding-right: 5%;
+    padding-right: 4%;
   }
+  .heading-word { position: relative; z-index: 1; justify-self: start; }
+  .heading-ink { position: relative; }
+  .heading-halo, .heading-edge {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+  .heading-halo { filter: url(#halo); opacity: .68; }
+  .heading-edge { filter: url(#ink-edge); opacity: .42; }
   .heading-projects { grid-area: 1 / 1; }
-  .heading-archive { grid-area: 2 / 1; margin-left: 14%; }
+  .heading-archive { grid-area: 2 / 1; margin-left: 9%; }
   .heading-han {
-    position: relative;
-    isolation: isolate;
     font: 900 0.78em/1 'Noto Sans SC', sans-serif;
     letter-spacing: -0.08em;
     white-space: nowrap;
   }
-  .heading-yuyin { grid-area: 1 / 2; justify-self: end; }
-  .heading-yuxiang { grid-area: 2 / 2; justify-self: start; }
-  .heading-yuxiang::before {
-    content: '';
+  .heading-yuyin { grid-area: 1 / 2; justify-self: start; margin-left: 8%; margin-top: 4%; }
+  .heading-yuxiang { grid-area: 2 / 2; justify-self: end; margin-right: 7%; margin-top: -8%; }
+  .heading-han .heading-edge { filter: url(#ink-fine); opacity: .3; }
+  .title-grain {
     position: absolute;
-    inset: -20% -12% -20% 12%;
-    background: var(--echo-grain) center/contain no-repeat;
-    opacity: 0.32;
+    inset: -16% 8% -15% 34%;
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
+    mix-blend-mode: multiply;
+  }
+  .title-grain span {
+    position: absolute;
+    aspect-ratio: 1;
+    width: 44%;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: .48;
+  }
+  .grain-square {
+    top: -1%; left: 7%;
+    background-image: var(--archive-square);
+  }
+  .grain-circle {
+    right: 7%; bottom: -5%;
+    background-image: var(--echo-grain);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .heading-halo { animation: archive-rustle 9s ease-in-out infinite alternate; }
+    .heading-edge { animation: archive-edge 7s ease-in-out infinite alternate; }
+    .heading-archive :is(.heading-halo,.heading-edge) { animation-delay: -3s; }
+    .heading-yuyin :is(.heading-halo,.heading-edge) { animation-delay: -5s; }
+    .heading-yuxiang :is(.heading-halo,.heading-edge) { animation-delay: -1.5s; }
+    .grain-square { animation: archive-square 16s ease-in-out infinite alternate; }
+    .grain-circle { animation: archive-circle 21s ease-in-out infinite alternate; }
+  }
+  @keyframes archive-rustle {
+    0% { transform: translate(-1px, 1px); opacity: .48; }
+    50% { transform: translate(2px, -2px); opacity: .85; }
+    100% { transform: translate(-2px, 1px); opacity: .56; }
+  }
+  @keyframes archive-edge {
+    0% { transform: translate(-1px,0); }
+    100% { transform: translate(2px,1px); }
+  }
+  @keyframes archive-square {
+    0% { transform: translate(-8%, 2%) rotate(-4deg); opacity: .16; }
+    52% { transform: translate(19%, 7%) rotate(4deg); opacity: .66; }
+    100% { transform: translate(30%, -9%); opacity: .25; }
+  }
+  @keyframes archive-circle {
+    0% { transform: translate(5%, -4%); opacity: .5; }
+    60% { transform: translate(-23%, -10%) rotate(-8deg); opacity: .28; }
+    100% { transform: translate(-33%, 5%) rotate(7deg); opacity: .6; }
   }
   .skip-index {
     display: inline-block;
@@ -174,19 +243,19 @@ const years = [
     margin-top: clamp(20px, 3vw, 40px);
   }
   .archive-essay {
-    margin-top: clamp(20px, 3.5vw, 48px);
-    margin-bottom: clamp(64px, 7vw, 110px);
+    margin-top: clamp(20px, 2.4vw, 36px);
+    margin-bottom: clamp(54px, 5.7vw, 84px);
   }
   .essay-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     align-items: center;
-    gap: clamp(22px, 3vw, 50px) clamp(10px, 2vw, 30px);
+    gap: clamp(20px, 2.4vw, 35px) clamp(10px, 1.4vw, 22px);
   }
   .essay-grid p {
     max-width: 38ch;
-    font-size: clamp(17px, 1.5vw, 24px);
-    line-height: 1.52;
+    font-size: clamp(16px, 1.35vw, 21px);
+    line-height: 1.55;
   }
   .essay-grid p[lang="zh-Hans"] {
     font-family: 'Noto Sans SC', sans-serif;
@@ -194,27 +263,36 @@ const years = [
     max-width: 24em;
   }
   .open-en { grid-column: 1 / 5; }
-  .photo-one { grid-column: 6 / 13; }
-  .photo-two { grid-column: 1 / 8; }
-  .open-zh { grid-column: 9 / 13; }
+  .photo-one { grid-column: 7 / 11; }
+  .photo-four { grid-column: 2 / 5; }
+  .photo-two { grid-column: 2 / 7; }
+  .open-zh { grid-column: 8 / 13; }
+  .photo-five { grid-column: 1 / 4; }
   .mid-en { grid-column: 2 / 6; }
-  .photo-three { grid-column: 7 / 12; }
+  .photo-three { grid-column: 8 / 11; width: 90%; }
+  .photo-six { grid-column: 10 / 13; }
   .close-zh { grid-column: 2 / 6; }
   .close-en { grid-column: 7 / 12; }
+  .four-images .photo-one, .full-essay .photo-one { grid-column: 6 / 10; }
+  .four-images .photo-four, .full-essay .photo-four { grid-column: 10 / 13; align-self: end; margin-bottom: -5%; }
+  .full-essay .photo-two { grid-column: 1 / 5; }
+  .full-essay .open-zh { grid-column: 5 / 9; }
+  .full-essay .photo-five { grid-column: 9 / 13; width: 90%; justify-self: end; }
+  .full-essay .mid-en { grid-column: 1 / 5; }
+  .full-essay .photo-three { grid-column: 6 / 9; width: 100%; }
+  .full-essay .photo-six { grid-column: 9 / 13; width: 83%; justify-self: end; align-self: end; }
   .essay-photo { min-width: 0; margin: 0; }
   .essay-photo a, .essay-photo picture, .essay-photo img {
     display: block;
     width: 100%;
   }
-  .essay-photo img {
-    height: auto;
-  }
+  .essay-photo img { height: auto; }
   .essay-photo figcaption {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.25em 1.2em;
-    margin-top: 0.65em;
+    margin-top: 0.55em;
     text-transform: none;
     font-size: clamp(11px, 0.85vw, 13px);
     line-height: 1.45;
@@ -229,23 +307,27 @@ const years = [
     .archive-heading { margin: 2.6em 0 1.4em; }
     .archive-heading .rail, .archive-essay .rail { margin-bottom: 1em; }
     .bilingual-heading {
-      font-size: clamp(34px, 11vw, 72px);
+      font-size: clamp(31px, 10.5vw, 69px);
       column-gap: 4%;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.36fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr);
       padding-right: 0;
     }
     .heading-archive { margin-left: 5%; }
     .heading-han { font-size: 0.74em; }
-    .archive-essay { margin: 2em 0 3.5em; }
-    .essay-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.4em;
-    }
+    .heading-yuyin { margin-left: 0; }
+    .heading-yuxiang { margin-right: 0; }
+    .heading-halo { filter: url(#fine-halo); }
+    .heading-edge { filter: url(#ink-fine); opacity: .25; }
+    .title-grain { inset: -10% 0 -15% 30%; }
+    .archive-essay { margin: 1.8em 0 3.5em; }
+    .essay-grid { grid-template-columns: minmax(0, 1fr); gap: 1.2em; }
     .essay-grid > *,
+    .archive-essay .essay-grid > *,
     .archive-essay:not(.has-images) .essay-grid > * { grid-column: 1 / -1; }
     .essay-grid p { max-width: 100%; font-size: 17px; }
     .essay-grid p[lang="zh-Hans"] { margin-left: 9%; }
-    .photo-one, .photo-three { width: 88%; justify-self: end; }
-    .photo-two { width: 96%; }
+    .archive-essay .essay-grid .essay-photo { width: 74%; margin: 0; justify-self: start; }
+    .archive-essay .essay-grid :is(.photo-one,.photo-three,.photo-five) { justify-self: end; }
+    .archive-essay .essay-grid :is(.photo-three,.photo-four,.photo-six) { width: 58%; }
   }
 </style>
