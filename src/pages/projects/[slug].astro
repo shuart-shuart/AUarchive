@@ -1,4 +1,5 @@
 ---
+import Exchange from '../../components/Exchange.astro';
 import Passage from '../../components/Passage.astro';
 import '../../styles/project-inks.css';
 import Field from '../../components/Field.astro';
@@ -60,7 +61,7 @@ const sheets =
 <ProjectRedirect title={d.title} destination={base + projectPath(project.id)} />
 ) : (
 <Editorial title={d.title} page="on-paper" projectId={project.id}>
-  {['eye-and-tiger','house-against-house'].includes(project.id) ? <Passage tiger={project.id==='eye-and-tiger'}/> : ['artists-proof','bptb'].includes(project.id) ? <Field ap={project.id === 'artists-proof'} /> : edition ? <Edition edition={edition}/> : <>
+  {['process-roving-ideas','marking-matters'].includes(project.id) ? <Exchange processPage={project.id==='process-roving-ideas'} /> : ['eye-and-tiger','house-against-house'].includes(project.id) ? <Passage tiger={project.id==='eye-and-tiger'}/> : ['artists-proof','bptb'].includes(project.id) ? <Field ap={project.id === 'artists-proof'} /> : edition ? <Edition edition={edition}/> : <>
   <section class="opener">
     <small class="rail">01 / {d.published ? 'Project' : 'Draft'} record</small>
     <a href={base + 'projects/#index'}>← Projects / Archive</a>

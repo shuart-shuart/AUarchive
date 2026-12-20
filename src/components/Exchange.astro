@@ -1,0 +1,93 @@
+---
+import '../styles/exchange.css';
+import {mulberry} from '../lib/grain';
+const {processPage:roving}=Astro.props;
+const base=import.meta.env.BASE_URL;
+const folder=base+'four/';
+const places=[
+ ['Tanglin Shopping Centre','Four stacks of Singapore Art Week postcards, with the yellow project card facing up.'],
+ ['starch, Tagore Lane','A hand holding a yellow postcard below a circular pink starch sign.'],
+ ['Supper House','Two overlapping cards held up to the illuminated Supper House lettering.'],
+ ['Peace Centre','A postcard held up against a wall of exhibition lettering.']
+];
+const screens=[
+ ['front','Home','Mit Jai Inn surrounded by 32 numbered markers on a cream grid.',''],
+ ['about-full','About','The project statement on cream graph paper, with the terms of engagement.','about/'],
+ ['artistnteam-full','Artist & team','Portrait of Mit Jai Inn and the project team’s biographies.','artistnteam/'],
+ ['stories-full','Story index','A file folder of coloured tabs, one for each volunteer story.','stories/'],
+ ['stories-hao-yang-full','14. Hao Yang','A pink sculpture along a dotted line, surrounded by small coloured squares.','stories-hao-yang/'],
+ ['stories-siok-full','16. Siok','A red marker sits between drifting lines on squared paper.','stories-siok/'],
+ ['stories-lc-full','17. LC','A stool-shaped sculpture on the opening screen of LC’s journey.','stories-lc/']
+];
+const rand=mulberry(roving?713:707);
+const points=Array.from({length:roving?36:32},(_,i)=>{
+ const a=i*Math.PI/16;
+ const x=roving?14+i*10.5:200+155*Math.cos(a),y=roving?108+62*Math.sin(i*.28):108+83*Math.sin(a);
+ return {x,y,d:Array.from({length:115},()=>{const r=rand()**2*(roving?19:25),t=rand()*6.28;return 'M'+(x+r*Math.cos(t)).toFixed(1)+' '+(y+r*Math.sin(t)).toFixed(1)+'h.1'}).join('')};
+});
+---
+<article class:list={['exchange',roving?'roving':'matters']}>
+<div class="xrow"><a href={base+'projects/#index'}>← 余音余香</a><small>{roving?'AU713　/　2022–23':'AU707　/　2024–25'}</small></div>
+<div class="xcover">
+<svg viewBox="0 0 400 220" aria-hidden="true">
+{roving && <polyline points={points.map(o=>o.x+','+o.y).join(' ')} fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1 3"/>}
+{points.map(({d},i)=><path d={d} stroke={roving?'currentColor':['#9c3253','#427571','#be7613','#644379'][i%4]} style={'animation-delay:-'+(i%9)+'s'}/>)}
+</svg>
+<h1>{roving?'Process:':'Marking'} <span>{roving?'Roving Ideas':'Matters?'}</span></h1>
+<small>{roving?'36 artists　 /　 Singapore Art Week 2023':'32 sculptures　 /　 Mit Jai Inn'}</small>
+</div>
+{roving?<>
+<div class="xtext"><aside>Producer<br/>Hong Shu-ying</aside><div><h2>Where would you send a stranger?</h2>
+<p>Thirty-six artists wrote instructions for places across Singapore. A reader could open the website, choose a prompt and carry it out in the city.</p>
+<p>Goh Chun Aik came up with the idea. He and shu refined it together. As producer, shu drew on her network to bring artists into the project, helped select the contributors and met every one of them to develop their proposals.</p></div></div>
+<div class="xtext"><aside>01　 /　 Commissioning<br/>Concept and curation<br/>Goh Chun Aik</aside><div><h2>Thirty-six conversations</h2>
+<p>Where does the instruction begin? An artist could name a place, specify a time of day, or leave the reader to decide when to go. Each conversation had to reckon with the moment when the artist would be absent and a stranger would have only a few words to go on.</p>
+<p>Berny Tan worked on the copy edit. In an interview with <em>Plural</em>, shu recalled how Berny helped clarify what each artist wanted a reader to do. Some instructions still left plenty of room for doubt. How, for instance, would you outrun your shadow?</p></div></div>
+<div class="xband"><small>02　 /　 Mapping</small><h2>A place to put the pin</h2><p>Gideon Kong and Jamie Yeo of gideon-jamie led the design. shu pushed for mapping as a way to give the online project a physical starting point. A reader looking at a list of works might recognise an artist. Looking at a place, they might recognise the corner they pass every day.</p><p>The site offered two ways in. You could filter the list of instructions or let the website choose one for you. Printed postcards gave the project another route into the city.</p></div>
+<div class="xrow"><h2>Postcards in circulation</h2><small>Four distribution sites</small></div>
+<div class="deck4" data-deck>
+<div class="pick4" hidden>{places.map(([place],i)=><button aria-pressed={i===0}>{'0'+(i+1)}　{place}</button>)}</div>
+{places.map(([place,alt],i)=><figure><a href={folder+(116+i)+'.webp'}><img src={folder+(116+i)+'.webp'} alt={alt}/></a><figcaption>0{i+1}　 /　 {place}</figcaption></figure>)}
+</div>
+<small>Postcard documentation　 /　 Png Wen Xi 方雯希 and Hong Shu-ying<br/>Marketing assistance　 /　 Png Wen Xi</small>
+<div class="xtext"><aside>03　 /　 One reader<br/>Labrador Park<br/>Dusk</aside><div><h2>At the end of the day</h2>
+<p>In January 2023, writer Lizzie Wee set out to follow the instructions. Her account moves from counting words at an empty train station to a clearing in Labrador Park. At dusk, following a work by Boedi Widjaja, she climbed onto the remains of a tree and stood still as the park was closing.</p>
+<p>A time of day, a particular patch of ground, a few words on a screen. For that evening the work lasted as long as she stayed there.</p>
+<p><a href="https://pluralartmag.com/following-instructions-roving-singapore-in-the-name-of-art/">Lizzie Wee, <em>Following Instructions: Roving Singapore in the name of Art</em> · Plural, 31 January 2023 ↗</a></p>
+<p><a href="https://www.gohchunaik.com/process-roving-ideas">Goh Chun Aik’s project record ↗</a></p></div></div>
+</>:<>
+<div class="xtext"><aside>Artistic producer<br/>Hong Shu-ying<br/><br/>OH! Open House<br/>Mit Jai Inn</aside><div><h2>Between a promise and a collection</h2>
+<p>A person chooses a sculpture. Before taking it home, they give time to a charity or non-profit of their choice. What happens in the interval?</p>
+<p>Mit Jai Inn made thirty-two papier-mâché sculptures in the shapes of lamps, stools and other household objects. Their forms refer to <em>bai sema</em>, the stones that mark the boundaries of ordination halls in Thai Buddhist temples. Here a marker might end up in someone’s living room.</p>
+<p>John Tung originally commissioned the work for <a href={base+'projects/house-against-house/'}><em>The Museum is Dead</em></a>. It first appeared at Tanglin Shopping Centre in January 2023. The work of following the exchange would take much longer.</p></div></div>
+<div class="xtext"><aside>01　 /　 Partnerships<br/>Gatherings</aside><div><h2>Getting to know one another</h2>
+<p>shu cultivated the community partnerships behind the exchange and helped shape how the team would document it. The participants had made a commitment to volunteer, but they would be spending their hours in different places. When would they get to meet?</p>
+<p>shu invited Chong Gua Khee to join as facilitation lead. Together they shaped a series of gatherings where participants could get to know one another and talk about what was happening between visits to the organisations they worked with.</p></div></div>
+<div class="xband"><small>02　 /　 Interviews and documentation</small><h2>What can an hour tell you?</h2>
+<p>Over the course of a year, shu worked closely with project manager Jessica Heng on the interviews and documentation. A tally could show how much time somebody had given. An interview could follow what they remembered, who they had come to know and why they returned.</p>
+<p>On the project website, a visitor can open a file by name. The hours sit beside a small image of the sculpture. Each person’s account has its own place in the collection.</p></div>
+<div id="website" class="xrow"><h2>Marking Matters? <br/>The website</h2><small>Design lead<br/>Claire Tan</small></div>
+<p>shu worked with Claire Tan on a website that keeps the interviews together. Its coloured tabs invite you to browse the stories in any order.</p>
+<div class="deck4" data-deck>
+<div class="pick4" hidden>{screens.map(([,label],i)=><button aria-pressed={i===0}>{label}</button>)}</div>
+{screens.map(([file,label,alt,url])=><figure><a href={folder+file+'.jpg'}><img src={folder+file+'.jpg'} width="1280" height="850" alt={alt}/></a><figcaption>{label}　 /　 <a href={'https://markingmatters.org/'+url}>Open original ↗</a></figcaption></figure>)}
+</div>
+<small>Seven archived screen views　 /　 Select an image to enlarge</small>
+<p><a href="https://markingmatters.org/">Explore the interactive website ↗</a></p>
+<div class="xtext"><aside>03　 /　 Mit Jai Inn<br/>Artist residency</aside><div><h2>Back in the studio</h2><p>While the team followed the relationships growing out of the exchange, another one was taking shape. As shu grew closer to Mit and his studio, she visited the studio and spent time with them in a different capacity, as an artist in residence.</p><p>The project website follows the markers out into people’s homes. For shu, one of the paths led back to where the work was made.</p></div></div>
+</>}
+<div class="xrow"><a href={base+'projects/#index'}>← Projects / Archive</a><a href={base+'projects/'+(roving?'marking-matters':'process-roving-ideas')+'/'}>{roving?'Marking Matters?':'Process: Roving Ideas'} ↗</a></div>
+</article>
+<script>
+document.querySelectorAll<HTMLElement>('[data-deck]').forEach(deck=>{
+ const menu=deck.querySelector<HTMLElement>('.pick4')!;
+ const buttons=menu.querySelectorAll('button');
+ const views=deck.querySelectorAll('figure');
+ function select(i:number){
+  buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===i)));
+  views.forEach((fig,j)=>fig.hidden=i!==j);
+ }
+ buttons.forEach((btn,i)=>btn.onclick=()=>select(i));
+ select(0);menu.hidden=false;
+});
+</script>
