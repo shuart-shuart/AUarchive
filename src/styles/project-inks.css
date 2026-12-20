@@ -26,3 +26,5 @@
 [data-project="dingdongbeep"] :is(.chime span, .score a):nth-child(3n) {
   color: var(--third);
 }
+[data-project="eye-and-tiger"] { --ink:#874512; --reverse-ink:#ffcc80; }
+[data-project="house-against-house"] { --ink:#993526; --reverse-ink:#f5ebd5; }
