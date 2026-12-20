@@ -78,7 +78,7 @@ const years = [
     <small class="rail">02 / Archive note</small>
     <div class="essay-grid">
       {essay.map((item) => item.type === 'text' ? (
-        <p class={item.placement} lang={item.language}>{item.body}</p>
+        <p class={item.placement} lang={item.language}>{item.placement === 'close-zh' ? <>{item.body.replace('余音、余香。', '')}<span class="echo-phrase">余音、余香。</span></> : item.body}</p>
       ) : item.record && (
         <figure class:list={['essay-photo', item.placement]}>
           <a href={base + projectPath(item.record.data.project)} aria-label={projectById.get(item.record.data.project)?.data.title + ': ' + item.record.data.alt}>
@@ -280,7 +280,8 @@ const years = [
   .full-essay .mid-en { grid-column: 1 / 5; }
   .full-essay .photo-three { grid-column: 6 / 9; width: 100%; }
   .full-essay .photo-six { grid-column: 9 / 13; width: 83%; justify-self: end; align-self: end; }
-  .five-images .close-zh { grid-column: 9 / 13; align-self: end; }
+  .five-images .close-zh { grid-column: 9 / 13; align-self: end; text-wrap: balance; }
+  .echo-phrase { white-space: nowrap; }
   .five-images .close-en { grid-column: 7 / 12; }
   .essay-photo { min-width: 0; margin: 0; }
   .essay-photo a, .essay-photo picture, .essay-photo img {
