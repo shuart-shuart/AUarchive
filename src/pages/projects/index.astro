@@ -104,7 +104,7 @@ const years = [
       </div>
     ))}
     <div class="essay-foot">
-      {foot.map((t, i) => (
+      {foot.map((t) => (
         <p lang={t.lang}>{t.lang === 'zh-Hans' && t.body.includes('余音、余香。') ? <>{t.body.replace('余音、余香。', '')}<span class="echo-phrase">余音、余香。</span></> : t.body}</p>
       ))}
     </div>
