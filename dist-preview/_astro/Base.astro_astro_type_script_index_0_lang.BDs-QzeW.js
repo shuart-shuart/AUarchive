@@ -1,0 +1,1 @@
+const o=document.querySelectorAll(".identity, .hero, .paths, .halo, .edge, .echo, .xcover, .field, .front3, .studio, .photo-placeholder, .au-marker, .au-logo");if("IntersectionObserver"in window&&o.length){const r=new IntersectionObserver(e=>{for(const t of e)t.target.toggleAttribute("data-still",!t.isIntersecting)},{rootMargin:"120px"});o.forEach(e=>r.observe(e))}
