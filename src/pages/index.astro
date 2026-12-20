@@ -1,36 +1,7 @@
 ---
 import Editorial from '../layouts/Editorial.astro';
-import Readings from '../components/Readings.astro';
-import Characters from '../components/Characters.astro';
-import RecordRow from '../components/RecordRow.astro';
-import PhotoCard from '../components/PhotoCard.astro';
-import { getCollection } from 'astro:content';
-import { getPublicProjects } from '../lib/records';
 import Signature from '../components/Signature.astro';
 const base = import.meta.env.BASE_URL;
-const projects = (await getPublicProjects()).sort(
-  (a, b) =>
-    b.data.yearStart - a.data.yearStart ||
-    a.data.title.localeCompare(b.data.title),
-);
-const order = [
-  'on-paper',
-  'artists-proof',
-  'eye-and-tiger',
-  'forest-institute',
-];
-const picks = order.flatMap((id) =>
-  projects.filter((p) => p.id === id && p.data.featured),
-);
-// Only photographs that are approved and rights-cleared; the lowest-numbered one per project.
-const photos = await getCollection(
-  'documentation',
-  ({ data }) => data.approved && data.rights === 'cleared',
-);
-const photoFor = (id: string) =>
-  photos.filter((r) => r.data.project === id).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))[0];
-const withPhoto = picks.filter((p) => photoFor(p.id));
-const withoutPhoto = picks.filter((p) => !photoFor(p.id));
 ---
 
 <Editorial page="index" title="another unit / 拙研坊">
@@ -66,68 +37,12 @@ const withoutPhoto = picks.filter((p) => !photoFor(p.id));
       create projects that are thoughtful, ambitious and publicly meaningful.
     </p>
   </section>
-  <section class="practice" id="practice">
+  <section class="practice-line">
     <small class="rail">02 / Practice</small>
-    <h2 class="step">
-      The work
-      <br />
-      <span>we do</span>
-      <br />
-      <em>together.</em>
-    </h2>
-    <div class="duo">
-      <Characters />
-      <div>
-        <div class="action">
-          <h3>Convene</h3>
-          <p>Bring people, ideas and resources together.</p>
-        </div>
-        <div class="action">
-          <h3>Translate</h3>
-          <p>
-            Work across languages, contexts and ways of working, without losing
-            the nuance.
-          </p>
-        </div>
-        <div class="action">
-          <h3>Steward</h3>
-          <p>
-            Initiate, commission and carry artistic ideas into the world, caring
-            for the conditions that sustain them.
-          </p>
-        </div>
-      </div>
-    </div>
-    <details class="ethos">
-      <summary>Three readings of a name.</summary>
-      <Readings />
-    </details>
-  </section>
-  <section class="selection">
-    <small class="rail">03 / Selected work</small>
-    <div class="picks">
-      {withPhoto.map((project, i) => (
-        <PhotoCard record={photoFor(project.id)} project={project} eager={i === 0} />
-      ))}
-    </div>
-    {withoutPhoto.map((project) => (
-      <RecordRow project={project} />
-    ))}
-    <a class="next" href={base + 'projects/'}>
-      Projects / Archive →
-    </a>
-  </section>
-  <section class="closing">
-    <div class="echo" role="img" lang="zh-Hans" aria-label="余音余香">
-      <span aria-hidden="true">余</span>
-      <span aria-hidden="true">音</span>
-      <span aria-hidden="true">余</span>
-      <span aria-hidden="true">香</span>
-    </div>
-    <a href={base + 'work-together/'}>
-      Say hi.{' '}
+    <a href={base + 'about/#practice'}>
+      Convene / Translate / Steward{' '}
       <span class="arrow" aria-hidden="true">
-        ↗
+        →
       </span>
     </a>
   </section>
