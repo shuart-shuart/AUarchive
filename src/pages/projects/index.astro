@@ -25,9 +25,11 @@ const statement = [
   'This site is an ongoing effort to keep these project histories accessible, and to acknowledge the many hands involved in their making.',
 ];
 const essay = [
+  { type: 'text', placement: 'open-en', language: 'en', body: statement[0] },
   { type: 'photo', placement: 'photo-one', record: gallery[0] },
   { type: 'photo', placement: 'photo-four', record: gallery[3] },
   { type: 'photo', placement: 'photo-two', record: gallery[1] },
+  { type: 'text', placement: 'open-zh', language: 'zh-Hans', body: prose[0] },
   { type: 'photo', placement: 'photo-five', record: gallery[4] },
   { type: 'text', placement: 'mid-en', language: 'en', body: statement[1] },
   { type: 'photo', placement: 'photo-three', record: gallery[2] },
@@ -70,11 +72,36 @@ const years = [
         </span>
       ))}
     </h1>
+    <a class="skip-index" href="#index">Skip to full index ↓</a>
   </section>
-  <section class="archive-blurb" aria-label="About this archive">
+  <section class:list={['archive-essay', { 'has-images': gallery.length > 0, 'four-images': gallery.length === 4, 'five-images': gallery.length === 5, 'full-essay': gallery.length >= 5 }]} aria-label="Archive statement and photographs">
     <small class="rail">02 / Archive note</small>
-    <p lang="en">{statement[0]}</p>
-    <p lang="zh-Hans">{prose[0]}</p>
+    <div class="essay-grid">
+      {essay.map((item) => item.type === 'text' ? (
+        <p class={item.placement} lang={item.language}>{item.placement === 'close-zh' ? <>{item.body.replace('余音、余香。', '')}<span class="echo-phrase">余音、余香。</span></> : item.body}</p>
+      ) : item.record && (
+        <figure class:list={['essay-photo', item.placement]}>
+          <a href={base + projectPath(item.record.data.project)} aria-label={projectById.get(item.record.data.project)?.data.title + ': ' + item.record.data.alt}>
+            <picture>
+              {(['avif', 'webp'] as const).map((format) => {
+                const variants = item.record.data.derivatives.filter((variant) => variant.format === format);
+                return variants.length > 0 && (
+                  <source type={'image/' + format} srcset={variants.map((variant) => base + variant.src.replace(/^\/+/, '') + ' ' + variant.width + 'w').join(', ')}
+                    sizes="(max-width: 700px) 68vw, (max-width: 1200px) 35vw, 480px" />
+                );
+              })}
+              <img src={base + item.record.data.image.replace(/^\/+/, '')} alt={item.record.data.alt}
+                width={item.record.data.width} height={item.record.data.height}
+                loading={item.placement === 'photo-one' ? 'eager' : 'lazy'} decoding="async" />
+            </picture>
+          </a>
+          <figcaption>
+            <span>{projectById.get(item.record.data.project)?.data.title} · {item.record.data.caption}</span>
+            <span class="photo-credit">{item.record.data.credit}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   </section>
   <section id="index">
     <small class="rail">03 / Index</small>
@@ -117,35 +144,6 @@ const years = [
     {projects.map((project) => (
       <RecordRow project={project} />
     ))}
-  </section>
-  <section class:list={['archive-essay', { 'has-images': gallery.length > 0, 'four-images': gallery.length === 4, 'five-images': gallery.length === 5, 'full-essay': gallery.length >= 5 }]} aria-label="Archive statement and photographs">
-    <small class="rail">04 / From the archive</small>
-    <div class="essay-grid">
-      {essay.map((item) => item.type === 'text' ? (
-        <p class={item.placement} lang={item.language}>{item.placement === 'close-zh' ? <>{item.body.replace('余音、余香。', '')}<span class="echo-phrase">余音、余香。</span></> : item.body}</p>
-      ) : item.record && (
-        <figure class:list={['essay-photo', item.placement]}>
-          <a href={base + projectPath(item.record.data.project)} aria-label={projectById.get(item.record.data.project)?.data.title + ': ' + item.record.data.alt}>
-            <picture>
-              {(['avif', 'webp'] as const).map((format) => {
-                const variants = item.record.data.derivatives.filter((variant) => variant.format === format);
-                return variants.length > 0 && (
-                  <source type={'image/' + format} srcset={variants.map((variant) => base + variant.src.replace(/^\/+/, '') + ' ' + variant.width + 'w').join(', ')}
-                    sizes="(max-width: 700px) 68vw, (max-width: 1200px) 35vw, 480px" />
-                );
-              })}
-              <img src={base + item.record.data.image.replace(/^\/+/, '')} alt={item.record.data.alt}
-                width={item.record.data.width} height={item.record.data.height}
-                loading={item.placement === 'photo-one' ? 'eager' : 'lazy'} decoding="async" />
-            </picture>
-          </a>
-          <figcaption>
-            <span>{projectById.get(item.record.data.project)?.data.title} · {item.record.data.caption}</span>
-            <span class="photo-credit">{item.record.data.credit}</span>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
   </section>
 </Editorial>
 
@@ -307,6 +305,26 @@ const years = [
   .archive-essay:not(.has-images) .open-zh,
   .archive-essay:not(.has-images) .close-zh { grid-column: 7 / 13; }
   .archive-essay:not(.has-images) .close-en { grid-column: 1 / 9; }
+  /* With five or more photographs the note is set in three even columns, so it reads as one tidy sheet
+     (same text, same photographs, same order) and the project index starts sooner. */
+  @media (min-width: 701px) {
+    .archive-essay.full-essay .essay-grid {
+      display: block;
+      column-count: 3;
+      column-gap: clamp(24px, 3vw, 48px);
+    }
+    .archive-essay.full-essay .essay-grid > * {
+      break-inside: avoid;
+      width: 100%;
+      margin: 0 0 clamp(26px, 3vw, 44px);
+    }
+    .archive-essay.full-essay .essay-grid > .essay-photo { margin-bottom: clamp(30px, 3.4vw, 50px); }
+    .archive-essay.full-essay .essay-grid p { max-width: none; }
+    .archive-essay.full-essay .essay-grid > .photo-two,
+    .archive-essay.full-essay .essay-grid > .photo-three { break-before: column; }
+    .archive-essay.full-essay .essay-grid > .photo-two { padding-top: clamp(32px, 4.6vw, 68px); }
+    .archive-essay.full-essay .essay-grid > .photo-three { padding-top: clamp(10px, 1.5vw, 22px); }
+  }
   @media (max-width: 700px) {
     .archive-heading { margin: 2.6em 0 1.4em; }
     .archive-heading .rail, .archive-essay .rail { margin-bottom: 1em; }
@@ -333,28 +351,5 @@ const years = [
     .archive-essay .essay-grid .essay-photo { width: 74%; margin: 0; justify-self: start; }
     .archive-essay .essay-grid :is(.photo-one,.photo-three,.photo-five) { justify-self: end; }
     .archive-essay .essay-grid :is(.photo-three,.photo-four,.photo-six) { width: 58%; }
-  }
-
-  .archive-blurb {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 6%;
-    align-items: start;
-  }
-  .archive-blurb p {
-    font-size: clamp(20px, 1.9vw, 30px);
-    line-height: 1.4;
-    max-width: 30ch;
-  }
-  .archive-blurb p[lang='zh-Hans'] {
-    line-height: 1.7;
-  }
-  @media (max-width: 700px) {
-    .archive-blurb {
-      display: block;
-    }
-    .archive-blurb p + p {
-      margin-top: 1em;
-    }
   }
 </style>
