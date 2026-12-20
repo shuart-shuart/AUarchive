@@ -1775,18 +1775,50 @@ main a {
   }
 }
 
-/* Homepage hero: sized to the screen so the first statement shows without scrolling. */
+/* Homepage hero: it fills the first screen. As you scroll it recedes (smaller, then gone) toward the
+   small wordmark already in the header. Without scroll-driven animation support it simply scrolls away. */
 @media (min-width: 701px) {
   .hero {
-    margin-bottom: clamp(28px, 3vw, 52px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100svh - 11rem);
+    margin-bottom: clamp(36px, 4vw, 68px);
+  }
+  .hero .mark {
+    margin: auto 0;
+    max-width: max(560px, calc((100svh - 14rem) * 1.9));
   }
   .hero + .intro {
     margin-top: clamp(36px, 4.4vw, 76px);
   }
-  .hero .mark {
-    max-width: max(560px, calc((100svh - 360px) * 1.9));
-  }
   .practice .step {
     font-size: clamp(48px, 6.8vw, 112px);
+  }
+}
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero .mark {
+      transform-origin: 50% 0;
+      animation: hero-recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80svh;
+    }
+    .hero .key {
+      animation: hero-recede-key linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 28svh;
+    }
+  }
+}
+@keyframes hero-recede {
+  to {
+    transform: scale(0.58) translateY(-4%);
+    opacity: 0;
+  }
+}
+@keyframes hero-recede-key {
+  to {
+    opacity: 0;
   }
 }
