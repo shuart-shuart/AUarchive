@@ -72,39 +72,10 @@ const years = [
         </span>
       ))}
     </h1>
-    <a class="skip-index" href="#index">Skip to full index ↓</a>
-  </section>
-  <section class:list={['archive-essay', { 'has-images': gallery.length > 0, 'four-images': gallery.length === 4, 'five-images': gallery.length === 5, 'full-essay': gallery.length >= 5 }]} aria-label="Archive statement and photographs">
-    <small class="rail">02 / Archive note</small>
-    <div class="essay-grid">
-      {essay.map((item) => item.type === 'text' ? (
-        <p class={item.placement} lang={item.language}>{item.placement === 'close-zh' ? <>{item.body.replace('余音、余香。', '')}<span class="echo-phrase">余音、余香。</span></> : item.body}</p>
-      ) : item.record && (
-        <figure class:list={['essay-photo', item.placement]}>
-          <a href={base + projectPath(item.record.data.project)} aria-label={projectById.get(item.record.data.project)?.data.title + ': ' + item.record.data.alt}>
-            <picture>
-              {(['avif', 'webp'] as const).map((format) => {
-                const variants = item.record.data.derivatives.filter((variant) => variant.format === format);
-                return variants.length > 0 && (
-                  <source type={'image/' + format} srcset={variants.map((variant) => base + variant.src.replace(/^\/+/, '') + ' ' + variant.width + 'w').join(', ')}
-                    sizes="(max-width: 700px) 68vw, (max-width: 1200px) 35vw, 480px" />
-                );
-              })}
-              <img src={base + item.record.data.image.replace(/^\/+/, '')} alt={item.record.data.alt}
-                width={item.record.data.width} height={item.record.data.height}
-                loading={item.placement === 'photo-one' ? 'eager' : 'lazy'} decoding="async" />
-            </picture>
-          </a>
-          <figcaption>
-            <span>{projectById.get(item.record.data.project)?.data.title} · {item.record.data.caption}</span>
-            <span class="photo-credit">{item.record.data.credit}</span>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
+    <a class="skip-index" href="#archive-note">About this archive ↓</a>
   </section>
   <section id="index">
-    <small class="rail">03 / Index</small>
+    <small class="rail">02 / Index</small>
     <h2>Projects</h2>
     <form id="find">
       <label>
@@ -144,6 +115,35 @@ const years = [
     {projects.map((project) => (
       <RecordRow project={project} />
     ))}
+  </section>
+  <section id="archive-note" class:list={['archive-essay', { 'has-images': gallery.length > 0, 'four-images': gallery.length === 4, 'five-images': gallery.length === 5, 'full-essay': gallery.length >= 5 }]} aria-label="Archive statement and photographs">
+    <small class="rail">03 / Archive note</small>
+    <div class="essay-grid">
+      {essay.map((item) => item.type === 'text' ? (
+        <p class={item.placement} lang={item.language}>{item.placement === 'close-zh' ? <>{item.body.replace('余音、余香。', '')}<span class="echo-phrase">余音、余香。</span></> : item.body}</p>
+      ) : item.record && (
+        <figure class:list={['essay-photo', item.placement]}>
+          <a href={base + projectPath(item.record.data.project)} aria-label={projectById.get(item.record.data.project)?.data.title + ': ' + item.record.data.alt}>
+            <picture>
+              {(['avif', 'webp'] as const).map((format) => {
+                const variants = item.record.data.derivatives.filter((variant) => variant.format === format);
+                return variants.length > 0 && (
+                  <source type={'image/' + format} srcset={variants.map((variant) => base + variant.src.replace(/^\/+/, '') + ' ' + variant.width + 'w').join(', ')}
+                    sizes="(max-width: 700px) 68vw, (max-width: 1200px) 35vw, 480px" />
+                );
+              })}
+              <img src={base + item.record.data.image.replace(/^\/+/, '')} alt={item.record.data.alt}
+                width={item.record.data.width} height={item.record.data.height}
+                loading={item.placement === 'photo-one' ? 'eager' : 'lazy'} decoding="async" />
+            </picture>
+          </a>
+          <figcaption>
+            <span>{projectById.get(item.record.data.project)?.data.title} · {item.record.data.caption}</span>
+            <span class="photo-credit">{item.record.data.credit}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   </section>
 </Editorial>
 

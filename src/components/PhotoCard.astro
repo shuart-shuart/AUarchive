@@ -1,0 +1,49 @@
+---
+// A cleared, approved photograph from the documentation collection, linked to its project.
+import type { CollectionEntry } from 'astro:content';
+import { projectPath } from '../lib/project-path';
+import { formatYears } from '../lib/records';
+interface Props {
+  record: CollectionEntry<'documentation'>;
+  project: CollectionEntry<'projects'>;
+  sizes?: string;
+  eager?: boolean;
+}
+const { record, project, sizes = '(max-width: 700px) 92vw, 54vw', eager = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const d = record.data;
+const p = project.data;
+---
+
+<figure class="pick">
+  <a class="pick-photo" href={base + projectPath(project.id)} aria-label={`${p.title}: ${d.alt}`}>
+    <picture>
+      {(['avif', 'webp'] as const).map((format) => {
+        const variants = d.derivatives.filter((v) => v.format === format);
+        return (
+          variants.length > 0 && (
+            <source
+              type={'image/' + format}
+              srcset={variants.map((v) => base + v.src.replace(/^\/+/, '') + ' ' + v.width + 'w').join(', ')}
+              sizes={sizes}
+            />
+          )
+        );
+      })}
+      <img
+        src={base + d.image.replace(/^\/+/, '')}
+        alt={d.alt}
+        width={d.width}
+        height={d.height}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </picture>
+  </a>
+  <figcaption>
+    <small>{formatYears(p.yearStart, p.yearEnd)} / {p.role}</small>
+    <h3><a href={base + projectPath(project.id)}>{p.title} ↗</a></h3>
+    <span class="pick-caption">{d.caption}</span>
+    <span class="pick-credit">{d.credit}</span>
+  </figcaption>
+</figure>
