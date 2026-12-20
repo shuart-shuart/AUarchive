@@ -25,11 +25,9 @@ const statement = [
   'This site is an ongoing effort to keep these project histories accessible, and to acknowledge the many hands involved in their making.',
 ];
 const essay = [
-  { type: 'text', placement: 'open-en', language: 'en', body: statement[0] },
   { type: 'photo', placement: 'photo-one', record: gallery[0] },
   { type: 'photo', placement: 'photo-four', record: gallery[3] },
   { type: 'photo', placement: 'photo-two', record: gallery[1] },
-  { type: 'text', placement: 'open-zh', language: 'zh-Hans', body: prose[0] },
   { type: 'photo', placement: 'photo-five', record: gallery[4] },
   { type: 'text', placement: 'mid-en', language: 'en', body: statement[1] },
   { type: 'photo', placement: 'photo-three', record: gallery[2] },
@@ -72,10 +70,14 @@ const years = [
         </span>
       ))}
     </h1>
-    <a class="skip-index" href="#archive-note">About this archive ↓</a>
+  </section>
+  <section class="archive-blurb" aria-label="About this archive">
+    <small class="rail">02 / Archive note</small>
+    <p lang="en">{statement[0]}</p>
+    <p lang="zh-Hans">{prose[0]}</p>
   </section>
   <section id="index">
-    <small class="rail">02 / Index</small>
+    <small class="rail">03 / Index</small>
     <h2>Projects</h2>
     <form id="find">
       <label>
@@ -116,8 +118,8 @@ const years = [
       <RecordRow project={project} />
     ))}
   </section>
-  <section id="archive-note" class:list={['archive-essay', { 'has-images': gallery.length > 0, 'four-images': gallery.length === 4, 'five-images': gallery.length === 5, 'full-essay': gallery.length >= 5 }]} aria-label="Archive statement and photographs">
-    <small class="rail">03 / Archive note</small>
+  <section class:list={['archive-essay', { 'has-images': gallery.length > 0, 'four-images': gallery.length === 4, 'five-images': gallery.length === 5, 'full-essay': gallery.length >= 5 }]} aria-label="Archive statement and photographs">
+    <small class="rail">04 / From the archive</small>
     <div class="essay-grid">
       {essay.map((item) => item.type === 'text' ? (
         <p class={item.placement} lang={item.language}>{item.placement === 'close-zh' ? <>{item.body.replace('余音、余香。', '')}<span class="echo-phrase">余音、余香。</span></> : item.body}</p>
@@ -331,5 +333,28 @@ const years = [
     .archive-essay .essay-grid .essay-photo { width: 74%; margin: 0; justify-self: start; }
     .archive-essay .essay-grid :is(.photo-one,.photo-three,.photo-five) { justify-self: end; }
     .archive-essay .essay-grid :is(.photo-three,.photo-four,.photo-six) { width: 58%; }
+  }
+
+  .archive-blurb {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 6%;
+    align-items: start;
+  }
+  .archive-blurb p {
+    font-size: clamp(20px, 1.9vw, 30px);
+    line-height: 1.4;
+    max-width: 30ch;
+  }
+  .archive-blurb p[lang='zh-Hans'] {
+    line-height: 1.7;
+  }
+  @media (max-width: 700px) {
+    .archive-blurb {
+      display: block;
+    }
+    .archive-blurb p + p {
+      margin-top: 1em;
+    }
   }
 </style>
