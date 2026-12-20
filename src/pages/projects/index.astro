@@ -2,7 +2,7 @@
 import { projectPath } from '../../lib/project-path';
 import Editorial from '../../layouts/Editorial.astro';
 import RecordRow from '../../components/RecordRow.astro';
-import FormStudy from '../../components/FormStudy.astro';
+import { getCollection } from 'astro:content';
 import { getPublicProjects, originLabel } from '../../lib/records';
 const base = import.meta.env.BASE_URL;
 const projects = (await getPublicProjects()).sort(
@@ -14,14 +14,26 @@ const prose = [
   '拙研坊是一个没有实体空间的实践个体，穿梭于不同的团体之间，以不同的身份和角色，观察并参与狮城的艺术与文化空间。',
   '这个档案企图收留一路走来的种种余音、余香。',
 ];
-const selected = ['on-paper', 'artists-proof', 'forest-institute'].flatMap(
-  (id) => projects.filter((p) => p.id === id),
-);
+const projectById = new Map(projects.map((project) => [project.id, project]));
+const gallery = (await getCollection('documentation', ({ data }) =>
+  data.approved && data.rights === 'cleared' && data.galleryOrder !== undefined && projectById.has(data.project),
+)).sort((a, b) => (a.data.galleryOrder ?? 0) - (b.data.galleryOrder ?? 0) || a.id.localeCompare(b.id)).slice(0, 3);
+
 const statement = [
   'another unit maintains a growing archive of projects, people and processes encountered through the practice and work of Shu.',
   'Situated in Singapore, another unit is a conduit for the relationships and circumstances through which creative and cultural work takes shape.',
   'This site is an ongoing effort to keep these project histories accessible, and to acknowledge the many hands involved in their making.',
 ];
+const essay = [
+  { type: 'text', placement: 'open-en', language: 'en', body: statement[0] },
+  { type: 'photo', placement: 'photo-one', record: gallery[0] },
+  { type: 'photo', placement: 'photo-two', record: gallery[1] },
+  { type: 'text', placement: 'open-zh', language: 'zh-Hans', body: prose[0] },
+  { type: 'text', placement: 'mid-en', language: 'en', body: statement[1] },
+  { type: 'photo', placement: 'photo-three', record: gallery[2] },
+  { type: 'text', placement: 'close-zh', language: 'zh-Hans', body: prose[1] },
+  { type: 'text', placement: 'close-en', language: 'en', body: statement[2] },
+] as const;
 const origins = [...new Set(projects.map((p) => p.data.origin))];
 const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
 const years = [
@@ -37,40 +49,43 @@ const years = [
 ---
 
 <Editorial page="projects" title="Projects / Archive">
-  <section class="archhead">
-    <small class="rail">01 / Selected work</small>
-    <h1 class="display">
-      Projects <span>/ Archive</span>
+  <section class="archive-heading">
+    <small class="rail">01 / Archive</small>
+    <h1 class="bilingual-heading">
+      <span class="heading-projects">Projects</span>
+      <span class="heading-archive">/ Archive</span>
+      <span class="heading-han heading-yuyin" lang="zh-Hans">余音</span>
+      <span class="heading-han heading-yuxiang" lang="zh-Hans">余香</span>
     </h1>
-    <a href="#index">Skip to full index ↓</a>
-    <div>
-      {selected.map((project, i) => (
-        <div class="entry">
-          <FormStudy index={i} />
-          <h2>
-            <a href={base + projectPath(project.id)}>
-              {project.data.title} ↗
-            </a>
-          </h2>
-          <p>{statement[i]}</p>
-        </div>
-      ))}
-    </div>
-    <details class="linear" open={selected.length < 3}>
-      <summary>Read the archive statement</summary>
-      <p>{statement.join(' ')}</p>
-    </details>
+    <a class="skip-index" href="#index">Skip to full index ↓</a>
   </section>
-  <section class="linger">
+  <section class:list={['archive-essay', { 'has-images': gallery.length > 0 }]} aria-label="Archive statement and photographs">
     <small class="rail">02 / Archive note</small>
-    <div class="archive-prose" lang="zh-Hans">
-      {prose.map((paragraph) => <p>{paragraph}</p>)}
-    </div>
-    <div class="echo" role="img" lang="zh-Hans" aria-label="余音余香">
-      <span aria-hidden="true">余</span>
-      <span aria-hidden="true">音</span>
-      <span aria-hidden="true">余</span>
-      <span aria-hidden="true">香</span>
+    <div class="essay-grid">
+      {essay.map((item) => item.type === 'text' ? (
+        <p class={item.placement} lang={item.language}>{item.body}</p>
+      ) : item.record && (
+        <figure class:list={['essay-photo', item.placement]}>
+          <a href={base + projectPath(item.record.data.project)} aria-label={projectById.get(item.record.data.project)?.data.title + ': ' + item.record.data.alt}>
+            <picture>
+              {(['avif', 'webp'] as const).map((format) => {
+                const variants = item.record.data.derivatives.filter((variant) => variant.format === format);
+                return variants.length > 0 && (
+                  <source type={'image/' + format} srcset={variants.map((variant) => base + variant.src.replace(/^\/+/, '') + ' ' + variant.width + 'w').join(', ')}
+                    sizes="(max-width: 700px) 86vw, (max-width: 1200px) 51vw, 760px" />
+                );
+              })}
+              <img src={base + item.record.data.image.replace(/^\/+/, '')} alt={item.record.data.alt}
+                width={item.record.data.width} height={item.record.data.height}
+                loading={item.placement === 'photo-one' ? 'eager' : 'lazy'} decoding="async" />
+            </picture>
+          </a>
+          <figcaption>
+            <span>{projectById.get(item.record.data.project)?.data.title} · {item.record.data.caption}</span>
+            <span class="photo-credit">{item.record.data.credit}</span>
+          </figcaption>
+        </figure>
+      ))}
     </div>
   </section>
   <section id="index">
@@ -118,9 +133,119 @@ const years = [
 </Editorial>
 
 <style>
-  .archive-prose {
+  .archive-heading {
+    margin: clamp(40px, 5.5vw, 90px) 0 clamp(22px, 3vw, 48px);
+  }
+  .bilingual-heading {
     display: grid;
-    gap: 1.2em;
-    max-width: 34em;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.36fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(8px, 2vw, 32px);
+    align-items: center;
+    font-size: clamp(54px, 8.6vw, 136px);
+    line-height: 0.99;
+    text-wrap: initial;
+    letter-spacing: -0.065em;
+    padding-right: 5%;
+  }
+  .heading-projects { grid-area: 1 / 1; }
+  .heading-archive { grid-area: 2 / 1; margin-left: 14%; }
+  .heading-han {
+    position: relative;
+    isolation: isolate;
+    font: 900 0.78em/1 'Noto Sans SC', sans-serif;
+    letter-spacing: -0.08em;
+    white-space: nowrap;
+  }
+  .heading-yuyin { grid-area: 1 / 2; justify-self: end; }
+  .heading-yuxiang { grid-area: 2 / 2; justify-self: start; }
+  .heading-yuxiang::before {
+    content: '';
+    position: absolute;
+    inset: -20% -12% -20% 12%;
+    background: var(--echo-grain) center/contain no-repeat;
+    opacity: 0.32;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .skip-index {
+    display: inline-block;
+    font: 400 clamp(12px, 0.92vw, 15px)/1.5 'DM Mono', monospace;
+    margin-top: clamp(20px, 3vw, 40px);
+  }
+  .archive-essay {
+    margin-top: clamp(20px, 3.5vw, 48px);
+    margin-bottom: clamp(64px, 7vw, 110px);
+  }
+  .essay-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(22px, 3vw, 50px) clamp(10px, 2vw, 30px);
+  }
+  .essay-grid p {
+    max-width: 38ch;
+    font-size: clamp(17px, 1.5vw, 24px);
+    line-height: 1.52;
+  }
+  .essay-grid p[lang="zh-Hans"] {
+    font-family: 'Noto Sans SC', sans-serif;
+    line-height: 1.9;
+    max-width: 24em;
+  }
+  .open-en { grid-column: 1 / 5; }
+  .photo-one { grid-column: 6 / 13; }
+  .photo-two { grid-column: 1 / 8; }
+  .open-zh { grid-column: 9 / 13; }
+  .mid-en { grid-column: 2 / 6; }
+  .photo-three { grid-column: 7 / 12; }
+  .close-zh { grid-column: 2 / 6; }
+  .close-en { grid-column: 7 / 12; }
+  .essay-photo { min-width: 0; margin: 0; }
+  .essay-photo a, .essay-photo picture, .essay-photo img {
+    display: block;
+    width: 100%;
+  }
+  .essay-photo img {
+    height: auto;
+  }
+  .essay-photo figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25em 1.2em;
+    margin-top: 0.65em;
+    text-transform: none;
+    font-size: clamp(11px, 0.85vw, 13px);
+    line-height: 1.45;
+  }
+  .photo-credit { color: #55534d; }
+  .archive-essay:not(.has-images) .open-en,
+  .archive-essay:not(.has-images) .mid-en { grid-column: 1 / 6; }
+  .archive-essay:not(.has-images) .open-zh,
+  .archive-essay:not(.has-images) .close-zh { grid-column: 7 / 13; }
+  .archive-essay:not(.has-images) .close-en { grid-column: 1 / 9; }
+  @media (max-width: 700px) {
+    .archive-heading { margin: 2.6em 0 1.4em; }
+    .archive-heading .rail, .archive-essay .rail { margin-bottom: 1em; }
+    .bilingual-heading {
+      font-size: clamp(34px, 11vw, 72px);
+      column-gap: 4%;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.36fr);
+      padding-right: 0;
+    }
+    .heading-archive { margin-left: 5%; }
+    .heading-han { font-size: 0.74em; }
+    .archive-essay { margin: 2em 0 3.5em; }
+    .essay-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.4em;
+    }
+    .essay-grid > *,
+    .archive-essay:not(.has-images) .essay-grid > * { grid-column: 1 / -1; }
+    .essay-grid p { max-width: 100%; font-size: 17px; }
+    .essay-grid p[lang="zh-Hans"] { margin-left: 9%; }
+    .photo-one, .photo-three { width: 88%; justify-self: end; }
+    .photo-two { width: 96%; }
   }
 </style>
