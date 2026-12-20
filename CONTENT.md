@@ -34,7 +34,8 @@ Working drafts, not publication approvals.
 - **Credits:** names under `collaborators` and `partners` are hidden everywhere on the public site until a project has `creditsVerified: true`. Set it only after the credits are checked against source records and with the people and organisations named. In `npm run dev` unverified names show, labelled as editing view. Names written into a project's body text are not hidden by this setting.
 - **Origin:** a published project must say `origin: studio` or `origin: prior-experience`. The site labels every project with it.
 - **Markers:** a relation (Convene, Translate, Steward) is drawn only when `verbs` has a confirmed verb. With no verb, the square and circle stand apart with a gap, and the key on the Projects page says that means "not yet assigned".
-- **About:** the "Who runs the studio" block is a placeholder shown in preview only. Name and first-person wording come from the founder; do not publish until written.
+- **About:** the founder has supplied and cleared her English profile, Chinese name, personal website and self-portrait for the public About page. The square WebP is credited to Hong Shu-ying; monochrome presentation is CSS-only. The supplied WebP has no EXIF/XMP location metadata.
+- **Projects / Archive:** the founder has approved publication of the smoothed Chinese archive statement, alongside the existing English statement. The Chinese text is independent editorial copy, not a translation.
 
 ## Checks
 - `npm run verify` runs type check, marker tests, content check, build and link check.

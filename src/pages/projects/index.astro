@@ -4,14 +4,16 @@ import Editorial from '../../layouts/Editorial.astro';
 import RecordRow from '../../components/RecordRow.astro';
 import FormStudy from '../../components/FormStudy.astro';
 import { getPublicProjects, originLabel } from '../../lib/records';
-import { reading } from '../../lib/reading';
 const base = import.meta.env.BASE_URL;
 const projects = (await getPublicProjects()).sort(
   (a, b) =>
     b.data.yearStart - a.data.yearStart ||
     a.data.title.localeCompare(b.data.title),
 );
-const prose = reading()?.prose;
+const prose = [
+  '拙研坊是一个没有实体空间的实践个体，穿梭于不同的团体之间，以不同的身份和角色，观察并参与狮城的艺术与文化空间。',
+  '这个档案企图收留一路走来的种种余音、余香。',
+];
 const selected = ['on-paper', 'artists-proof', 'forest-institute'].flatMap(
   (id) => projects.filter((p) => p.id === id),
 );
@@ -60,19 +62,10 @@ const years = [
     </details>
   </section>
   <section class="linger">
-    {prose && (
-      <>
-        <small class="rail">02 / Shu · working draft</small>
-        <p lang="zh-Hans">
-          {prose.map((line) => (
-            <>
-              {line}
-              <br />
-            </>
-          ))}
-        </p>
-      </>
-    )}
+    <small class="rail">02 / Archive note</small>
+    <div class="archive-prose" lang="zh-Hans">
+      {prose.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
     <div class="echo" role="img" lang="zh-Hans" aria-label="余音余香">
       <span aria-hidden="true">余</span>
       <span aria-hidden="true">音</span>
@@ -123,3 +116,11 @@ const years = [
     ))}
   </section>
 </Editorial>
+
+<style>
+  .archive-prose {
+    display: grid;
+    gap: 1.2em;
+    max-width: 34em;
+  }
+</style>
