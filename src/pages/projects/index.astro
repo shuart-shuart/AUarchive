@@ -24,19 +24,18 @@ const statement = [
   'Situated in Singapore, another unit is a conduit for the relationships and circumstances through which creative and cultural work takes shape.',
   'This site is an ongoing effort to keep these project histories accessible, and to acknowledge the many hands involved in their making.',
 ];
-const essay = [
-  { type: 'text', placement: 'open-en', language: 'en', body: statement[0] },
-  { type: 'photo', placement: 'photo-one', record: gallery[0] },
-  { type: 'photo', placement: 'photo-four', record: gallery[3] },
-  { type: 'photo', placement: 'photo-two', record: gallery[1] },
-  { type: 'text', placement: 'open-zh', language: 'zh-Hans', body: prose[0] },
-  { type: 'photo', placement: 'photo-five', record: gallery[4] },
-  { type: 'text', placement: 'mid-en', language: 'en', body: statement[1] },
-  { type: 'photo', placement: 'photo-three', record: gallery[2] },
-  { type: 'photo', placement: 'photo-six', record: gallery[5] },
-  { type: 'text', placement: 'close-zh', language: 'zh-Hans', body: prose[1] },
-  { type: 'text', placement: 'close-en', language: 'en', body: statement[2] },
-] as const;
+// The note's text keeps its order: two blocks before the photographs, three after.
+const lede = [
+  { lang: 'en', body: statement[0] },
+  { lang: 'zh-Hans', body: prose[0] },
+];
+const foot = [
+  { lang: 'en', body: statement[1] },
+  { lang: 'zh-Hans', body: prose[1] },
+  { lang: 'en', body: statement[2] },
+];
+// Photographs in gallery order, in rows of three, each row set to one height.
+const rows = Array.from({ length: Math.ceil(gallery.length / 3) }, (_, i) => gallery.slice(i * 3, i * 3 + 3));
 const origins = [...new Set(projects.map((p) => p.data.origin))];
 const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
 const years = [
@@ -74,32 +73,39 @@ const years = [
     </h1>
     <a class="skip-index" href="#index">Skip to full index ↓</a>
   </section>
-  <section class:list={['archive-essay', { 'has-images': gallery.length > 0, 'four-images': gallery.length === 4, 'five-images': gallery.length === 5, 'full-essay': gallery.length >= 5 }]} aria-label="Archive statement and photographs">
+  <section class="archive-essay" aria-label="Archive statement and photographs">
     <small class="rail">02 / Archive note</small>
-    <div class="essay-grid">
-      {essay.map((item) => item.type === 'text' ? (
-        <p class={item.placement} lang={item.language}>{item.placement === 'close-zh' ? <>{item.body.replace('余音、余香。', '')}<span class="echo-phrase">余音、余香。</span></> : item.body}</p>
-      ) : item.record && (
-        <figure class:list={['essay-photo', item.placement]}>
-          <a href={base + projectPath(item.record.data.project)} aria-label={projectById.get(item.record.data.project)?.data.title + ': ' + item.record.data.alt}>
-            <picture>
-              {(['avif', 'webp'] as const).map((format) => {
-                const variants = item.record.data.derivatives.filter((variant) => variant.format === format);
-                return variants.length > 0 && (
-                  <source type={'image/' + format} srcset={variants.map((variant) => base + variant.src.replace(/^\/+/, '') + ' ' + variant.width + 'w').join(', ')}
-                    sizes="(max-width: 700px) 68vw, (max-width: 1200px) 35vw, 480px" />
-                );
-              })}
-              <img src={base + item.record.data.image.replace(/^\/+/, '')} alt={item.record.data.alt}
-                width={item.record.data.width} height={item.record.data.height}
-                loading={item.placement === 'photo-one' ? 'eager' : 'lazy'} decoding="async" />
-            </picture>
-          </a>
-          <figcaption>
-            <span>{projectById.get(item.record.data.project)?.data.title} · {item.record.data.caption}</span>
-            <span class="photo-credit">{item.record.data.credit}</span>
-          </figcaption>
-        </figure>
+    <div class="essay-lede">
+      {lede.map((t) => <p lang={t.lang}>{t.body}</p>)}
+    </div>
+    {rows.map((row) => (
+      <div class="essay-row">
+        {row.map((record) => (
+          <figure class:list={['essay-photo', { portrait: record.data.height > record.data.width }]} style={`--ar:${(record.data.width / record.data.height).toFixed(3)}`}>
+            <a href={base + projectPath(record.data.project)} aria-label={projectById.get(record.data.project)?.data.title + ': ' + record.data.alt}>
+              <picture>
+                {(['avif', 'webp'] as const).map((format) => {
+                  const variants = record.data.derivatives.filter((variant) => variant.format === format);
+                  return variants.length > 0 && (
+                    <source type={'image/' + format} srcset={variants.map((variant) => base + variant.src.replace(/^\/+/, '') + ' ' + variant.width + 'w').join(', ')}
+                      sizes="(max-width: 700px) 74vw, (max-width: 1200px) 34vw, 440px" />
+                  );
+                })}
+                <img src={base + record.data.image.replace(/^\/+/, '')} alt={record.data.alt}
+                  width={record.data.width} height={record.data.height} loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <figcaption>
+              <span>{projectById.get(record.data.project)?.data.title} · {record.data.caption}</span>
+              <span class="photo-credit">{record.data.credit}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    ))}
+    <div class="essay-foot">
+      {foot.map((t) => (
+        <p lang={t.lang}>{t.lang === 'zh-Hans' && t.body.includes('余音、余香。') ? <>{t.body.replace('余音、余香。', '')}<span class="echo-phrase">余音、余香。</span></> : t.body}</p>
       ))}
     </div>
   </section>
@@ -245,45 +251,35 @@ const years = [
     margin-top: clamp(20px, 2.4vw, 36px);
     margin-bottom: clamp(54px, 5.7vw, 84px);
   }
-  .essay-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: center;
-    gap: clamp(20px, 2.4vw, 35px) clamp(10px, 1.4vw, 22px);
-  }
-  .essay-grid p {
-    max-width: 38ch;
+  .archive-essay p {
+    max-width: 36ch;
     font-size: clamp(16px, 1.35vw, 21px);
     line-height: 1.55;
   }
-  .essay-grid p[lang="zh-Hans"] {
+  .archive-essay p[lang='zh-Hans'] {
     font-family: 'Noto Sans SC', sans-serif;
     line-height: 1.9;
     max-width: 24em;
   }
-  .open-en { grid-column: 1 / 5; }
-  .photo-one { grid-column: 7 / 11; }
-  .photo-four { grid-column: 2 / 5; }
-  .photo-two { grid-column: 2 / 7; }
-  .open-zh { grid-column: 8 / 13; }
-  .photo-five { grid-column: 1 / 4; }
-  .mid-en { grid-column: 2 / 6; }
-  .photo-three { grid-column: 8 / 11; width: 90%; }
-  .photo-six { grid-column: 10 / 13; }
-  .close-zh { grid-column: 2 / 7; }
-  .close-en { grid-column: 7 / 12; }
-  .four-images .photo-one, .full-essay .photo-one { grid-column: 6 / 10; }
-  .four-images .photo-four, .full-essay .photo-four { grid-column: 10 / 13; align-self: end; margin-bottom: -5%; }
-  .full-essay .photo-two { grid-column: 1 / 5; }
-  .full-essay .open-zh { grid-column: 5 / 9; }
-  .full-essay .photo-five { grid-column: 9 / 13; width: 90%; justify-self: end; }
-  .full-essay .mid-en { grid-column: 1 / 5; }
-  .full-essay .photo-three { grid-column: 6 / 9; width: 100%; }
-  .full-essay .photo-six { grid-column: 9 / 13; width: 83%; justify-self: end; align-self: end; }
-  .five-images .close-zh { grid-column: 9 / 13; align-self: end; text-wrap: balance; }
-  .echo-phrase { white-space: nowrap; }
-  .five-images .close-en { grid-column: 7 / 12; }
-  .essay-photo { min-width: 0; margin: 0; }
+  .essay-lede {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 3vw, 48px);
+    align-items: start;
+    margin-bottom: clamp(34px, 4vw, 58px);
+  }
+  /* Each row is one height: every photograph keeps its own shape, and the row fills the width. */
+  .essay-row {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(14px, 1.6vw, 24px);
+    margin-bottom: clamp(30px, 3.4vw, 50px);
+  }
+  .essay-photo {
+    flex: var(--ar) 1 0;
+    min-width: 0;
+    margin: 0;
+  }
   .essay-photo a, .essay-photo picture, .essay-photo img {
     display: block;
     width: 100%;
@@ -291,20 +287,22 @@ const years = [
   .essay-photo img { height: auto; }
   .essay-photo figcaption {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.25em 1.2em;
-    margin-top: 0.55em;
+    flex-direction: column;
+    gap: 0.15em;
+    margin-top: 0.6em;
     text-transform: none;
     font-size: clamp(11px, 0.85vw, 13px);
     line-height: 1.45;
   }
   .photo-credit { color: #55534d; }
-  .archive-essay:not(.has-images) .open-en,
-  .archive-essay:not(.has-images) .mid-en { grid-column: 1 / 6; }
-  .archive-essay:not(.has-images) .open-zh,
-  .archive-essay:not(.has-images) .close-zh { grid-column: 7 / 13; }
-  .archive-essay:not(.has-images) .close-en { grid-column: 1 / 9; }
+  .essay-foot {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(24px, 3vw, 48px);
+    align-items: start;
+    margin-top: clamp(14px, 2vw, 30px);
+  }
+  .echo-phrase { white-space: nowrap; }
   @media (max-width: 700px) {
     .archive-heading { margin: 2.6em 0 1.4em; }
     .archive-heading .rail, .archive-essay .rail { margin-bottom: 1em; }
@@ -322,14 +320,13 @@ const years = [
     .heading-edge { filter: url(#ink-fine); opacity: .25; }
     .title-grain { inset: -10% 0 -15% 30%; }
     .archive-essay { margin: 1.8em 0 3.5em; }
-    .essay-grid { grid-template-columns: minmax(0, 1fr); gap: 1.2em; }
-    .essay-grid > *,
-    .archive-essay .essay-grid > *,
-    .archive-essay:not(.has-images) .essay-grid > * { grid-column: 1 / -1; }
-    .essay-grid p { max-width: 100%; font-size: 17px; }
-    .essay-grid p[lang="zh-Hans"] { margin-left: 9%; }
-    .archive-essay .essay-grid .essay-photo { width: 74%; margin: 0; justify-self: start; }
-    .archive-essay .essay-grid :is(.photo-one,.photo-three,.photo-five) { justify-self: end; }
-    .archive-essay .essay-grid :is(.photo-three,.photo-four,.photo-six) { width: 58%; }
+    .archive-essay p { max-width: 100%; font-size: 17px; }
+    .essay-lede, .essay-foot { display: block; }
+    .essay-lede p + p, .essay-foot p + p { margin-top: 1em; }
+    .essay-lede { margin-bottom: 1.8em; }
+    .essay-row { display: block; margin-bottom: 0; }
+    .essay-photo { margin-bottom: 1.8em; }
+    .essay-photo.portrait { width: 74%; }
+    .essay-row:nth-of-type(even) .essay-photo.portrait { margin-left: auto; }
   }
 </style>

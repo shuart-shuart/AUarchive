@@ -1,11 +1,11 @@
 ---
-import { projectPath } from '../lib/project-path';
 import Editorial from '../layouts/Editorial.astro';
 import Readings from '../components/Readings.astro';
 import Characters from '../components/Characters.astro';
 import RecordRow from '../components/RecordRow.astro';
-import FormStudy from '../components/FormStudy.astro';
-import { getPublicProjects, formatYears } from '../lib/records';
+import PhotoCard from '../components/PhotoCard.astro';
+import { getCollection } from 'astro:content';
+import { getPublicProjects } from '../lib/records';
 import Signature from '../components/Signature.astro';
 const base = import.meta.env.BASE_URL;
 const projects = (await getPublicProjects()).sort(
@@ -19,9 +19,18 @@ const order = [
   'eye-and-tiger',
   'forest-institute',
 ];
-const [lead, ...rest] = order.flatMap((id) =>
+const picks = order.flatMap((id) =>
   projects.filter((p) => p.id === id && p.data.featured),
 );
+// Only photographs that are approved and rights-cleared; the lowest-numbered one per project.
+const photos = await getCollection(
+  'documentation',
+  ({ data }) => data.approved && data.rights === 'cleared',
+);
+const photoFor = (id: string) =>
+  photos.filter((r) => r.data.project === id).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))[0];
+const withPhoto = picks.filter((p) => photoFor(p.id));
+const withoutPhoto = picks.filter((p) => !photoFor(p.id));
 ---
 
 <Editorial page="index" title="another unit / 拙研坊">
@@ -95,26 +104,13 @@ const [lead, ...rest] = order.flatMap((id) =>
     </details>
   </section>
   <section class="selection">
-    {lead && (
-      <>
-        <small class="rail">03 / Selected work</small>
-        <div class="duo">
-          <FormStudy index={0} />
-          <div>
-            <small>
-              {formatYears(lead.data.yearStart, lead.data.yearEnd)} /{' '}
-              {lead.data.role}
-            </small>
-            <h2>
-              <a href={base + projectPath(lead.id)}>
-                {lead.data.title} ↗
-              </a>
-            </h2>
-          </div>
-        </div>
-      </>
-    )}
-    {rest.map((project) => (
+    <small class="rail">03 / Selected work</small>
+    <div class="picks">
+      {withPhoto.map((project, i) => (
+        <PhotoCard record={photoFor(project.id)} project={project} eager={i === 0} />
+      ))}
+    </div>
+    {withoutPhoto.map((project) => (
       <RecordRow project={project} />
     ))}
     <a class="next" href={base + 'projects/'}>
@@ -129,7 +125,7 @@ const [lead, ...rest] = order.flatMap((id) =>
       <span aria-hidden="true">香</span>
     </div>
     <a href={base + 'work-together/'}>
-      Come say hi.{' '}
+      Say hi.{' '}
       <span class="arrow" aria-hidden="true">
         ↗
       </span>
