@@ -79,6 +79,8 @@ const documentation = defineCollection({
     // Gallery curation is independent of a project's own image sequence.
     galleryOrder: z.number().int().positive().optional(),
     galleryOnly: z.boolean().default(false),
+    // Explicit opt-in keeps past gallery picks in the archive without displaying them.
+    gallerySelected: z.boolean().default(false),
     width: z.number().int().positive(),
     height: z.number().int().positive(),
     image: z.string().min(1),
@@ -96,7 +98,8 @@ const documentation = defineCollection({
     rights: z.enum(['unverified', 'cleared', 'restricted']).default('unverified'),
     approved: z.boolean().default(false),
   }).refine(d => !d.approved || d.rights === 'cleared', 'Approved documentation requires cleared rights')
-    .refine(d => !d.galleryOnly || d.galleryOrder !== undefined, 'Gallery-only documentation requires a gallery order'),
+    .refine(d => !d.galleryOnly || d.galleryOrder !== undefined, 'Gallery-only documentation requires a gallery order')
+    .refine(d => !d.gallerySelected || (d.approved && d.rights === 'cleared' && d.galleryOrder !== undefined), 'Selected gallery images must be approved, cleared and ordered'),
 });
 
 export const collections = { projects, plates, notes, documentation };
