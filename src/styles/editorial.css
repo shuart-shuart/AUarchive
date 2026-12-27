@@ -2,7 +2,7 @@
   box-sizing: border-box;
 }
 html {
-  --editorial-paper: #f6f4ed;
+  --editorial-paper: #faefc8;
   background: var(--editorial-paper);
   color: #161614;
   scroll-padding-top: 28px;
