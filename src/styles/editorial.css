@@ -2,7 +2,8 @@
   box-sizing: border-box;
 }
 html {
-  background: #faf9f5;
+  --editorial-paper: #f6f4ed;
+  background: var(--editorial-paper);
   color: #161614;
   scroll-padding-top: 28px;
 }
@@ -1220,7 +1221,7 @@ b.han {
   }
 }
 .network {
-  background: #faf9f5;
+  background: var(--editorial-paper);
 }
 .network .paths {
   display: block;
@@ -1731,6 +1732,10 @@ main a {
   .hero .mark {
     margin: auto 0;
     max-width: max(560px, calc((100svh - 14rem) * 1.9));
+  }
+  .index .hero .mark {
+    width: 90%;
+    margin-inline: auto;
   }
   .hero + .intro {
     margin-top: clamp(36px, 4.4vw, 76px);
