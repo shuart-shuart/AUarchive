@@ -1,4 +1,4 @@
-// A dot sits on the pointer; a ring closes part of the gap to it on every frame.
+// A square sits on the pointer; a ring closes part of the gap to it on every frame.
 // Over anything clickable the ring opens and both take the ink of that passage,
 // so each project page colours its own cursor. Styles: src/styles/cursor.css.
 const EASE = 0.1; // share of the gap closed per 60Hz frame: lower floats, higher snaps
@@ -12,11 +12,11 @@ const allowed = matchMedia(
 const cursor = document.createElement('div');
 cursor.className = 'cursor';
 cursor.setAttribute('aria-hidden', 'true');
-const dot = document.createElement('span');
-dot.className = 'cursor__dot';
+const square = document.createElement('span');
+square.className = 'cursor__square';
 const ring = document.createElement('span');
 ring.className = 'cursor__ring';
-cursor.append(ring, dot);
+cursor.append(ring, square);
 
 let x = 0, y = 0; // pointer
 let ringX = 0, ringY = 0;
@@ -70,7 +70,7 @@ function track(event) {
     ringY = y;
     root.classList.add('has-cursor');
   }
-  move(dot, x, y);
+  move(square, x, y);
   if (!last) {
     last = performance.now();
     requestAnimationFrame(follow);

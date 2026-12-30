@@ -1,4 +1,5 @@
-/* A dot on the pointer and a ring that trails it (src/scripts/cursor.js).
+/* The studio's square and circle: a square on the pointer and a ring that trails it
+   (src/scripts/cursor.js).
    Shown only with a mouse or trackpad; touch, reduced motion, forced colours and
    no-JavaScript visitors keep the system cursor. */
 .cursor {
@@ -42,18 +43,18 @@
 .cursor span::before {
   content: '';
   position: absolute;
-  border-radius: 50%;
 }
 /* The paper-coloured edge vanishes on the page and keeps the shapes visible on
    photographs and dark passages. */
-.cursor__dot::before {
-  inset: -2.5px;
+.cursor__square::before {
+  inset: -4px;
   background: currentColor;
   box-shadow: 0 0 0 1px var(--cursor-paper);
   transition: background-color var(--cursor-ease);
 }
 .cursor__ring::before {
-  inset: -14px;
+  inset: -18px;
+  border-radius: 50%;
   border: 1px solid;
   box-shadow: 0 0 0 1px var(--cursor-paper);
   opacity: 0.45;
@@ -63,6 +64,6 @@
     border-color var(--cursor-ease);
 }
 .cursor.is-over .cursor__ring::before {
-  inset: -24px;
+  inset: -30px;
   opacity: 1;
 }
