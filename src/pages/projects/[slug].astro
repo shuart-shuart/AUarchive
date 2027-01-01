@@ -1,4 +1,5 @@
 ---
+import { stories } from '../../lib/stories';
 import Imprint from '../../components/Imprint.astro';
 import { imprints } from '../../lib/imprints';
 import Exchange from '../../components/Exchange.astro';
@@ -52,7 +53,9 @@ const comics = documentation.filter(
 const images = documentation.filter((r) => !comics.includes(r));
 const related = (await getPublicProjects())
   .filter(
-    (p) => p.id !== project.id && p.data.tags.some((t) => d.tags.includes(t)),
+    (p) => p.id !== project.id &&
+      !(stories[project.id] && ['forest-institute','artists-proof'].includes(p.id)) &&
+      p.data.tags.some((t) => d.tags.includes(t)),
   )
   .slice(0, 3);
 
@@ -66,7 +69,7 @@ const sheets =
 <Editorial title={d.title} page="on-paper" projectId={project.id}>
   {['process-roving-ideas','marking-matters'].includes(project.id) ? <Exchange processPage={project.id==='process-roving-ideas'} /> : ['eye-and-tiger','house-against-house'].includes(project.id) ? <Passage tiger={project.id==='eye-and-tiger'}/> : ['artists-proof','bptb'].includes(project.id) ? <Field ap={project.id === 'artists-proof'} /> : edition ? <Edition edition={edition}/> : <>
   {imprint ? (
-    <Imprint imprint={imprint} title={d.title} years={formatYears(d.yearStart, d.yearEnd)}
+    <Imprint id={project.id} imprint={imprint} title={d.title} years={formatYears(d.yearStart, d.yearEnd)}
       role={d.role} origin={originLabel[d.origin]} tags={d.tags} published={d.published}>
       <Fragment slot="lead">
         {images[0] && <ArchiveImage record={images[0]} number={1} lead />}

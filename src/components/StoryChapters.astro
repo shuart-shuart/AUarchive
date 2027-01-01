@@ -1,0 +1,91 @@
+---
+import { stories } from '../lib/stories';
+import { projectPath } from '../lib/project-path';
+import StoryPhoto from './StoryPhoto.astro';
+import '../styles/story.css';
+interface Props { id: string; role: string; origin: string; tags: string[] }
+const {id,role,origin,tags} = Astro.props;
+const story = stories[id];
+const base = import.meta.env.BASE_URL;
+const pad = (n: number) => String(n).padStart(2, '0');
+const count = 1 + story.chapters.reduce((n,c) => n+c.photos.length,0);
+---
+<div class="storyLead">
+  <h2>{story.opening}</h2>
+  <div>
+    <div class="im-note">
+      <strong>{role}</strong>{origin}
+      <div>{tags.map(tag=><a href={base+'projects/?tag='+encodeURIComponent(tag)+'#index'}>{tag}</a>)}</div>
+    </div>
+    <p>{story.intro}</p>
+  </div>
+</div>
+{story.chapters.map((c, i) => (
+  <section class="chapter">
+    <div class="narrative">
+      <div>
+        <span class="folio">{pad(i+1)}　/　{pad(story.chapters.length)}</span>
+        <h2>{c.title}</h2>
+      </div>
+      <div>{c.paragraphs.map(p => <p>{p.split('*').map((t,j) => j%2 ? <em>{t}</em> : t)}</p>)}</div>
+    </div>
+    {c.photos.length > 0 && <div class={'sequence n'+c.photos.length}>
+      {c.photos.map(photo => <StoryPhoto photo={photo}/>)}
+    </div>}
+  </section>
+))}
+<div class="recordEnd">{count} images　/　Preview only
+  {id==='sipf' && <p>Artwork reproductions from the festival archive.</p>}
+  {id==='entrance-xuzhen' && <p>From the bilingual Entrance publication, ShanghART Singapore, 2022. Archive I121.</p>}
+  {id==='signal' && <p>Singapore chapter publication, ShanghART Singapore, 2022. Archive I122.</p>}
+  {id==='across-the-way' && <p>Web images from Salty Xi Jie Ng’s exhibition documentation.</p>}
+</div>
+<details>
+  <summary>Sources and archive notes</summary>
+  {story.sources.map(url=><p><a href={url}>{url}</a></p>)}
+</details>
+<div class="more">
+  <a href={base+projectPath('forest-institute')}>The Forest Institute ↗</a>
+  <a href={base+projectPath('artists-proof')}>Artist’s Proof ↗</a>
+</div>
+<dialog id="story-viewer" aria-label="Project photographs">
+  <div class="toolbar">
+    <button type="button" data-prev aria-label="Previous image">←</button>
+    <span aria-live="polite"></span>
+    <button type="button" data-next aria-label="Next image">→</button>
+    <button type="button" data-close>Close ×</button>
+  </div>
+  <div class="large"></div>
+  <p></p>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#story-viewer');
+  if (dialog) {
+    const frames = Array.from(document.querySelectorAll<HTMLAnchorElement>('.imprint .inspect'));
+    const preview = new Image();
+    dialog.querySelector('.large')!.append(preview);
+    let index = 0;
+    function selectImage(position: number) {
+      index = (position + frames.length) % frames.length;
+      const el = frames[index];
+      preview.src = el.href;
+      preview.alt = el.querySelector('img')!.alt;
+      dialog!.querySelector('p')!.textContent = el.parentElement!.querySelector('figcaption')!.innerText;
+      dialog!.querySelector('span')!.textContent = (index+1)+' / '+frames.length;
+    }
+    frames.forEach((link,i) => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectImage(i);
+      dialog.showModal();
+    }));
+    dialog.querySelector('[data-prev]')!.addEventListener('click',()=>selectImage(index-1));
+    dialog.querySelector('[data-next]')!.addEventListener('click',()=>selectImage(index+1));
+    dialog.querySelector('[data-close]')!.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft') selectImage(index-1);
+      if(e.key==='ArrowRight') selectImage(index+1);
+    });
+    dialog.addEventListener('click',e=>{if(e.target===dialog || e.target===preview) dialog.close()});
+  }
+</script>
