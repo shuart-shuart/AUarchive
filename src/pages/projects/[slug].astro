@@ -68,9 +68,17 @@ const sheets =
   {imprint ? (
     <Imprint imprint={imprint} title={d.title} years={formatYears(d.yearStart, d.yearEnd)}
       role={d.role} origin={originLabel[d.origin]} tags={d.tags} published={d.published}>
+      <Fragment slot="lead">
+        {images[0] && <ArchiveImage record={images[0]} number={1} lead />}
+      </Fragment>
+      <Fragment slot="plates">
+        {images.slice(1).map((record, i) => (
+          <ArchiveImage record={record} number={comics.length + i + 2} />
+        ))}
+      </Fragment>
       <Fragment slot="art">
         {comics.map((record, i) => (
-          <ArchiveImage record={record} number={i + 1} lead={i === 0} />
+          <ArchiveImage record={record} number={i + 1 + Math.min(images.length, 1)} lead={i === 0} />
         ))}
       </Fragment>
       <Content />
@@ -149,8 +157,8 @@ const sheets =
     )}
   </section>
   </>}
-  {images.length > 0 && <h2>Documentation</h2>}
-  {images.map((record, i) => (
+  {!imprint && images.length > 0 && <h2>Documentation</h2>}
+  {!imprint && images.map((record, i) => (
     <ArchiveImage record={record} number={comics.length + i + 1} />
   ))}
   {plates.slice(0, 2).map((p, i) => (

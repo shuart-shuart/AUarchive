@@ -19,6 +19,8 @@ const archive = import.meta.env.BASE_URL + 'projects/';
     <a href={archive+'#index'}>← Projects / Archive</a>
     <span>{!published && 'Draft / '}{folio}　{years}</span>
   </div>
+  <div class="im-spread">
+    <div class="im-type">
   <h1 aria-label={title}>
     {form === 'dream' && <span aria-hidden="true"><b>across</b><i>the way</i></span>}
     {form === 'counter' && <span aria-hidden="true">{Array.from('SHOP').map(l=><b>{l}</b>)}</span>}
@@ -30,6 +32,9 @@ const archive = import.meta.env.BASE_URL + 'projects/';
     {form === 'board' && <span aria-hidden="true"><b>SIPF</b><em>↗ Departing</em><em>and Arriving ↘</em></span>}
     {form === 'trail' && <span aria-hidden="true">{Array.from('ENVISION').map(l=><b>{l}</b>)}</span>}
   </h1>
+    </div>
+    <slot name="lead"/>
+  </div>
   <div class="im-line"><span>{site}</span><span>{detail}</span></div>
   <slot name="art"/>
   <div class="im-read">
@@ -39,4 +44,5 @@ const archive = import.meta.env.BASE_URL + 'projects/';
       <div>{tags.map(tag=><a href={archive+'?tag='+encodeURIComponent(tag)+'#index'}>{tag}</a>)}</div>
     </div>
   </div>
+  <div class="im-plates"><slot name="plates"/></div>
 </article>

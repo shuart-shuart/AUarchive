@@ -83,3 +83,29 @@
 [data-form=dream] h1 i{word-spacing:.09em;margin-right:2%}
 [data-form=stream] h1 i:last-child{margin-right:2%}
 [data-form=climb] h1 i{margin-top:2cqw}
+
+/* The title scales to its own column. Photographs keep their native ratio. */
+.im-type{container-type:inline-size;min-width:0}
+.imprint :is(.im-spread,.im-plates) figure{min-width:0;margin:0}
+.imprint :is(.im-spread,.im-plates) img{display:block;width:100%;height:auto}
+.imprint :is(.im-spread,.im-plates) figcaption{
+  margin-top:.75em;max-width:66ch;text-transform:none;letter-spacing:normal;
+  font:400 clamp(12px,1.05cqw,16px)/1.45 var(--mono);text-wrap:pretty
+}
+.imprint .im-spread:has(figure){display:grid;align-items:center;gap:4cqw;margin:3cqw 0}
+.imprint .im-spread:has(figure) h1{margin:0}
+.imprint .im-plates:has(figure){display:grid;gap:4cqw;margin-top:9cqw;align-items:start}
+.imprint .im-plates figure:only-child{width:72%;margin-left:auto}
+@container(min-width:681px){
+  .imprint .im-spread:has(figure){grid-template-columns:1.03fr 1fr}
+  .imprint:is([data-form=door],[data-form=counter]) .im-spread:has(figure){grid-template-columns:1.38fr 1fr}
+  .imprint:is([data-form=stream],[data-form=climb],[data-form=school]) .im-spread:has(figure){grid-template-columns:1fr 1.07fr}
+  .imprint:is([data-form=stream],[data-form=climb],[data-form=school]) .im-spread figure{grid-area:1/1}
+  .imprint .im-plates:has(figure){grid-template-columns:1fr 1fr}
+  .imprint .im-plates figure:last-child:nth-child(odd){grid-column:1/-1;width:68%;justify-self:center}
+}
+@container(max-width:680px){
+  .imprint .im-spread:has(figure){margin:8cqw 0;gap:7cqw}
+  .imprint .im-plates:has(figure){gap:8cqw}
+  .imprint .im-plates figure:only-child{width:100%}
+}
