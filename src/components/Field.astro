@@ -1,4 +1,5 @@
 ---
+import ProjectLine from './ProjectLine.astro';
 import Symposium from './Symposium.astro';
 import '../styles/field.css';
 import {mulberry} from '../lib/grain';
@@ -13,7 +14,7 @@ const cards=[
 ];
 ---
 <article class:list={['field',ap?'people':'places']}>
-<div class="fline"><a href={base+'projects/#index'}>← Projects / Archive</a><small>{ap?'AU704　 /　 2024–25':'Bukit Panjang　 /　 2022'}</small></div>
+<ProjectLine code={ap?'AU704':undefined} years={ap?'2024–25':'2022'}/>
 <div class="cover">
 <svg class="dust" aria-hidden="true" viewBox="0 0 500 500">
 {[0,1].map(layer=><g class={layer?'fast':'slow'}>{Array.from({length:1100},()=>{

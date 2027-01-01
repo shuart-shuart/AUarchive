@@ -1,4 +1,4 @@
-.field{--gap:clamp(62px,9vw,155px);margin:3vw 0 7vw}
+.field{--gap:clamp(62px,9vw,155px);margin:0 0 7vw}
 .field img{width:100%;height:auto;display:block}
 .field .fline,.field .endpaper{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .field .cover{position:relative;margin:5vw 0 var(--gap);isolation:isolate}

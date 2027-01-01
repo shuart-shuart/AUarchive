@@ -1,4 +1,5 @@
 ---
+import ProjectLine from './ProjectLine.astro';
 import Plate from './Plate03.astro';
 import {mulberry} from '../lib/grain';
 import '../styles/passage.css';
@@ -12,7 +13,7 @@ const dust=Array.from({length:2},()=>Array.from({length:1450},()=>{
 const route=tiger?['The walk','Artists & loans','Patrons’ Night','The fundraiser']:['Studio visits','Two motions','Securing Tanglin','The essay'];
 ---
 <article class:list={['passage',tiger?'walk':'split']}>
-<div class="folio3"><a href={base+'projects/#index'}>← 余音余香</a><small>OH! Open House　 /　 {tiger?'AU706　2024–25':'AU712　2022–23'}</small></div>
+<ProjectLine code={tiger?'AU706':'AU712'} years={tiger?'2024–25':'2022–23'}/>
 <div class="front3">
 <svg viewBox="0 0 200 800" aria-hidden="true" preserveAspectRatio="none">{dust.map(d=><path d={d}/>)}</svg>
 {tiger?<>

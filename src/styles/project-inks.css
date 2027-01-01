@@ -15,7 +15,7 @@
 
 [data-project] .night { --ink: var(--reverse-ink, currentColor); }
 [data-project] :where(h1, h2, h3, .opening, blockquote, .outgoing,
-  .paper-cover small, .folio-line span:last-child, .score, .colophon summary) {
+  .paper-cover small, .score, .colophon summary) {
   color: var(--ink, inherit);
 }
 

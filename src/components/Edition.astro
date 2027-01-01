@@ -1,4 +1,5 @@
 ---
+import ProjectLine from './ProjectLine.astro';
 import { projectPath } from '../lib/project-path';
 import '@fontsource-variable/fraunces/full-italic.css';
 import Photo from './Proof.astro';
@@ -21,13 +22,7 @@ const credits = [...new Set(p.map((id) => all.images[id].credit))];
 ---
 
 <article class={'edition ' + layout}>
-  <div class="folio-line">
-    <a href={base + 'projects/#index'}>← 余音余香</a>
-    <span>
-      {e.code}　/　{e.years}
-    </span>
-    <span>{e.role}</span>
-  </div>
+  <ProjectLine code={e.code} years={e.years.replace(/–20(\d\d)$/, '–$1')} role={e.role} />
   {layout === 'paper' && (
     <>
       <div class="paper-cover">
@@ -202,7 +197,7 @@ const credits = [...new Set(p.map((id) => all.images[id].credit))];
     </p>
   </details>
   <div class="turn-page">
-    <a href={base + 'projects/#index'}>← 余音余香</a>
+    <a href={base + 'projects/#index'}>← Projects / Archive</a>
     <a href={base + projectPath(nextId)}>
       <small>Next record</small>
       {next.title} ↗
