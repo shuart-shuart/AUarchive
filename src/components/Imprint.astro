@@ -1,0 +1,54 @@
+---
+import ProjectLine from './ProjectLine.astro';
+import { coverGrain } from '../lib/cover-grain';
+import { stories } from '../lib/stories';
+import StoryPhoto from './StoryPhoto.astro';
+import StoryChapters from './StoryChapters.astro';
+import type { ImprintData } from '../lib/imprints';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '../styles/imprint.css';
+interface Props {
+  id: string;
+  imprint: ImprintData;
+  title: string;
+  years: string;
+  role: string;
+  origin: string;
+  tags: string[];
+}
+const {imprint: [folio, form, site, detail], title, years, role, origin, tags} = Astro.props;
+const { id } = Astro.props;
+const story = stories[id];
+const archive = import.meta.env.BASE_URL + 'projects/';
+---
+<article class="imprint" data-form={form}>
+  <ProjectLine code={folio} years={years.replace(/–20(\d\d)$/, '–$1')} />
+  <div class:list={['im-cover', { tall: story && story.lead.height >= story.lead.width }]}>
+    <svg viewBox="0 0 1000 560" aria-hidden="true">{coverGrain(form, Number(folio.slice(2))).map(d => <path d={d}/>)}</svg>
+    <h1 aria-label={title}>
+      {form === 'dream' && <span aria-hidden="true"><b>across</b><b>the way</b></span>}
+      {form === 'stream' && <span aria-hidden="true"><b>The</b><b>Gathering</b><em lang="zh">千岁宫</em></span>}
+      {form === 'counter' && <span aria-hidden="true"><b>{Array.from('SHOP').map(l=><i>{l}</i>)}</b></span>}
+      {form === 'board' && <span aria-hidden="true"><b>SIPF</b><em>Departing and Arriving</em></span>}
+      {form === 'climb' && <span aria-hidden="true"><b>Golden</b><b>Monkey</b><em>Singapore</em></span>}
+      {form === 'school' && <span aria-hidden="true"><b><i>OH!</i></b><b>Benefit Gala</b><em>Back to School</em></span>}
+      {form === 'door' && <span aria-hidden="true"><b lang="zh">入口</b><b>Entrance</b></span>}
+      {form === 'screen' && <span aria-hidden="true"><b>XU ZHEN®</b><b><i>SIGNAL</i></b><em lang="zh">信号</em></span>}
+      {form === 'trail' && <span aria-hidden="true"><b>{Array.from('ENVISION').map(l=><i>{l}</i>)}</b></span>}
+    </h1>
+    {story ? <StoryPhoto photo={story.lead} lead/> : <slot name="lead"/>}
+  </div>
+  <div class="im-line"><span>{site}</span><span>{detail}</span></div>
+  <slot name="art"/>
+  {story ? <StoryChapters {id} {role} {origin} {tags}/> : (
+  <div class="im-read">
+    <div class="im-copy"><slot /></div>
+    <div class="im-note">
+      <strong>{role}</strong>{origin}
+      <div>{tags.map(tag=><a href={archive+'?tag='+encodeURIComponent(tag)+'#index'}>{tag}</a>)}</div>
+    </div>
+  </div>
+  )}
+  {story && <slot name="lead"/>}
+  <div class="im-plates"><slot name="plates"/></div>
+</article>

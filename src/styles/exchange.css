@@ -1,4 +1,4 @@
-.exchange{--pause4:clamp(76px,9vw,151px);margin:3vw 0 var(--pause4)}
+.exchange{--pause4:clamp(76px,9vw,151px);margin:0 0 var(--pause4)}
 .exchange .xrow{display:flex;gap:24px;justify-content:space-between;align-items:center;margin:2em 0}
 .xrow>:last-child{text-align:right}
 .xcover{position:relative;isolation:isolate;padding:7% 0 2%;color:var(--ink)}

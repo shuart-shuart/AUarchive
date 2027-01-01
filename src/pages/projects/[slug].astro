@@ -1,4 +1,7 @@
 ---
+import { stories } from '../../lib/stories';
+import Imprint from '../../components/Imprint.astro';
+import { imprints } from '../../lib/imprints';
 import Exchange from '../../components/Exchange.astro';
 import Passage from '../../components/Passage.astro';
 import '../../styles/project-inks.css';
@@ -29,6 +32,7 @@ export async function getStaticPaths() {
 }
 const { project } = Astro.props;
 const d = project.data;
+const imprint = imprints.get(project.id);
 const edition = proofs()?.editions[project.id];
 const { Content } = await render(project);
 const base = import.meta.env.BASE_URL;
@@ -49,7 +53,9 @@ const comics = documentation.filter(
 const images = documentation.filter((r) => !comics.includes(r));
 const related = (await getPublicProjects())
   .filter(
-    (p) => p.id !== project.id && p.data.tags.some((t) => d.tags.includes(t)),
+    (p) => p.id !== project.id &&
+      !(stories[project.id] && ['forest-institute','artists-proof'].includes(p.id)) &&
+      p.data.tags.some((t) => d.tags.includes(t)),
   )
   .slice(0, 3);
 
@@ -62,6 +68,25 @@ const sheets =
 ) : (
 <Editorial title={d.title} page="on-paper" projectId={project.id}>
   {['process-roving-ideas','marking-matters'].includes(project.id) ? <Exchange processPage={project.id==='process-roving-ideas'} /> : ['eye-and-tiger','house-against-house'].includes(project.id) ? <Passage tiger={project.id==='eye-and-tiger'}/> : ['artists-proof','bptb'].includes(project.id) ? <Field ap={project.id === 'artists-proof'} /> : edition ? <Edition edition={edition}/> : <>
+  {imprint ? (
+    <Imprint id={project.id} imprint={imprint} title={d.title} years={formatYears(d.yearStart, d.yearEnd)}
+      role={d.role} origin={originLabel[d.origin]} tags={d.tags}>
+      <Fragment slot="lead">
+        {images[0] && <ArchiveImage record={images[0]} number={1} lead />}
+      </Fragment>
+      <Fragment slot="plates">
+        {images.slice(1).map((record, i) => (
+          <ArchiveImage record={record} number={comics.length + i + 2} />
+        ))}
+      </Fragment>
+      <Fragment slot="art">
+        {comics.map((record, i) => (
+          <ArchiveImage record={record} number={i + 1 + Math.min(images.length, 1)} lead={i === 0} />
+        ))}
+      </Fragment>
+      <Content />
+    </Imprint>
+  ) : <>
   <section class="opener">
     <small class="rail">01 / {d.published ? 'Project' : 'Draft'} record</small>
     <a href={base + 'projects/#index'}>← Projects / Archive</a>
@@ -134,8 +159,9 @@ const sheets =
       </aside>
     )}
   </section>
-  {images.length > 0 && <h2>Documentation</h2>}
-  {images.map((record, i) => (
+  </>}
+  {!imprint && images.length > 0 && <h2>Documentation</h2>}
+  {!imprint && images.map((record, i) => (
     <ArchiveImage record={record} number={comics.length + i + 1} />
   ))}
   {plates.slice(0, 2).map((p, i) => (

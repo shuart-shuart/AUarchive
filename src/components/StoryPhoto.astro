@@ -1,0 +1,13 @@
+---
+import type { StoryPhoto } from '../lib/stories';
+interface Props { photo: StoryPhoto; lead?: boolean }
+const { photo, lead } = Astro.props;
+const url = import.meta.env.BASE_URL + 'story-images/' + photo.file;
+---
+<figure>
+  <a class="inspect" href={url} aria-label={'Enlarge ' + photo.alt}>
+    <img src={url} alt={photo.alt} width={photo.width} height={photo.height}
+      loading={lead ? 'eager' : 'lazy'} decoding="async" />
+  </a>
+  <figcaption><b>{photo.ref}</b>　{photo.alt}<br/>{photo.credit}</figcaption>
+</figure>

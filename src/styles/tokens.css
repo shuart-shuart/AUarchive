@@ -3,7 +3,7 @@
    Black and white only for now. A single spot ink may come later; do not add colours. */
 :root {
   /* colour */
-  --paper: #fafaf7;              /* off-white ground: clean but relaxing */
+  --paper: #faefc8;              /* off-white ground: clean but relaxing */
   --ink: #111111;                /* text, rules, flat shapes */
   --dark: #141414;               /* reserved for dark mode later */
   --hairline: rgb(17 17 17 / 0.6);       /* logo shapes, project markers (1px) */

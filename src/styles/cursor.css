@@ -1,0 +1,69 @@
+/* The studio's square and circle: a square on the pointer and a ring that trails it
+   (src/scripts/cursor.js).
+   Shown only with a mouse or trackpad; touch, reduced motion, forced colours and
+   no-JavaScript visitors keep the system cursor. */
+.cursor {
+  --cursor-paper: var(--editorial-paper, var(--paper));
+  --cursor-ease: 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  display: none;
+  color: #161614;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html.has-cursor .cursor:not([hidden]) {
+    display: block;
+  }
+  html.has-cursor,
+  html.has-cursor *,
+  html.has-cursor ::backdrop {
+    cursor: none !important;
+  }
+  /* Typing and native menus need the system cursor. */
+  html.has-cursor :is(input, textarea) {
+    cursor: text !important;
+  }
+  html.has-cursor :is(select, option) {
+    cursor: pointer !important;
+  }
+}
+@media print {
+  html.has-cursor .cursor:not([hidden]) {
+    display: none;
+  }
+}
+.cursor span {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.cursor span::before {
+  content: '';
+  position: absolute;
+}
+/* The paper-coloured edge vanishes on the page and keeps the shapes visible on
+   photographs and dark passages. */
+.cursor__square::before {
+  inset: -4px;
+  background: currentColor;
+  box-shadow: 0 0 0 1px var(--cursor-paper);
+  transition: background-color var(--cursor-ease);
+}
+.cursor__ring::before {
+  inset: -18px;
+  border-radius: 50%;
+  border: 1px solid;
+  box-shadow: 0 0 0 1px var(--cursor-paper);
+  opacity: 0.45;
+  transition:
+    inset var(--cursor-ease),
+    opacity var(--cursor-ease),
+    border-color var(--cursor-ease);
+}
+.cursor.is-over .cursor__ring::before {
+  inset: -30px;
+  opacity: 1;
+}

@@ -1,4 +1,5 @@
 ---
+import ProjectLine from './ProjectLine.astro';
 import '../styles/exchange.css';
 import {mulberry} from '../lib/grain';
 const {processPage:roving}=Astro.props;
@@ -27,7 +28,7 @@ const points=Array.from({length:roving?36:32},(_,i)=>{
 });
 ---
 <article class:list={['exchange',roving?'roving':'matters']}>
-<div class="xrow"><a href={base+'projects/#index'}>← 余音余香</a><small>{roving?'AU713　/　2022–23':'AU707　/　2024–25'}</small></div>
+<ProjectLine code={roving?'AU713':'AU707'} years={roving?'2022–23':'2024–25'}/>
 <div class="xcover">
 <svg viewBox="0 0 400 220" aria-hidden="true">
 {roving && <polyline points={points.map(o=>o.x+','+o.y).join(' ')} fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1 3"/>}

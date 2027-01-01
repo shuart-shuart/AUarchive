@@ -6,6 +6,8 @@ import '@fontsource/dm-mono/400.css';
 import '@fontsource/noto-sans-sc/400.css';
 import '@fontsource/noto-sans-sc/900.css';
 import '../styles/editorial.css';
+import '../styles/still.css';
+import '../styles/cursor.css';
 import { haloFilter, mulberry } from '../lib/grain';
 import { showDrafts } from '../lib/records';
 const { title, page } = Astro.props;
@@ -16,7 +18,7 @@ const links = [
   ['About', 'about/'],
   ['Projects', 'projects/'],
   ['Notes', 'notes/'],
-  ['Come say hi.', 'work-together/'],
+  ['Say hi.', 'work-together/'],
 ];
 const description =
   'Independent producing studio for contemporary art and culture in Singapore.';
@@ -141,6 +143,7 @@ const description =
         (showDrafts && process.env.AU_DESIGN_LAB === 'true')) && (
         <a href={base + 'design-lab/'}>Type &amp; motion lab</a>
       )}
+      <a href={base + 'work-together/'}>Say hi.</a>
       <a href={base + 'archive/'}>Archive</a>
       <a href={base + 'orbit/'}>Orbit</a>
       <a href={base + 'search/'}>Search</a>
@@ -148,6 +151,7 @@ const description =
     </footer>
     <script>
       import '../scripts/editorial.js';
+      import '../scripts/cursor.js';
     </script>
   </body>
 </html>

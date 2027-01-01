@@ -45,10 +45,16 @@ export const GET: APIRoute = async ({ props }) => {
       }
     }
   }
-  const image = await sharp(pixels, {
-    raw: { width, height: width, channels: 1 },
+  // Ink on transparent: the grey level becomes opacity, so no browser has a white box to hide.
+  const rgba = Buffer.alloc(width * width * 4);
+  for (let i = 0; i < width * width; i++) {
+    rgba[i * 4] = rgba[i * 4 + 1] = rgba[i * 4 + 2] = 17;
+    rgba[i * 4 + 3] = Math.round(((255 - pixels[i]) * 255) / (255 - 17));
+  }
+  const image = await sharp(rgba, {
+    raw: { width, height: width, channels: 4 },
   })
-    .webp({ quality: 82 })
+    .webp({ quality: 82, alphaQuality: 100 })
     .toBuffer();
   return new Response(new Uint8Array(image), {
     headers: { 'Content-Type': 'image/webp' },

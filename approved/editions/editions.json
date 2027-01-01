@@ -1,0 +1,221 @@
+{
+  "images": {
+    "I052": {
+      "caption": "Work laid out around a shared table",
+      "credit": "Photos courtesy of '|     | on paper' and Hong Shu-ying.",
+      "w": 2000,
+      "h": 1333,
+      "alt": "Chairs around an oval table bearing paper works in a white gallery."
+    },
+    "I053": {
+      "caption": "Berny Tan · four stacks",
+      "credit": "Photos courtesy of '|     | on paper' and Hong Shu-ying.",
+      "w": 2000,
+      "h": 1333,
+      "alt": "Four equal stacks of white paper on a black shelf."
+    },
+    "I054": {
+      "caption": "The pattern comes into focus",
+      "credit": "Photos courtesy of '|     | on paper' and Hong Shu-ying.",
+      "w": 2000,
+      "h": 1333,
+      "alt": "A grid of tiny raised shapes running across a sheet."
+    },
+    "I055": {
+      "caption": "ila · two translucent works",
+      "credit": "Photos courtesy of '|     | on paper' and Hong Shu-ying.",
+      "w": 2000,
+      "h": 1333,
+      "alt": "Two translucent rectangles with loops of red line on a marble tabletop."
+    },
+    "I056": {
+      "caption": "Fyerool Darma · an open spread",
+      "credit": "Photos courtesy of '|     | on paper' and Hong Shu-ying.",
+      "w": 2000,
+      "h": 1334,
+      "alt": "An open book with handwritten text and a black tree against a red ground."
+    },
+    "I057": {
+      "caption": "Lai Yu Tong · listening by the window",
+      "credit": "Photos courtesy of '|     | on paper' and Hong Shu-ying.",
+      "w": 2000,
+      "h": 1125,
+      "alt": "Headphones hang beside a small screen at a window overlooking the street."
+    },
+    "I058": {
+      "caption": "Names on the grille",
+      "credit": "Photos courtesy of '|     | on paper' and Hong Shu-ying.",
+      "w": 2000,
+      "h": 1333,
+      "alt": "A tall artist list hangs on the metal grille at the entrance."
+    },
+    "I020": {
+      "caption": "The truck at Waterloo Street",
+      "credit": "Hong Shu-ying",
+      "w": 2000,
+      "h": 1333,
+      "alt": "A white box truck with multicoloured lettering parked by a blue wall."
+    },
+    "I013": {
+      "caption": "A doorway into the music room",
+      "credit": "Marvin Tang",
+      "w": 2000,
+      "h": 1334,
+      "alt": "The open truck reveals a visitor reaching for an instrument inside the timber room."
+    },
+    "I021": {
+      "caption": "A xylophone tucked beside the wall",
+      "credit": "Hong Shu-ying",
+      "w": 2000,
+      "h": 1333,
+      "alt": "A small rainbow xylophone is set into a narrow shelf."
+    },
+    "I014": {
+      "caption": "Playing at the roadside",
+      "credit": "Marvin Tang",
+      "w": 2000,
+      "h": 1334,
+      "alt": "Players gather at a wooden instrument beside the truck."
+    },
+    "I019": {
+      "caption": "The artists with instruments",
+      "credit": "Marvin Tang",
+      "w": 2000,
+      "h": 1334,
+      "alt": "Three artists holding instruments at the open back of the truck."
+    },
+    "I022": {
+      "caption": "Looking out through the open side",
+      "credit": "Hong Shu-ying",
+      "w": 2000,
+      "h": 3000,
+      "alt": "View past painted trees and a shelf of instruments to the street outside."
+    },
+    "I105": {
+      "caption": "Arrival at the forest edge",
+      "credit": "Photographer unconfirmed",
+      "w": 2000,
+      "h": 1334,
+      "alt": "A white open structure set between a grassy bank, trees and apartment towers."
+    },
+    "I106": {
+      "caption": "Objects and a screen under the roof",
+      "credit": "Photographer unconfirmed",
+      "w": 1966,
+      "h": 1311,
+      "alt": "Objects arranged below a screen inside a blue and green shelter."
+    },
+    "I107": {
+      "caption": "A bench looking into the trees",
+      "credit": "Photographer unconfirmed",
+      "w": 1966,
+      "h": 1311,
+      "alt": "Light filters through the trees onto the sheltered wooden deck."
+    },
+    "I037": {
+      "caption": "The key and dinner instructions",
+      "credit": "Photographer unconfirmed",
+      "w": 2000,
+      "h": 2667,
+      "alt": "A hand holds a wooden key tag beside printed instructions."
+    },
+    "I108": {
+      "caption": "The room in green light",
+      "credit": "Photographer unconfirmed",
+      "w": 1966,
+      "h": 1311,
+      "alt": "A dark interior washed in green light, with a low table and framed images."
+    },
+    "I109": {
+      "caption": "A lit structure after dark",
+      "credit": "Photographer unconfirmed",
+      "w": 1966,
+      "h": 1311,
+      "alt": "The observation room glows against a dark sky."
+    }
+  },
+  "editions": {
+    "on-paper": {
+      "code": "AU703",
+      "layout": "paper",
+      "title": "|     | on paper",
+      "years": "2024–2025",
+      "role": "Co-initiator and producer",
+      "marginalia": "Four sheets each. The rest was up to the artist.",
+      "lead": "Twenty artists received the same invitation. What could they do with four sheets of paper? Kirti Upadhyaya and shu started a residency around that question.",
+      "headings": [],
+      "text": [
+        "The works came together at Waterloo Centre for Singapore Art Week 2025. Three artist-led workshops and an audio tour gave visitors other ways to encounter them. shu and Kirti co-initiated the project, and shu worked with gideon-jamie on the online archive."
+      ],
+      "photos": [
+        "I052",
+        "I053",
+        "I054",
+        "I055",
+        "I056",
+        "I057",
+        "I058"
+      ],
+      "source": "https://onpaper.online/"
+    },
+    "forest-institute": {
+      "code": "AU717",
+      "layout": "forest",
+      "title": "The Forest Institute",
+      "years": "2021–2022",
+      "role": "Project manager",
+      "marginalia": "I had to tell guests they couldn’t shower. To brush their teeth, they had to walk a good five minutes to the toilet.\n\nI stayed a night with the project team. We loved it, though.",
+      "lead": "At Gillman Barracks, a small room at the forest’s edge could be booked for the night. Guests unfolded camp beds and heated dinner in mess tins. In the morning, they could watch the trees from the balcony.",
+      "headings": [
+        "At the forest edge",
+        "From the water up",
+        "Morning",
+        "Making the stay",
+        "On foot",
+        "Public dates",
+        "Work period"
+      ],
+      "text": [
+        "shu coordinated sitters, daily operations and maintenance for the Forest Observation Room, looking after the practicalities of an overnight stay.",
+        "For four years, artist Robert Zhao studied the secondary forest around Gillman Barracks. For one month, a temporary structure gave visitors a place to spend time with it. Zhao and architect Randy Chan conceived the project, curated by John Tung.",
+        "A platform looked out over a stream that feeds Berlayer Creek. Inside, visitors could watch a film of the forest and see objects collected there. Those who booked the observation room could stay long after the galleries closed.",
+        "From the balcony, writer Toh Wen Li noticed carpenter bees among the yellow flowers of a simpoh ayer. The shrub grew less than a metre away. Each flower lasts just a day.",
+        "The work began with licences and coordination with the people responsible for the site. shu supported curator-producer John Tung, organised sitters, oversaw maintenance and helped arrange extra tours when demand grew.",
+        "Robert Zhao and Yong Ding Li led walks through the area. Nicky Bay’s Nature Snap programme offered another way in, through photography. DECK’s programme also brought the artist, architect and curator together in conversation.",
+        "14 January – 14 February 2022   ·   7 Lock Road, Gillman Barracks, Singapore\nArt Around the City, commissioned by the National Arts Council and Singapore Tourism Board.",
+        "December 2021 – January 2022   ·   Hong Shu-ying, project manager. The public run continued into February."
+      ],
+      "photos": [
+        "I105",
+        "I106",
+        "I107",
+        "I037",
+        "I108",
+        "I109"
+      ],
+      "source": ""
+    },
+    "dingdongbeep": {
+      "code": "AU711",
+      "layout": "truck",
+      "title": "dingdongbeep!",
+      "years": "2022–2023",
+      "role": "Creative producer and artist",
+      "marginalia": "A string with googly eyes was one of Ng Fongyee’s invitations to play.",
+      "lead": "A truck carried a music room around Singapore. At each stop, visitors could pick up an instrument, play alongside someone else and listen to the sounds they made together.",
+      "headings": [],
+      "text": [
+        "Hong Shu-ying, Ng Fongyee and Pixie Tan made work for the travelling room, open from 8 to 26 January 2023. As artist and creative producer, shu worked with schools on visits and artist sessions. Recordings from the stops give the project a life after the truck moved on."
+      ],
+      "photos": [
+        "I020",
+        "I013",
+        "I021",
+        "I014",
+        "I019",
+        "I022"
+      ],
+      "source": "https://shu0shushu.bandcamp.com/album/sounds-from-dingdongbeep"
+    }
+  }
+}

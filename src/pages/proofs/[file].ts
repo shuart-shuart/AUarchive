@@ -1,3 +1,4 @@
+import { editionDirectory } from '../../lib/editions';
 import { readFileSync } from 'node:fs';
 import { proofs, widths } from '../../lib/editions';
 import type { APIRoute } from 'astro';
@@ -14,7 +15,7 @@ export const GET: APIRoute = ({ params }) => {
     !proofs()?.images[match[1]]
   )
     return new Response(null, { status: 404 });
-  return new Response(new Uint8Array(readFileSync('.private/' + match[0])), {
+  return new Response(new Uint8Array(readFileSync(editionDirectory + '/' + match[0])), {
     headers: { 'Content-Type': 'image/webp' },
   });
 };

@@ -26,10 +26,11 @@ interface Proofs {
   images: Record<string, Plate>;
   editions: Record<string, Edition>;
 }
-// Source files and proof derivatives are never part of public/ or the client bundle.
+// Pages uses only approved derivatives. Local proofs require an explicit opt-in.
+export const editionDirectory =
+  process.env.AU_LOCAL_REVIEW === 'true' ? '.private' : 'approved/editions';
 export function proofs(): Proofs | undefined {
-  if (process.env.AU_LOCAL_REVIEW !== 'true' || !(isEditing || isPreviewBuild))
-    return;
-  const file = '.private/editions.json';
+  if (!isEditing && !isPreviewBuild) return;
+  const file = editionDirectory + '/editions.json';
   if (existsSync(file)) return JSON.parse(readFileSync(file, 'utf8'));
 }

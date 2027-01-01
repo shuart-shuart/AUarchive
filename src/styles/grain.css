@@ -1,4 +1,4 @@
-/* Grain: dots that move by seed. Three seeds in turn, 0.2s each (a 0.6s loop), which reads as random.
+/* Grain: dots that move by seed. Three seeds in turn, 0.4s each (a 1.2s loop), which still reads as random. Each switch redraws the filter, so slower is cheaper.
    Reduced motion: one still seed.
    .hot       a display word that gives off grain and a rising plume (the filter does it; text stays real text)
    .au-dots   fill pattern for marker hover and shapes (see GrainDefs.astro)
@@ -6,7 +6,7 @@
 .hot {
   display: inline-block;
   filter: url(#hot0);
-  animation: hot-seed 0.6s step-end infinite;
+  animation: hot-seed 1.2s step-end infinite;
 }
 @keyframes hot-seed {
   0% { filter: url(#hot0); }
@@ -57,7 +57,7 @@
   background-size: 240px 240px;
   -webkit-mask-image: var(--ph-mask, linear-gradient(200deg, #000, transparent 80%));
   mask-image: var(--ph-mask, linear-gradient(200deg, #000, transparent 80%));
-  animation: ph-seed 0.6s step-end infinite;
+  animation: ph-seed 1.2s step-end infinite;
 }
 .photo-placeholder > * { position: relative; }
 .photo-placeholder--a { --ph-mask: linear-gradient(200deg, #000 30%, transparent 88%); }
@@ -66,6 +66,6 @@
 @media (prefers-reduced-motion: reduce) {
   .photo-placeholder::before { animation: none; }
 }
-.au-dots { fill: url(#au-dA); animation: au-dots 0.6s step-end infinite; }
+.au-dots { fill: url(#au-dA); animation: au-dots 1.2s step-end infinite; }
 /* Finer grain for intricate characters, so strokes stay open. */
 .hot.hot--fine { filter: url(#hotm0); animation-name: hotm-seed; }
