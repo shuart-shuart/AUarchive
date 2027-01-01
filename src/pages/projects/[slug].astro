@@ -1,4 +1,6 @@
 ---
+import Imprint from '../../components/Imprint.astro';
+import { imprints } from '../../lib/imprints';
 import Exchange from '../../components/Exchange.astro';
 import Passage from '../../components/Passage.astro';
 import '../../styles/project-inks.css';
@@ -29,6 +31,7 @@ export async function getStaticPaths() {
 }
 const { project } = Astro.props;
 const d = project.data;
+const imprint = imprints.get(project.id);
 const edition = proofs()?.editions[project.id];
 const { Content } = await render(project);
 const base = import.meta.env.BASE_URL;
@@ -62,6 +65,17 @@ const sheets =
 ) : (
 <Editorial title={d.title} page="on-paper" projectId={project.id}>
   {['process-roving-ideas','marking-matters'].includes(project.id) ? <Exchange processPage={project.id==='process-roving-ideas'} /> : ['eye-and-tiger','house-against-house'].includes(project.id) ? <Passage tiger={project.id==='eye-and-tiger'}/> : ['artists-proof','bptb'].includes(project.id) ? <Field ap={project.id === 'artists-proof'} /> : edition ? <Edition edition={edition}/> : <>
+  {imprint ? (
+    <Imprint imprint={imprint} title={d.title} years={formatYears(d.yearStart, d.yearEnd)}
+      role={d.role} origin={originLabel[d.origin]} tags={d.tags} published={d.published}>
+      <Fragment slot="art">
+        {comics.map((record, i) => (
+          <ArchiveImage record={record} number={i + 1} lead={i === 0} />
+        ))}
+      </Fragment>
+      <Content />
+    </Imprint>
+  ) : <>
   <section class="opener">
     <small class="rail">01 / {d.published ? 'Project' : 'Draft'} record</small>
     <a href={base + 'projects/#index'}>← Projects / Archive</a>
@@ -134,6 +148,7 @@ const sheets =
       </aside>
     )}
   </section>
+  </>}
   {images.length > 0 && <h2>Documentation</h2>}
   {images.map((record, i) => (
     <ArchiveImage record={record} number={comics.length + i + 1} />

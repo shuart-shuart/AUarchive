@@ -1,5 +1,6 @@
 // Keep collection IDs stable for documentation, credits and marker geometry.
 const slugs = new Map([
+  ['entrance-xuzhen', 'entrance'],
   ['artists-proof', 'AP60'],
   ['on-paper', 'onpaper'],
   ['forest-institute', 'TFI'],

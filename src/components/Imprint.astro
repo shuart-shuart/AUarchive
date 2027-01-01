@@ -1,0 +1,42 @@
+---
+import type { ImprintData } from '../lib/imprints';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '../styles/imprint.css';
+interface Props {
+  imprint: ImprintData;
+  title: string;
+  years: string;
+  role: string;
+  origin: string;
+  tags: string[];
+  published: boolean;
+}
+const {imprint: [folio, form, site, detail], title, years, role, origin, tags, published} = Astro.props;
+const archive = import.meta.env.BASE_URL + 'projects/';
+---
+<article class="imprint" data-form={form}>
+  <div class="im-line">
+    <a href={archive+'#index'}>← Projects / Archive</a>
+    <span>{!published && 'Draft / '}{folio}　{years}</span>
+  </div>
+  <h1 aria-label={title}>
+    {form === 'dream' && <span aria-hidden="true"><b>across</b><i>the way</i></span>}
+    {form === 'counter' && <span aria-hidden="true">{Array.from('SHOP').map(l=><b>{l}</b>)}</span>}
+    {form === 'school' && <span aria-hidden="true"><b>OH!</b><i>Benefit Gala</i><em>Back to School</em></span>}
+    {form === 'door' && <span aria-hidden="true"><b lang="zh">入</b><i>Entrance</i><b lang="zh">口</b></span>}
+    {form === 'screen' && <span aria-hidden="true"><em>XU ZHEN®</em><b>SIGNAL</b><em lang="zh">信号</em></span>}
+    {form === 'stream' && <span aria-hidden="true"><i>The</i><b lang="zh">千　岁　宫</b><i>Gathering</i></span>}
+    {form === 'climb' && <span aria-hidden="true"><b>Golden</b><b>Monkey</b><i>Singapore</i></span>}
+    {form === 'board' && <span aria-hidden="true"><b>SIPF</b><em>↗ Departing</em><em>and Arriving ↘</em></span>}
+    {form === 'trail' && <span aria-hidden="true">{Array.from('ENVISION').map(l=><b>{l}</b>)}</span>}
+  </h1>
+  <div class="im-line"><span>{site}</span><span>{detail}</span></div>
+  <slot name="art"/>
+  <div class="im-read">
+    <div class="im-copy"><slot /></div>
+    <div class="im-note">
+      <strong>{role}</strong>{origin}
+      <div>{tags.map(tag=><a href={archive+'?tag='+encodeURIComponent(tag)+'#index'}>{tag}</a>)}</div>
+    </div>
+  </div>
+</article>
