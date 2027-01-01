@@ -4,7 +4,7 @@
   --mono:'DM Mono','Noto Sans SC',monospace;
   --round:'M PLUS Rounded 1c','Noto Sans SC',sans-serif;
   --book:'Fraunces Variable',Georgia,serif;
-  margin:3rem 0 8rem;
+  margin:0 0 8rem;
 }
 .imprint[data-form=dream]{--ink:#654489}
 .imprint[data-form=counter]{--ink:#243daf}
@@ -20,52 +20,47 @@
 }
 .imprint .im-line {
   display:flex; align-items:baseline; justify-content:space-between; gap:1em;
-  color:var(--ink); border-bottom:1px solid; padding-bottom:.9em;
+  color:var(--ink);
 }
 .imprint .im-line span:last-child{text-align:right; flex-shrink:0;max-width:48%}
-.imprint h1 {
-  margin:4cqw 0; color:var(--ink); font:800 10cqw/1 var(--round);
-  letter-spacing:-.075em; text-transform:none;
+/* Cover: the same order as the longer project pages. Full-width staggered title in the
+   display face, grain drawing behind, photograph below and to the right. Each project
+   keeps one gesture inside its lettering. */
+.im-cover{position:relative;isolation:isolate}
+.im-cover svg{position:absolute;z-index:-1;inset:-3cqw 0 auto;width:100%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;opacity:.75;pointer-events:none}
+.imprint h1{margin:0;color:var(--ink);font:800 11.2cqw/1 var(--round);letter-spacing:-.072em}
+.imprint h1>span,.imprint h1 b{display:block}
+.imprint h1 b{font-weight:inherit;width:fit-content;white-space:nowrap}
+.imprint h1 b+b{margin-left:14%}
+.imprint h1 i{display:inline-block;font-style:normal}
+.imprint h1 em{display:block;width:fit-content;font:800 .57em/1.15 var(--round);letter-spacing:-.055em;margin:.12em 0 0 22%}
+.im-cover figure{width:61%;margin:3cqw 3% 0 auto}
+.im-cover.tall figure{width:42%}
+.im-cover img{display:block;width:100%;height:auto}
+.im-cover figcaption{margin-top:.75em;max-width:66ch;text-transform:none;letter-spacing:normal;font:400 clamp(12px,1.05cqw,16px)/1.45 var(--mono);text-wrap:pretty}
+.imprint>.im-line{margin-top:3cqw}
+.imprint h1 [lang=zh]{font-family:'Noto Sans SC',sans-serif;font-weight:900;letter-spacing:0}
+/* One-word titles run larger and keep their picture close. */
+.imprint:is([data-form=counter],[data-form=board]) h1{font-size:21cqw}
+.imprint[data-form=trail] h1{font-size:17cqw}
+.imprint:is([data-form=counter],[data-form=board]) h1 em{font-size:.305em;margin-left:14%}
+[data-form=counter] h1 i:nth-child(3){background:#bb2813;color:var(--paper);transform:rotate(-8deg);line-height:.94;padding:0 .1em 0 .04em;margin-inline:.1em .13em}
+[data-form=school] h1 i{color:#ab2922;transform:rotate(-7deg)}
+[data-form=screen] h1 i{text-shadow:0 -.07em #075b4f4d,0 -.14em #075b4f26,0 .07em #075b4f4d,0 .14em #075b4f26}
+[data-form=trail] h1 i:nth-child(4n+1){transform:translateY(.1em)}
+[data-form=trail] h1 i:nth-child(4n+3){transform:translateY(-.1em)}
+@media(prefers-reduced-motion:no-preference){
+  .im-cover path{animation:sift-cover 12s ease-in-out infinite alternate}
+  .im-cover path+path{animation-direction:alternate-reverse}
+  @keyframes sift-cover{to{transform:translate(6px,9px);opacity:.5}}
 }
-.imprint h1>span {display:flex;align-items:center;min-height:30cqw;position:relative;white-space:nowrap}
-.imprint h1 b{font-weight:inherit}
-.imprint h1 i{font:italic 480 1em/1 var(--book);letter-spacing:-.07em}
-.imprint h1 em{font:400 3cqw/1.1 var(--mono);letter-spacing:-.04em}
-[data-form=dream] h1>span{flex-direction:column;align-items:flex-start;font-size:17cqw;line-height:.88}
-[data-form=dream] h1 b:after{content:"";position:absolute;width:42%;right:0;top:28%;border-bottom:.22cqw dashed}
-[data-form=dream] h1 i{align-self:flex-end}
-[data-form=dream] h1 i:before{content:"";position:absolute;width:36%;left:0;bottom:20%;border-bottom:.22cqw dashed}
-[data-form=counter] h1>span{font-size:28cqw;justify-content:space-between}
-[data-form=counter] h1 b{background:var(--ink);color:var(--paper);width:24.2%;text-align:center;line-height:1.06;padding-right:.07em}
-[data-form=counter] h1 b:nth-child(3){transform:rotate(-7deg);background:#bb2813}
-[data-form=school] h1>span{background:repeating-linear-gradient(transparent 0 6.45cqw,#213e853d 6.45cqw 6.6cqw);justify-content:space-around;min-height:33cqw}
-[data-form=school] h1 b{font-size:19cqw;transform:rotate(-7deg);color:#ab2922}
-[data-form=school] h1 i{font-size:10cqw;transform:translateY(1cqw)}
-[data-form=school] h1 em{position:absolute;bottom:.5cqw;right:1cqw;font-size:2.4cqw}
-[data-form=door] h1>span{justify-content:space-between;min-height:36cqw}
-[data-form=door] h1 b{font:900 19cqw/1 'Noto Sans SC',sans-serif;letter-spacing:0}
-[data-form=door] h1 i{font-size:12cqw}
-[data-form=door] h1>span:before,[data-form=door] h1>span:after{content:"";position:absolute;inset:0 21%;border:solid;border-width:1.1cqw 1.1cqw 0}
-[data-form=door] h1>span:after{inset:2.3cqw 23.3% 0;border-width:.22cqw .22cqw 0}
-[data-form=screen] h1>span{background:var(--ink);color:#d4ff80;justify-content:center;min-height:37cqw;border-radius:3cqw}
-[data-form=screen] h1 b{font-size:21cqw; text-shadow:0 -1.4cqw #d4ff8066,0 -2.8cqw #d4ff802b,0 1.4cqw #d4ff8066,0 2.8cqw #d4ff802b}
-[data-form=screen] h1 em{position:absolute;top:2cqw;left:3cqw}
-[data-form=screen] h1 em:last-child{inset:auto 3cqw 2cqw auto}
-[data-form=stream] h1>span{flex-wrap:wrap;justify-content:space-between;font-size:16cqw}
-[data-form=stream] h1 b{font-size:8cqw;letter-spacing:.12em;margin-right:7%}
-[data-form=stream] h1 i:last-child{margin-left:auto}
-[data-form=stream] h1>span:before{content:"";width:24%;height:8cqw;position:absolute;bottom:3cqw;border:double;border-width:.8cqw 0 0 .8cqw;border-radius:100% 0 0 0}
-[data-form=climb] h1>span{flex-direction:column;align-items:flex-start;line-height:.94;font-size:16cqw;border-right:1cqw solid}
-[data-form=climb] h1 b:nth-child(2){margin-left:25%;text-shadow:.35cqw .6cqw #efb333}
-[data-form=climb] h1 i{align-self:flex-end;margin-right:2%;font-size:6cqw}
-[data-form=board] h1>span{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:54% 46%}
-[data-form=board] h1 b{grid-row:span 2;text-align:center;font-size:21cqw}
-[data-form=board] h1 em{font-size:5cqw;color:#ffce58;line-height:3;padding-left:2cqw;border-left:1px solid}
-[data-form=board] h1 em:last-child{border-top:1px solid}
-[data-form=trail] h1>span{justify-content:space-around;font-size:15cqw}
-[data-form=trail] h1 b:nth-child(4n+1){transform:translateY(6cqw)}
-[data-form=trail] h1 b:nth-child(4n+3){transform:translateY(-6cqw)}
-[data-form=trail] h1 b:nth-child(even):after{content:"";position:absolute;bottom:0;width:1.6cqw;height:1.6cqw;background:currentColor;border-radius:100%;margin-left:-5cqw}
+@container(max-width:680px){
+  .imprint h1{font-size:13.6cqw}
+  .imprint h1 b+b{margin-left:7%}
+  .im-cover svg{inset:4cqw 0 auto}
+  .im-cover figure{width:92%;margin:9cqw 0 0 auto}
+  .im-cover.tall figure{width:76%}
+}
 .imprint .im-read{display:grid;grid-template-columns:1fr 2.2fr;gap:5cqw;margin:5cqw 0}
 .imprint .im-copy{display:contents}
 .imprint .im-copy p{grid-column:2;max-width:59ch;font-size:clamp(18px,1.65cqw,26px);line-height:1.48;margin:0 0 -3cqw;text-wrap:pretty}
@@ -75,37 +70,24 @@
 .imprint .im-note a{display:block;margin-top:.7em}
 .imprint .im-note div{margin-top:2em}
 @container(max-width:680px){
-  .imprint h1{margin:10cqw 0}
   .imprint .im-read{display:block;margin-top:2.5rem}
   .imprint .im-copy p,.imprint .im-copy p:first-child{margin:0 0 1.25em}
   .imprint .im-note{border-top:1px solid;padding-top:2em;margin-top:3em}
 }
-[data-form=dream] h1 i{word-spacing:.09em;margin-right:2%}
-[data-form=stream] h1 i:last-child{margin-right:2%}
-[data-form=climb] h1 i{margin-top:2cqw}
 
-/* The title scales to its own column. Photographs keep their native ratio. */
-.im-type{container-type:inline-size;min-width:0}
-.imprint :is(.im-spread,.im-plates) figure{min-width:0;margin:0}
-.imprint :is(.im-spread,.im-plates) img{display:block;width:100%;height:auto}
-.imprint :is(.im-spread,.im-plates) figcaption{
+.imprint .im-plates figure{min-width:0;margin:0}
+.imprint .im-plates img{display:block;width:100%;height:auto}
+.imprint .im-plates figcaption{
   margin-top:.75em;max-width:66ch;text-transform:none;letter-spacing:normal;
   font:400 clamp(12px,1.05cqw,16px)/1.45 var(--mono);text-wrap:pretty
 }
-.imprint .im-spread:has(figure){display:grid;align-items:center;gap:4cqw;margin:3cqw 0}
-.imprint .im-spread:has(figure) h1{margin:0}
 .imprint .im-plates:has(figure){display:grid;gap:4cqw;margin-top:9cqw;align-items:start}
 .imprint .im-plates figure:only-child{width:72%;margin-left:auto}
 @container(min-width:681px){
-  .imprint .im-spread:has(figure){grid-template-columns:1.03fr 1fr}
-  .imprint:is([data-form=door],[data-form=counter]) .im-spread:has(figure){grid-template-columns:1.38fr 1fr}
-  .imprint:is([data-form=stream],[data-form=climb],[data-form=school]) .im-spread:has(figure){grid-template-columns:1fr 1.07fr}
-  .imprint:is([data-form=stream],[data-form=climb],[data-form=school]) .im-spread figure{grid-area:1/1}
-  .imprint .im-plates:has(figure){grid-template-columns:1fr 1fr}
+    .imprint .im-plates:has(figure){grid-template-columns:1fr 1fr}
   .imprint .im-plates figure:last-child:nth-child(odd){grid-column:1/-1;width:68%;justify-self:center}
 }
 @container(max-width:680px){
-  .imprint .im-spread:has(figure){margin:8cqw 0;gap:7cqw}
-  .imprint .im-plates:has(figure){gap:8cqw}
+    .imprint .im-plates:has(figure){gap:8cqw}
   .imprint .im-plates figure:only-child{width:100%}
 }

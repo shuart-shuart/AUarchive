@@ -1,0 +1,22 @@
+---
+// The same first line on every project page: back to the archive, then code and years.
+interface Props { code?: string; years: string; role?: string }
+const { code, years, role } = Astro.props;
+---
+<div class="project-line">
+  <a href={import.meta.env.BASE_URL + 'projects/#index'}>← Projects / Archive</a>
+  {role && <span class="project-line-role">{role}</span>}
+  <span>{[code, years].filter(Boolean).join(' / ')}</span>
+</div>
+<style>
+.project-line{
+  display:flex;align-items:baseline;justify-content:space-between;gap:.6em 2em;
+  margin:2.4em 0 clamp(32px,4vw,68px);
+  font:400 clamp(12px,1vw,16px)/1.5 'DM Mono','Noto Sans SC',monospace;
+}
+.project-line span:last-child{text-align:right;white-space:nowrap}
+@media(max-width:720px){
+  .project-line{flex-wrap:wrap;margin-top:1.8em}
+  .project-line-role{order:3;flex-basis:100%}
+}
+</style>

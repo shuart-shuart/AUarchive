@@ -70,7 +70,7 @@ const sheets =
   {['process-roving-ideas','marking-matters'].includes(project.id) ? <Exchange processPage={project.id==='process-roving-ideas'} /> : ['eye-and-tiger','house-against-house'].includes(project.id) ? <Passage tiger={project.id==='eye-and-tiger'}/> : ['artists-proof','bptb'].includes(project.id) ? <Field ap={project.id === 'artists-proof'} /> : edition ? <Edition edition={edition}/> : <>
   {imprint ? (
     <Imprint id={project.id} imprint={imprint} title={d.title} years={formatYears(d.yearStart, d.yearEnd)}
-      role={d.role} origin={originLabel[d.origin]} tags={d.tags} published={d.published}>
+      role={d.role} origin={originLabel[d.origin]} tags={d.tags}>
       <Fragment slot="lead">
         {images[0] && <ArchiveImage record={images[0]} number={1} lead />}
       </Fragment>

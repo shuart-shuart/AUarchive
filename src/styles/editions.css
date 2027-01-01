@@ -26,7 +26,6 @@
 .edition figcaption span {
   white-space: nowrap;
 }
-:where(.edition) .folio-line,
 :where(.edition) .turn-page {
   display: flex;
   gap: 2em;
@@ -36,12 +35,6 @@
     400 clamp(12px, 1vw, 16px)/1.5 'DM Mono',
     'Noto Sans SC',
     monospace;
-}
-:where(.edition) .folio-line {
-  margin: 2.4em 0 5vw;
-}
-:where(.edition) .folio-line span:last-child {
-  margin-left: auto;
 }
 .edition .opening,
 .edition h2,
@@ -406,16 +399,6 @@ html:has(#viewer[open]) {
   overflow: hidden;
 }
 @media (max-width: 720px) {
-  :where(.edition) .folio-line {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.7em;
-    margin: 1.8em 0 3em;
-  }
-  :where(.edition) .folio-line span:last-child {
-    grid-column: 1/-1;
-    margin: 0;
-  }
   :where(.edition) .paper-cover {
     margin-left: 1%;
     padding: 6vw 0;

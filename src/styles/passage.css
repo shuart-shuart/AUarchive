@@ -1,4 +1,4 @@
-.passage{--rest:clamp(66px,10vw,166px);margin:3vw auto 7vw}
+.passage{--rest:clamp(66px,10vw,166px);margin:0 auto 7vw}
 .passage img{display:block;width:100%;height:auto}
 .passage figure a{display:block;cursor:zoom-in}
 .folio3,.stops3{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:20px 0}
